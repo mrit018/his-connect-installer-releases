@@ -137,7 +137,7 @@
 
 <header>
   <div class="wrap">
-    <div class="brand"><img src="favicon.ico" alt=""> HIS-Connect Installer <span class="vpill" id="ver-pill">v1.2.1</span></div>
+    <div class="brand"><img src="favicon.ico" alt=""> HIS-Connect Installer <span class="vpill" id="ver-pill">v1.2.2</span></div>
     <nav>
       <a href="#modes">2 โหมด</a>
       <a href="#install">คู่มือติดตั้ง</a>
@@ -156,7 +156,7 @@
       <h1>ติดตั้งและจัดการ <span>HIS-Connect API</span> ทั้งบน Windows และ Linux ในไฟล์เดียว</h1>
       <p class="lead">ตัวติดตั้ง/ตัวจัดการ HIS-Connect API เขียนด้วย Rust — <strong>โหมด Windows</strong> จัดการ Node.js / PM2 บนเครื่องนี้เหมือนเดิม และ<strong>โหมด Linux</strong> สั่งงานเครื่องปลายทางผ่าน SSH ได้ทั้งรหัสผ่านหรือ Private Key พร้อม<strong>อัปเดตตัวเองอัตโนมัติผ่าน GitHub</strong></p>
       <div class="cta">
-        <a class="btn btn-primary" id="dl-main" href="https://github.com/mrit018/his-connect-installer-releases/releases/latest/download/HisConnectInstaller.exe">⬇ ดาวน์โหลดสำหรับ Windows <span id="dl-ver">v1.2.1</span></a>
+        <a class="btn btn-primary" id="dl-main" href="https://github.com/mrit018/his-connect-installer-releases/releases/latest/download/HisConnectInstaller.exe">⬇ ดาวน์โหลดสำหรับ Windows <span id="dl-ver">v1.2.2</span></a>
         <a class="btn btn-ghost" href="#install">📖 คู่มือการติดตั้ง</a>
       </div>
       <div class="meta">
@@ -166,7 +166,7 @@
       </div>
     </div>
     <div>
-      <img class="shot" src="screenshot.png" alt="หน้าจอโหมด Windows ของ HIS-Connect API Installer & Manager v1.2.1">
+      <img class="shot" src="screenshot.png" alt="หน้าจอโหมด Windows ของ HIS-Connect API Installer & Manager v1.2.2">
     </div>
   </div>
 </div>
@@ -242,7 +242,7 @@
         <li><b>ดาวน์โหลด</b><span>กดปุ่ม “ดาวน์โหลดสำหรับ Windows” ด้านบน หรือลิงก์ตรง <code>github.com/mrit018/his-connect-installer-releases/releases/latest/download/HisConnectInstaller.exe</code></span></li>
         <li><b>ตรวจ SHA-256 (แนะนำ)</b><span>เปิด PowerShell แล้วรัน <code>Get-FileHash .\HisConnectInstaller.exe -Algorithm SHA256</code> — ค่าแฮชต้องตรงกับที่แสดงในกล่องดาวน์โหลดด้านล่างหรือไฟล์ <code>latest.json</code></span></li>
         <li><b>วางไฟล์ในโฟลเดอร์ที่เขียนได้</b><span>เช่น <code>C:\Tools\HisConnectInstaller\</code> แล้วดับเบิลคลิกเพื่อเปิดโปรแกรม</span></li>
-        <li><b>ตรวจหาอัปเดตอัตโนมัติ</b><span>แถบหัวโปรแกรมจะแสดงเลขเวอร์ชันและเช็ก <code>latest.json</code> จาก GitHub ทุกครั้งที่เปิด — ถ้ามีรุ่นใหม่จะมีปุ่ม <b>อัปเดตเลย</b></span></li>
+        <li><b>อัปเดตอัตโนมัติทันที</b><span>แถบหัวโปรแกรมจะแสดงเลขเวอร์ชันและเช็ก <code>latest.json</code> จาก GitHub ทุกครั้งที่เปิด — ถ้ามีรุ่นใหม่จะ<b>ดาวน์โหลด + ติดตั้ง + เปิดเวอร์ชันใหม่ให้เองทันที ไม่ต้องกดปุ่ม</b></span></li>
       </ol>
     </div>
 
@@ -339,7 +339,7 @@
     <!-- 5) updates -->
     <div class="manual">
       <div class="manual-head"><h3>5) อัปเดตโปรแกรม</h3><span class="badge amber">อัตโนมัติ</span></div>
-      <p class="lead-s" style="margin-bottom:0">เปิดโปรแกรมทิ้งไว้ ระบบจะตรวจหาอัปเดตจาก GitHub ทุกครั้งที่เปิด — ถ้ามีรุ่นใหม่จะขึ้น <b>“มีเวอร์ชันใหม่ vX.Y.Z”</b> พร้อมปุ่ม <b>อัปเดตเลย</b> จากนั้นดาวน์โหลด + ตรวจขนาดและ SHA-256 + สลับไฟล์และเปิดเวอร์ชันใหม่ให้เอง (ดูขั้นตอนที่หัวข้อ <a href="#how">อัปเดตอัตโนมัติทำงานอย่างไร</a>) หรือดาวน์โหลด <code>.exe</code> ใหม่จากปุ่มด้านบนได้ทุกเมื่อ</p>
+      <p class="lead-s" style="margin-bottom:0">ทุกครั้งที่เปิดโปรแกรม ระบบจะตรวจหาอัปเดตจาก GitHub ให้ทันที — ถ้ามีรุ่นใหม่จะขึ้น <b>“มีเวอร์ชันใหม่ vX.Y.Z — ระบบจะอัปเดตอัตโนมัติ”</b> แล้ว<b>ดาวน์โหลด + ตรวจขนาดและ SHA-256 + สลับไฟล์ + เปิดเวอร์ชันใหม่ให้เองทันทีโดยไม่ต้องกดปุ่ม “อัปเดตเลย”</b> (ถ้ากำลังทำงานอยู่จะรอจนงานนั้นเสร็จก่อน) ดูขั้นตอนที่หัวข้อ <a href="#how">อัปเดตอัตโนมัติทำงานอย่างไร</a> หรือดาวน์โหลด <code>.exe</code> ใหม่จากปุ่มด้านบนได้ทุกเมื่อ</p>
     </div>
 
     <!-- 6) FAQ -->
@@ -352,7 +352,7 @@
         <details><summary>ขึ้นข้อความ “ต้องเป็น root หรือ sudo NOPASSWD”</summary><p>ให้ใช้ user <code>root</code> หรือตั้งสิทธิ์ sudo แบบไม่ถามรหัสผ่านก่อน: <code>echo "$USER ALL=(ALL) NOPASSWD:ALL" | sudo tee /etc/sudoers.d/hisconnect &amp;&amp; sudo chmod 440 /etc/sudoers.d/hisconnect</code></p></details>
         <details><summary>ขึ้น “ไม่พบไฟล์ config” / “ยังไม่มีไฟล์ config”</summary><p><b>Windows:</b> เลือกไฟล์ config ในช่อง “ไฟล์ config เก่า” แล้วกด <b>3) ติดตั้ง / เริ่มใช้งาน</b> อีกครั้ง · <b>Linux:</b> แก้ <code>&lt;โฟลเดอร์ปลายทาง&gt;/config</code> บนเซิร์ฟเวอร์ให้ครบ (DB / REQUEST_KEY) แล้วกด <b>เริ่ม / Restart</b></p></details>
         <details><summary>ทดสอบ /his/alive ไม่ผ่าน</summary><p>ตรวจ <b>สถานะ (pm2 status)</b> และ <b>Logs ล่าสุด</b> · ตรวจว่า config ตั้งพอร์ต / REQUEST_KEY / SSL ถูกต้อง · ตรวจว่าเปิดพอร์ตใน Firewall แล้ว (Windows Firewall / ufw / firewalld) · โหมด HTTPS ต้องมีไฟล์ SSL ใน <code>public\ssl</code></p></details>
-        <details><summary>อัปเดตโปรแกรมไม่สำเร็จ</summary><p>ตรวจการเชื่อมต่ออินเทอร์เน็ตแล้วกด <b>ลองใหม่</b> / <b>ตรวจอีกครั้ง</b> — หรือดาวน์โหลด <code>HisConnectInstaller.exe</code> รุ่นใหม่จากหน้าเว็บนี้ไปวางทับไฟล์เดิม</p></details>
+        <details><summary>อัปเดตโปรแกรมไม่สำเร็จ / อยากอัปเดตใหม่ทันที</summary><p>ระบบอัปเดตอัตโนมัติทันทีเมื่อเปิดโปรแกรม — ถ้าดาวน์โหลดไม่สำเร็จให้ตรวจอินเทอร์เน็ตแล้วกด <b>ลองใหม่</b> / <b>ตรวจอีกครั้ง</b> หรือดาวน์โหลด <code>HisConnectInstaller.exe</code> รุ่นใหม่จากหน้าเว็บนี้ไปวางทับไฟล์เดิม</p></details>
       </div>
     </div>
   </div>
@@ -368,7 +368,7 @@
       <div class="card"><span class="tag one">ทำครั้งเดียว</span><h3>โหมด Linux ผ่าน SSH</h3><p>รองรับ Password และ Private Key (Ed25519/RSA), ติดตั้ง Node.js 24 + Git + PM2 อัตโนมัติ, รอ apt/dpkg lock ให้, clone + npm install + อัปโหลด config + pm2 start, Auto-Start systemd</p></div>
       <div class="card"><span class="tag every">ทำทุกครั้ง</span><h3>ใช้งานประจำ</h3><p>เริ่ม / Restart, ดูสถานะ PM2, ทดสอบ <code>/his/alive</code>, <code>git pull</code> + <code>npm install</code> แล้ว restart อัตโนมัติ, <code>pm2 save</code>, คัดลอก API URL / REQUEST_KEY (ดึงจากเครื่อง Linux ผ่าน SSH ได้)</p></div>
       <div class="card"><span class="tag log">ดู Log</span><h3>Log ในตัว</h3><p>ช่อง Log สีเข้มด้านล่างแสดงทุกคำสั่งแบบเรียลไทม์ พร้อมปุ่ม Logs ล่าสุด, Logs สด (CMD / SSH) และ <code>pm2 monit</code></p></div>
-      <div class="card"><span class="tag one">อัตโนมัติ</span><h3>Auto-Update ผ่าน GitHub</h3><p>ตรวจเวอร์ชันใหม่จาก GitHub ทุกครั้งที่เปิด, แจ้งเตือนบนแถบด้านบน, ดาวน์โหลด ตรวจ SHA-256 แล้วสลับไฟล์และเปิดเวอร์ชันใหม่ให้เอง</p></div>
+      <div class="card"><span class="tag one">อัตโนมัติ</span><h3>Auto-Update ทันทีผ่าน GitHub</h3><p>ตรวจเวอร์ชันใหม่จาก GitHub ทุกครั้งที่เปิด — ถ้ามีรุ่นใหม่จะดาวน์โหลด ตรวจ SHA-256 สลับไฟล์และเปิดเวอร์ชันใหม่ให้เองทันที ไม่ต้องกดปุ่ม</p></div>
     </div>
   </div>
 </section>
@@ -378,8 +378,8 @@
     <h2>อัปเดตอัตโนมัติทำงานอย่างไร</h2>
     <p class="sub">ทุกครั้งที่เปิดโปรแกรมจะเช็ก <code>latest.json</code> ล่าสุดจาก GitHub (ผ่าน GitHub API และ fallback ไป raw.githubusercontent.com)</p>
     <div class="steps">
-      <div class="step"><h4>ตรวจเวอร์ชัน</h4><p>เทียบเลขเวอร์ชันในโปรแกรมกับ <code>latest.json</code> ล่าสุดบน GitHub</p></div>
-      <div class="step"><h4>แสดงปุ่มอัปเดต</h4><p>ถ้ามีรุ่นใหม่ จะขึ้น <b>“มีเวอร์ชันใหม่”</b> พร้อมปุ่ม <b>อัปเดตเลย</b> บนแถบด้านบน</p></div>
+      <div class="step"><h4>ตรวจเวอร์ชันทันที</h4><p>เปิดโปรแกรมแล้วเทียบเลขเวอร์ชันกับ <code>latest.json</code> ล่าสุดบน GitHub ทันที</p></div>
+      <div class="step"><h4>อัปเดตอัตโนมัติ ไม่ต้องกดปุ่ม</h4><p>ถ้ามีรุ่นใหม่ ระบบเริ่มดาวน์โหลดให้เองทันที (ถ้ากำลังทำงานอยู่จะรอจนเสร็จก่อน)</p></div>
       <div class="step"><h4>ดาวน์โหลด + ตรวจ SHA-256</h4><p>ดาวน์โหลดไฟล์ exe รุ่นใหม่จาก GitHub Releases แล้วตรวจขนาดและค่าแฮช SHA-256</p></div>
       <div class="step"><h4>สลับไฟล์และเปิดใหม่</h4><p>ปิดโปรแกรมเดิม ตัวช่วยจะสลับไฟล์แล้วเปิดเวอร์ชันใหม่ให้อัตโนมัติ</p></div>
     </div>
@@ -399,10 +399,10 @@
         <div class="notes" id="notes"></div>
       </div>
       <div class="kv">
-        <div class="row"><span class="k">เวอร์ชัน</span><span class="v" id="k-ver">1.2.1</span></div>
+        <div class="row"><span class="k">เวอร์ชัน</span><span class="v" id="k-ver">1.2.2</span></div>
         <div class="row"><span class="k">เผยแพร่</span><span class="v" id="k-date">2026-12-23</span></div>
         <div class="row"><span class="k">ขนาด</span><span class="v" id="k-size">8.2 MB</span></div>
-        <div class="row"><span class="k">SHA-256</span><span class="v" id="k-sha">45b6f51bfcb8c148bc777e343891106c08e128119d9b711bac3902876cb9166e</span></div>
+        <div class="row"><span class="k">SHA-256</span><span class="v" id="k-sha">fb7c8513925df02f7360a5e6d8f74ca43ceb05ab714c8ce37c9dd974019669d0</span></div>
         <div class="row"><span class="k">อัปเดต</span><span class="v">ในโปรแกรม (GitHub Releases)</span></div>
         <div class="row"><span class="k">โหมด</span><span class="v">Windows / Linux (SSH)</span></div>
       </div>
