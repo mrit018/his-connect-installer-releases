@@ -1,8 +1,8 @@
 {
-    "version":  "1.1.0",
-    "published_at":  "2026-12-23",
-    "notes":  "เธเธฃเธฑเธเธซเธเนเธฒเธเธญเนเธซเธกเนเนเธขเธเธซเธกเธงเธ” เธ—เธณเธเธฃเธฑเนเธเน€เธ”เธตเธขเธง / เธ—เธณเธ—เธธเธเธเธฃเธฑเนเธ / เธ”เธน Log, เน€เธเธดเนเธกเน€เธฅเธเน€เธงเธญเธฃเนเธเธฑเธเนเธเธซเธเนเธฒเธ•เนเธฒเธเนเธฅเธฐเนเธเธฅเน exe, เน€เธเธดเนเธกเธฃเธฐเธเธเธญเธฑเธเน€เธ”เธ•เธญเธฑเธ•เนเธเธกเธฑเธ•เธดเธเนเธฒเธ GitHub (เธ•เธฃเธงเธ SHA-256 เธเนเธญเธเธ•เธดเธ”เธ•เธฑเนเธ)",
-    "download_url":  "https://github.com/mrit018/his-connect-installer-releases/releases/download/v1.1.0/HisConnectInstaller.exe",
-    "sha256":  "7dd8aa832190f18e63cdf7efe4342340b5c07be4825422f1d2dfa92b845ea0a2",
-    "size":  6118400
+  "version": "1.2.0",
+  "published_at": "2026-12-23",
+  "notes": "เพิ่มโหมดที่ 2: ติดตั้ง/จัดการเครื่อง Linux ผ่าน SSH (รหัสผ่านหรือ Private Key) — ตรวจระบบ, ติดตั้ง Node.js 24 + Git + PM2 อัตโนมัติ (apt/dnf/yum), git clone + npm install + อัปโหลด config + pm2 start, Auto-Start systemd, ใช้งานประจำ/ดู log ผ่าน SSH; โหมด Windows เดิมยังอยู่ครบ + เลือกโหมดได้จากแถบด้านบน",
+  "download_url": "https://github.com/mrit018/his-connect-installer-releases/releases/download/v1.2.0/HisConnectInstaller.exe",
+  "sha256": "e58ec564c80cacbb1919e3a9fcc5c7f741567d140bfdba87e577ae57eee595dc",
+  "size": 8651264
 }

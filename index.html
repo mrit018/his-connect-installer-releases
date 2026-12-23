@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HIS-Connect API Installer — ดาวน์โหลดสำหรับ Windows</title>
-<meta name="description" content="HIS-Connect API Installer & Manager (Rust) — ติดตั้ง จัดการ PM2 ตรวจ config ดู Log และอัปเดตอัตโนมัติผ่าน GitHub ในไฟล์ exe เดียว">
+<title>HIS-Connect API Installer — ดาวน์โหลดสำหรับ Windows (ติดตั้ง Windows หรือสั่งงาน Linux ผ่าน SSH)</title>
+<meta name="description" content="HIS-Connect API Installer & Manager (Rust) — โหมด Windows ติดตั้งบนเครื่องนี้ หรือโหมด Linux สั่งติดตั้ง/จัดการผ่าน SSH พร้อมอัปเดตอัตโนมัติผ่าน GitHub ในไฟล์ exe เดียว">
 <link rel="icon" href="favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,8 +12,7 @@
 <style>
   :root{
     --blue:#006cb2; --blue-d:#00558c; --green:#16825d; --green-d:#0f6a4b;
-    --ink:#0f172a; --muted:#5b6474; --line:#e3e8f0; --bg:#f4f7fb; --card:#ffffff;
-    --amber:#b45309;
+    --ink:#0f172a; --muted:#5b6474; --line:#e3e8f0; --bg:#f4f7fb; --card:#ffffff; --amber:#b45309;
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
@@ -28,7 +27,7 @@
   nav{margin-left:auto;display:flex;gap:18px;font-size:14px;font-weight:600}
   nav a{color:var(--muted)}
   nav a:hover{color:var(--blue)}
-  .hero{padding:66px 0 42px;background:
+  .hero{padding:60px 0 42px;background:
     radial-gradient(900px 420px at 85% -10%, rgba(0,108,178,.16), transparent 60%),
     radial-gradient(700px 380px at 0% 20%, rgba(22,130,93,.12), transparent 60%),
     linear-gradient(180deg,#ffffff 0%, var(--bg) 100%);
@@ -37,7 +36,7 @@
   .kicker{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--blue-d);background:#e6f1fb;border:1px solid #c9e0f5;padding:5px 12px;border-radius:999px}
   h1{font-size:40px;line-height:1.25;margin:16px 0 12px;letter-spacing:-.4px;font-weight:800}
   h1 span{color:var(--blue)}
-  .lead{font-size:17px;color:var(--muted);margin:0 0 24px;max-width:560px}
+  .lead{font-size:17px;color:var(--muted);margin:0 0 24px;max-width:580px}
   .cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
   .btn{display:inline-flex;align-items:center;gap:9px;font-weight:700;font-size:16px;padding:13px 22px;border-radius:12px;border:1px solid transparent;transition:.15s;cursor:pointer}
   .btn-primary{background:linear-gradient(180deg,var(--green),var(--green-d));color:#fff;box-shadow:0 8px 20px rgba(22,130,93,.25)}
@@ -50,6 +49,15 @@
   section{padding:54px 0}
   h2{font-size:28px;letter-spacing:-.2px;margin:0 0 8px;font-weight:800}
   .sub{color:var(--muted);margin:0 0 26px}
+  .modes{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .modes figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 12px 32px rgba(15,23,42,.07)}
+  .modes img{width:100%;display:block;border-bottom:1px solid var(--line)}
+  .modes figcaption{padding:16px 18px}
+  .modes figcaption b{display:flex;align-items:center;gap:8px;font-size:16.5px;margin-bottom:6px}
+  .modes figcaption span{display:block;font-size:14px;color:var(--muted)}
+  .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--blue)}
+  .dot.green{background:var(--green)}
+  .note{margin:18px 0 0;font-size:13px;color:var(--muted);background:#fff;border:1px dashed #cfd9e6;border-radius:12px;padding:12px 16px}
   .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
   .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 18px;transition:.15s}
   .card:hover{box-shadow:0 10px 26px rgba(15,23,42,.07);transform:translateY(-2px)}
@@ -71,12 +79,12 @@
   .kv .row:last-child{border-bottom:0}
   .kv .k{width:86px;flex:none;color:#8fa1b8}
   .kv .v{word-break:break-all;font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-size:12px;color:#d7e3f4}
-  .notes{color:#f3d9a8;font-size:13px;margin-top:10px;white-space:pre-wrap}
+  .notes{color:#f3d9a8;font-size:14px;line-height:1.8;margin-top:12px;white-space:pre-wrap}
   footer{border-top:1px solid var(--line);padding:26px 0 34px;color:var(--muted);font-size:13.5px}
   footer .wrap{display:flex;flex-wrap:wrap;gap:10px 20px;justify-content:space-between;align-items:center}
   code{font-family:"JetBrains Mono",Consolas,monospace;font-size:12.5px;background:#eef2f7;border-radius:6px;padding:1px 6px}
   @media (max-width:880px){
-    .hero-grid,.dl{grid-template-columns:1fr}
+    .hero-grid,.dl,.modes{grid-template-columns:1fr}
     .cards{grid-template-columns:1fr 1fr}
     .steps{grid-template-columns:1fr 1fr}
     h1{font-size:31px}
@@ -89,8 +97,9 @@
 
 <header>
   <div class="wrap">
-    <div class="brand"><img src="favicon.ico" alt=""> HIS-Connect Installer <span class="vpill" id="ver-pill">v1.1.0</span></div>
+    <div class="brand"><img src="favicon.ico" alt=""> HIS-Connect Installer <span class="vpill" id="ver-pill">v1.2.0</span></div>
     <nav>
+      <a href="#modes">2 โหมด</a>
       <a href="#features">ฟีเจอร์</a>
       <a href="#how">การอัปเดต</a>
       <a href="#download">ดาวน์โหลด</a>
@@ -102,36 +111,54 @@
 <div class="hero">
   <div class="wrap hero-grid">
     <div>
-      <span class="kicker">● Windows x64 · ไฟล์ exe เดียว · ไม่ต้องติดตั้ง .NET</span>
-      <h1>ติดตั้งและจัดการ <span>HIS-Connect API</span> บน Windows ในไฟล์เดียว</h1>
-      <p class="lead">ตัวติดตั้งและตัวจัดการ HIS-Connect API (Node.js / PM2) เขียนด้วย Rust — ตั้งค่าโฟลเดอร์และ config, ติดตั้ง PM2, เริ่ม/รีสตาร์ทบริการ, ตรวจ <code>/his/alive</code>, ดู Log และ<strong>อัปเดตตัวเองอัตโนมัติผ่าน GitHub</strong></p>
+      <span class="kicker">● Windows x64 · ติดตั้งบนเครื่องนี้ หรือสั่งงาน Linux ผ่าน SSH · ไม่ต้องลง .NET</span>
+      <h1>ติดตั้งและจัดการ <span>HIS-Connect API</span> ทั้งบน Windows และ Linux ในไฟล์เดียว</h1>
+      <p class="lead">ตัวติดตั้ง/ตัวจัดการ HIS-Connect API เขียนด้วย Rust — <strong>โหมด Windows</strong> จัดการ Node.js / PM2 บนเครื่องนี้เหมือนเดิม และ<strong>โหมด Linux</strong> สั่งงานเครื่องปลายทางผ่าน SSH ได้ทั้งรหัสผ่านหรือ Private Key พร้อม<strong>อัปเดตตัวเองอัตโนมัติผ่าน GitHub</strong></p>
       <div class="cta">
-        <a class="btn btn-primary" id="dl-main" href="https://github.com/mrit018/his-connect-installer-releases/releases/latest/download/HisConnectInstaller.exe">⬇ ดาวน์โหลดสำหรับ Windows <span id="dl-ver">v1.1.0</span></a>
+        <a class="btn btn-primary" id="dl-main" href="https://github.com/mrit018/his-connect-installer-releases/releases/latest/download/HisConnectInstaller.exe">⬇ ดาวน์โหลดสำหรับ Windows <span id="dl-ver">v1.2.0</span></a>
         <a class="btn btn-ghost" href="https://github.com/mrit018/his-connect-installer-releases/releases" target="_blank" rel="noopener">Release Notes</a>
       </div>
       <div class="meta">
-        <span>ขนาด <b id="m-size">5.8 MB</b></span>
+        <span>ขนาด <b id="m-size">8.3 MB</b></span>
         <span>อัปเดตล่าสุด <b id="m-date">2026-12-23</b></span>
-        <span>อัปเดตอัตโนมัติผ่าน <b>GitHub Releases</b></span>
+        <span>2 โหมด: <b>Windows</b> · <b>Linux (SSH)</b></span>
       </div>
     </div>
     <div>
-      <img class="shot" src="screenshot.png" alt="หน้าจอโปรแกรม HIS-Connect API Installer & Manager">
+      <img class="shot" src="screenshot.png" alt="หน้าจอโหมด Windows ของ HIS-Connect API Installer & Manager v1.2.0">
     </div>
   </div>
 </div>
 
-<section id="features">
+<section id="modes" style="padding-bottom:12px">
+  <div class="wrap">
+    <h2>เลือกโหมดได้ 2 แบบในแอปเดียว</h2>
+    <p class="sub">สลับโหมดได้ทันทีจากแถบ “โหมดติดตั้ง” ด้านบนสุดของโปรแกรม</p>
+    <div class="modes">
+      <figure>
+        <img src="screenshot.png" alt="โหมด Windows (เครื่องนี้)">
+        <figcaption><b><span class="dot"></span> โหมด 1: Windows (เครื่องนี้)</b><span>ติดตั้ง/จัดการบนเครื่องนี้ด้วย Node.js + PM2 แบบเดิมทุกปุ่ม — ตรวจระบบ, ลง PM2 &amp; Tools, ติดตั้ง/เริ่มใช้งาน, Auto-Start Windows, เปิด Firewall, ใช้งานประจำ, ดู Log</span></figcaption>
+      </figure>
+      <figure>
+        <img src="screenshot-linux.png" alt="โหมด Linux (ระยะไกลผ่าน SSH)">
+        <figcaption><b><span class="dot green"></span> โหมด 2: Linux (ระยะไกลผ่าน SSH)</b><span>กรอก Host / Port / User แล้วเลือกยืนยันตัวตนด้วยรหัสผ่านหรือ Private Key — ตรวจระบบ, ติดตั้ง Node.js 24 + Git + PM2 (auto-detect apt / dnf / yum), git clone + npm install + อัปโหลด config + pm2 start, Auto-Start systemd, ใช้งานประจำ และดู Log ผ่าน SSH</span></figcaption>
+      </figure>
+    </div>
+    <p class="note">โหมด Linux ต้องเป็น <code>root</code> หรือ user ที่ <code>sudo</code> ได้แบบไม่ถามรหัสผ่าน (NOPASSWD) · รองรับ Ubuntu/Debian (apt) และ CentOS/RHEL/Rocky/Alma (dnf/yum) · รหัสผ่าน SSH เก็บในหน่วยความจำของโปรแกรมเท่านั้น ไม่บันทึกลงไฟล์ · ซอร์สโค้ดเป็น private เหมือนเดิม</p>
+  </div>
+</section>
+
+<section id="features" style="padding-top:34px">
   <div class="wrap">
     <h2>ทุกอย่างที่ต้องใช้ จัดหมวดให้ชัด</h2>
     <p class="sub">หน้าจอแบ่งเป็น <em>ทำครั้งเดียว</em> · <em>ทำทุกครั้ง</em> · <em>ดู Log</em> พร้อมคำอธิบายในโปรแกรม</p>
     <div class="cards">
       <div class="card"><span class="tag one">ทำครั้งเดียว</span><h3>ตั้งค่าตำแหน่งติดตั้ง &amp; config</h3><p>เลือกไดรฟ์/โฟลเดอร์, นำเข้า config เก่า, ตั้ง PM2 Name, จำนวน instances, พอร์ต, HTTPS, ตรวจ config และคัดลอกไฟล์ SSL</p></div>
-      <div class="card"><span class="tag one">ทำครั้งเดียว</span><h3>ติดตั้งครั้งแรกครบจบ</h3><p>ตรวจ Node.js 24+ / npm / Git / PM2, ลง Global Packages, <code>git clone</code> + <code>npm install</code> + <code>pm2 start</code>, ตั้ง Auto-Start Windows และเปิด Firewall (UAC)</p></div>
-      <div class="card"><span class="tag every">ทำทุกครั้ง</span><h3>ใช้งานประจำ</h3><p>เริ่ม / Restart, ดูสถานะ PM2, ทดสอบ <code>/his/alive</code>, <code>git pull</code> + <code>npm install</code> แล้ว restart อัตโนมัติ, <code>pm2 save</code>, คัดลอก API URL / REQUEST_KEY</p></div>
-      <div class="card"><span class="tag log">ดู Log</span><h3>Log ในตัว</h3><p>ช่อง Log สีเข้มด้านล่าง แสดงทุกคำสั่งแบบเรียลไทม์ พร้อมปุ่ม Logs ล่าสุด, Logs สด (CMD) และ <code>pm2 monit</code></p></div>
+      <div class="card"><span class="tag one">ทำครั้งเดียว</span><h3>ติดตั้งครั้งแรกบน Windows</h3><p>ตรวจ Node.js 24+ / npm / Git / PM2, ลง Global Packages, <code>git clone</code> + <code>npm install</code> + <code>pm2 start</code>, ตั้ง Auto-Start Windows และเปิด Firewall (UAC)</p></div>
+      <div class="card"><span class="tag one">ทำครั้งเดียว</span><h3>โหมด Linux ผ่าน SSH</h3><p>รองรับ Password และ Private Key (Ed25519/RSA), ติดตั้ง Node.js 24 + Git + PM2 อัตโนมัติ, รอ apt/dpkg lock ให้, clone + npm install + อัปโหลด config + pm2 start, Auto-Start systemd</p></div>
+      <div class="card"><span class="tag every">ทำทุกครั้ง</span><h3>ใช้งานประจำ</h3><p>เริ่ม / Restart, ดูสถานะ PM2, ทดสอบ <code>/his/alive</code>, <code>git pull</code> + <code>npm install</code> แล้ว restart อัตโนมัติ, <code>pm2 save</code>, คัดลอก API URL / REQUEST_KEY (ดึงจากเครื่อง Linux ผ่าน SSH ได้)</p></div>
+      <div class="card"><span class="tag log">ดู Log</span><h3>Log ในตัว</h3><p>ช่อง Log สีเข้มด้านล่างแสดงทุกคำสั่งแบบเรียลไทม์ พร้อมปุ่ม Logs ล่าสุด, Logs สด (CMD / SSH) และ <code>pm2 monit</code></p></div>
       <div class="card"><span class="tag one">อัตโนมัติ</span><h3>Auto-Update ผ่าน GitHub</h3><p>ตรวจเวอร์ชันใหม่จาก GitHub ทุกครั้งที่เปิด, แจ้งเตือนบนแถบด้านบน, ดาวน์โหลด ตรวจ SHA-256 แล้วสลับไฟล์และเปิดเวอร์ชันใหม่ให้เอง</p></div>
-      <div class="card"><span class="tag every">เสถียร</span><h3>ไม่ต้องพึ่ง .NET Runtime</h3><p>เป็นไฟล์ exe เดียว รองรับหน้าจอ DPI สูง ฟอนต์ไทยชัดเจน มีเลขเวอร์ชันในหน้าต่างโปรแกรมและใน File Properties ของ Windows</p></div>
     </div>
   </div>
 </section>
@@ -139,7 +166,7 @@
 <section id="how" style="padding-top:8px">
   <div class="wrap">
     <h2>อัปเดตอัตโนมัติทำงานอย่างไร</h2>
-    <p class="sub">ทุกครั้งที่เปิดโปรแกรมจะเช็ก <code>latest.json</code> จาก GitHub แบบเงียบ ๆ</p>
+    <p class="sub">ทุกครั้งที่เปิดโปรแกรมจะเช็ก <code>latest.json</code> ล่าสุดจาก GitHub (ผ่าน GitHub API และ fallback ไป raw.githubusercontent.com)</p>
     <div class="steps">
       <div class="step"><h4>ตรวจเวอร์ชัน</h4><p>เทียบเลขเวอร์ชันในโปรแกรมกับ <code>latest.json</code> ล่าสุดบน GitHub</p></div>
       <div class="step"><h4>แสดงปุ่มอัปเดต</h4><p>ถ้ามีรุ่นใหม่ จะขึ้น <b>“มีเวอร์ชันใหม่”</b> พร้อมปุ่ม <b>อัปเดตเลย</b> บนแถบด้านบน</p></div>
@@ -154,7 +181,7 @@
     <div class="dl">
       <div>
         <h2>ดาวน์โหลดเวอร์ชันล่าสุด</h2>
-        <p>สำหรับ Windows 10/11 (x64) — ดับเบิลคลิกแล้วใช้งานได้ทันที ไม่ต้องติดตั้งอะไรเพิ่ม<br>ซอร์สโค้ดเป็นแบบ private · ไฟล์โปรแกรมและเว็บนี้เป็น public</p>
+        <p>สำหรับ Windows 10/11 (x64) — ดับเบิลคลิกแล้วใช้งานได้ทันที ไม่ต้องติดตั้งอะไรเพิ่ม<br>ใช้ได้ทั้งจัดการ HIS-Connect API บน Windows เครื่องนี้ และสั่งงานเครื่อง Linux ผ่าน SSH<br>ซอร์สโค้ดเป็นแบบ private · ไฟล์โปรแกรมและเว็บนี้เป็น public</p>
         <div class="cta">
           <a class="btn btn-primary" id="dl-bottom" href="https://github.com/mrit018/his-connect-installer-releases/releases/latest/download/HisConnectInstaller.exe">⬇ ดาวน์โหลด HisConnectInstaller.exe</a>
           <a class="btn btn-ghost" href="https://github.com/mrit018/his-connect-installer-releases" target="_blank" rel="noopener" style="background:transparent;color:#dbe6f5;border-color:rgba(255,255,255,.22)">ดูบน GitHub</a>
@@ -162,11 +189,12 @@
         <div class="notes" id="notes"></div>
       </div>
       <div class="kv">
-        <div class="row"><span class="k">เวอร์ชัน</span><span class="v" id="k-ver">1.1.0</span></div>
+        <div class="row"><span class="k">เวอร์ชัน</span><span class="v" id="k-ver">1.2.0</span></div>
         <div class="row"><span class="k">เผยแพร่</span><span class="v" id="k-date">2026-12-23</span></div>
-        <div class="row"><span class="k">ขนาด</span><span class="v" id="k-size">5.8 MB</span></div>
-        <div class="row"><span class="k">SHA-256</span><span class="v" id="k-sha">7dd8aa832190f18e63cdf7efe4342340b5c07be4825422f1d2dfa92b845ea0a2</span></div>
+        <div class="row"><span class="k">ขนาด</span><span class="v" id="k-size">8.3 MB</span></div>
+        <div class="row"><span class="k">SHA-256</span><span class="v" id="k-sha">e58ec564c80cacbb1919e3a9fcc5c7f741567d140bfdba87e577ae57eee595dc</span></div>
         <div class="row"><span class="k">อัปเดต</span><span class="v">ในโปรแกรม (GitHub Releases)</span></div>
+        <div class="row"><span class="k">โหมด</span><span class="v">Windows / Linux (SSH)</span></div>
       </div>
     </div>
   </div>
@@ -197,7 +225,7 @@
     document.getElementById('k-size').textContent = mb;
     document.getElementById('k-sha').textContent = d.sha256 || '-';
     document.getElementById('notes').textContent = d.notes ? 'มีอะไรใหม่: ' + d.notes : '';
-    document.title = 'HIS-Connect API Installer ' + ver + ' — ดาวน์โหลดสำหรับ Windows';
+    document.title = 'HIS-Connect API Installer ' + ver + ' — ดาวน์โหลดสำหรับ Windows (Windows / Linux SSH)';
   } catch (e) { /* static fallback already in HTML */ }
 })();
 </script>
