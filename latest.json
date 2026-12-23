@@ -1,8 +1,8 @@
 {
-  "version": "1.2.3",
+  "version": "1.2.2",
   "published_at": "2026-12-23",
-  "notes": "temporary auto-update end-to-end test",
-  "download_url": "https://github.com/mrit018/his-connect-installer-releases/releases/download/v1.2.0/HisConnectInstaller.exe",
-  "sha256": "e58ec564c80cacbb1919e3a9fcc5c7f741567d140bfdba87e577ae57eee595dc",
-  "size": 8651264
+  "notes": "อัปเดตอัตโนมัติทันทีเมื่อเปิดโปรแกรมแล้วพบเวอร์ชันใหม่ — ดาวน์โหลด + ตรวจ SHA-256 + สลับไฟล์ + เปิดเวอร์ชันใหม่ให้เองโดยไม่ต้องกดปุ่ม 'อัปเดตเลย' (ถ้ากำลังทำงานอยู่จะรอจนงานนั้นเสร็จก่อน)",
+  "download_url": "https://github.com/mrit018/his-connect-installer-releases/releases/download/v1.2.2/HisConnectInstaller.exe",
+  "sha256": "fb7c8513925df02f7360a5e6d8f74ca43ceb05ab714c8ce37c9dd974019669d0",
+  "size": 8643584
 }
