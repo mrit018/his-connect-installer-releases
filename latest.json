@@ -3,6 +3,6 @@
   "published_at": "2026-12-23",
   "notes": "ปรับหน้าจอใหม่แยกหมวด ทำครั้งเดียว / ทำทุกครั้ง / ดู Log, เพิ่มเลขเวอร์ชันในหน้าต่างและไฟล์ exe, เพิ่มระบบอัปเดตอัตโนมัติผ่าน GitHub (ตรวจ SHA-256 ก่อนติดตั้ง)",
   "download_url": "https://github.com/mrit018/his-connect-installer-releases/releases/download/v1.1.0/HisConnectInstaller.exe",
-  "sha256": "c34620b8a836808d76309d137f150f2e1c19b436bcfeee5f1d68a44f5acee378",
-  "size": 6116352
+  "sha256": "7dd8aa832190f18e63cdf7efe4342340b5c07be4825422f1d2dfa92b845ea0a2",
+  "size": 6118400
 }
