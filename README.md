@@ -1,9 +1,10 @@
 # HIS-Connect API Installer — Public Releases
 
-พื้นที่ **public** สำหรับไฟล์โปรแกรม (`.exe`), หน้าเว็บดาวน์โหลด และช่องทางอัปเดตอัตโนมัติ
+พื้นที่ **public** สำหรับไฟล์โปรแกรม (`.exe`), หน้าเว็บดาวน์โหลด คู่มือการติดตั้ง และช่องทางอัปเดตอัตโนมัติ
 (ซอร์สโค้ดเป็น **private**)
 
 - 🌐 เว็บไซต์ / ดาวน์โหลด: https://mrit018.github.io/his-connect-installer-releases/
+- 📖 คู่มือการติดตั้ง (เว็บ): https://mrit018.github.io/his-connect-installer-releases/#install
 - ⬇️ ดาวน์โหลดล่าสุด: https://github.com/mrit018/his-connect-installer-releases/releases/latest/download/HisConnectInstaller.exe
 - 📦 Releases ทั้งหมด: https://github.com/mrit018/his-connect-installer-releases/releases
 
@@ -17,11 +18,135 @@
    - ดู Log ผ่าน SSH (`Logs ล่าสุด`, `Logs สด (CMD → SSH)`, `pm2 monit`) และ Copy REQUEST_KEY จากเครื่องปลายทาง
    - ต้องเป็น `root` หรือ user ที่ `sudo` ได้แบบไม่ถามรหัสผ่าน (NOPASSWD)
 
+---
+
+## 📖 คู่มือการติดตั้ง
+
+ใช้ไฟล์ `HisConnectInstaller.exe` เดียวกันทั้งสองโหมด — ทำตามขั้นตอนของโหมดที่ต้องการ
+
+### สิ่งที่ต้องเตรียม
+
+| | สิ่งที่ต้องมี |
+|---|---|
+| **ทุกโหมด** | Windows 10/11 (x64) · ดาวน์โหลด `.exe` แล้วดับเบิลคลิกได้เลย **ไม่ต้องติดตั้ง .NET Runtime** · อินเทอร์เน็ตสำหรับตรวจอัปเดตจาก GitHub · ถ้า SmartScreen เตือน (ไฟล์ไม่มี digital signature) → **More info → Run anyway** |
+| **โหมด Windows** | **Node.js v24 ขึ้นไป** + npm และ **Git for Windows** (โปรแกรมตรวจให้ แต่ไม่ได้รับติดตั้งให้) · อินเทอร์เน็ตให้ `git clone` / `npm install` · สิทธิ์ Administrator (UAC) สำหรับ Firewall / Auto-Start / `npm -g` · ไฟล์ config เดิมของ HIS-Connect (ถ้ามี) หรือใช้ `config.example` ใน repo |
+| **โหมด Linux (SSH)** | Ubuntu/Debian (`apt`) หรือ CentOS/RHEL/Rocky/Alma (`dnf`/`yum`) · เปิด SSH และรู้ **Host/IP · Port · User** + รหัสผ่าน หรือ Private Key (Ed25519/RSA) · เป็น `root` หรือ `sudo` แบบไม่ถามรหัสผ่าน (NOPASSWD) · อินเทอร์เน็ตบนเครื่องปลายทาง (NodeSource, GitHub, npm) |
+
+> **ไม่ต้องติดตั้งโปรแกรมนี้บนเครื่อง Linux** — โปรแกรมบน Windows จะล็อกอิน SSH ไปสั่งงานให้ทั้งหมด และ**ไม่บันทึกรหัสผ่าน SSH ลงไฟล์** (เก็บในหน่วยความจำเท่านั้น)
+
+### 1) ดาวน์โหลดและเปิดโปรแกรม
+
+1. **ดาวน์โหลด** จากปุ่มในหน้าเว็บ หรือลิงก์ตรง  
+   `https://github.com/mrit018/his-connect-installer-releases/releases/latest/download/HisConnectInstaller.exe`
+2. **ตรวจ SHA-256 (แนะนำ)** — เปิด PowerShell แล้วรัน  
+   `Get-FileHash .\HisConnectInstaller.exe -Algorithm SHA256`  
+   ค่าแฮชต้องตรงกับที่แสดงในกล่องดาวน์โหลดของหน้าเว็บ หรือไฟล์ `latest.json`
+3. **วางไฟล์ในโฟลเดอร์ที่เขียนได้** เช่น `C:\Tools\HisConnectInstaller\` แล้วดับเบิลคลิกเปิดโปรแกรม
+4. **ตรวจหาอัปเดตอัตโนมัติ** — แถบหัวโปรแกรมแสดงเลขเวอร์ชันและเช็ก `latest.json` จาก GitHub ทุกครั้งที่เปิด ถ้ามีรุ่นใหม่จะมีปุ่ม **อัปเดตเลย**
+
+### 2) โหมด 1: Windows (เครื่องนี้)
+
+สลับโหมดที่แถบ **“โหมดติดตั้ง”** ด้านบนสุดเป็น **Windows (เครื่องนี้)**
+
+#### ขั้นที่ 1 — ตั้งค่าตำแหน่งติดตั้ง & config (ทำครั้งแรกครั้งเดียว)
+
+1. **เลือกไดรฟ์ติดตั้ง** — ค่าเริ่มต้น `<ไดรฟ์>\api\his_connect` (ไม่ต้องลง isdb) หรือกด **เลือกโฟลเดอร์...** เพื่อกำหนดตำแหน่งเอง
+2. **นำเข้าไฟล์ config เก่า (ถ้ามี)** — กด **เลือก config เก่า...** ชี้ไฟล์ config เดิม (เว้นว่างได้ถ้ามี `config` ในโฟลเดอร์แล้ว หรือใช้ `config.example` ของ repo)
+3. **ตั้งค่า PM2 / SSL** — กรอก PM2 Name, Instances (-i) 1–16, พอร์ต และติ๊ก **HTTPS (SSL_ENABLE=1)** ถ้าใช้ SSL
+4. **ตรวจ config** — กด **ตรวจ config** เพื่อเช็ก `REQUEST_KEY`, `PM2_NAME`, `SSL_ENABLE`, พอร์ต และลบ UTF-8 BOM (สำรองเป็น `config.bak` ก่อนแก้) · แก้ไขค่าในไฟล์ด้วยปุ่ม **แก้ config** (Notepad)
+5. **คัดลอกไฟล์ SSL (เฉพาะโหมด HTTPS)** — กด **คัดลอกไฟล์ SSL** เพื่อคัดลอก certificate/key ไปไว้ที่ `public\ssl` (ถามยืนยันก่อนเขียนทับ)
+
+#### ขั้นที่ 2 — ติดตั้งครั้งแรก (ทำครั้งเดียวต่อเครื่อง) กดเรียง 1 → 2 → 3 → 4
+
+1. **1) ตรวจระบบ (Node/Git/PM2)** — ตรวจ Node.js (ต้อง ≥ v24), npm, Git, PM2  
+   ถ้าไม่ครบให้ติดตั้ง Node.js 24 จาก [nodejs.org](https://nodejs.org) และ Git จาก [git-scm.com](https://git-scm.com) ก่อน
+2. **2) ลง PM2 & Tools (Global)** — `npm install -g pm2 nodemon typescript ts-node` (ขอสิทธิ์ Administrator ผ่าน UAC)
+3. **3) ติดตั้ง / เริ่มใช้งาน** — `git clone https://github.com/superpck/his-connect` → `npm install` → จัดการ `config` → `pm2 delete` ตัวเดิม → `pm2 start app/app.js -i N --name <PM2 Name>` → `pm2 save`
+4. **4) ตั้ง Auto-Start Windows** — `pm2-windows-startup` + `pm2-startup install`
+5. **เปิด Firewall (ครั้งเดียว)** — เพิ่มกฎ Windows Firewall ตามพอร์ตในช่อง “พอร์ต” (ขอสิทธิ์ Administrator ผ่าน UAC)
+
+> **สำคัญ:** ถ้าโปรแกรมสร้าง `config` จาก `config.example` / `config.default` ให้แก้ค่าเชื่อมต่อฐานข้อมูล HIS และ `REQUEST_KEY` ให้ครบก่อน (ข้ามส่วน `[ISDB]` ได้) แล้วกด **3) ติดตั้ง / เริ่มใช้งาน** อีกครั้ง
+
+#### ขั้นที่ 3 — ใช้งานประจำ (ทำทุกครั้ง)
+
+- **เริ่ม / Restart** — `pm2 restart <PM2 Name>` ใช้หลังแก้ config หรืออัปเดตโค้ด
+- **อัปเดต (git pull)** — ดึงโค้ดใหม่ + `npm install` (ถ้าติ๊ก “รัน npm install ตอนอัปเดต”) แล้ว restart ให้อัตโนมัติ
+- **สถานะ (pm2 status)** · **ทดสอบ /his/alive** · **pm2 save**
+- **Copy API URL** / **Copy REQUEST_KEY** — คัดลอกไปตั้งค่า nRefer / PHER+ (ค่า REQUEST_KEY ไม่แสดงบนจอ)
+- **ระวัง:** **ลบ Service (Delete)** และ **หยุดทั้งหมด (pm2 kill)** — มีกล่องยืนยันก่อนทุกครั้ง
+
+#### ขั้นที่ 4 — ดู Log & ตรวจสอบ
+
+ปุ่มอยู่หัวแผง Log ด้านล่าง: **Logs ล่าสุด** · **Logs สด (CMD)** · **pm2 monit** · **ล้าง Log หน้าจอ** — ทุกปุ่มมี tooltip อธิบายการทำงาน
+
+### 3) โหมด 2: Linux (ระยะไกลผ่าน SSH)
+
+สลับโหมดที่แถบ **“โหมดติดตั้ง”** ด้านบนสุดเป็น **Linux (ระยะไกลผ่าน SSH)**
+
+#### ขั้นที่ 1 — ตั้งค่าการเชื่อมต่อ SSH & config (ทำครั้งแรกครั้งเดียว)
+
+1. **กรอก Host / IP · Port · SSH User** — เช่น `192.168.1.50` · `22` · `ubuntu` (หรือ `root`)
+2. **เลือกวิธียืนยันตัวตน** — **รหัสผ่าน** (เก็บในหน่วยความจำเท่านั้น ไม่บันทึกลงไฟล์) หรือ **Private Key** → กด **เลือกไฟล์...** ชี้ private key (Ed25519/RSA) + ใส่ Passphrase ถ้ามี
+3. **กำหนดโฟลเดอร์ปลายทาง** — absolute path เช่น `/opt/his_connect` แล้วกด **ทดสอบเชื่อมต่อ SSH**
+4. **เตรียมไฟล์ config (อัปโหลด)** — กด **เลือก config เก่า...** ชี้ไฟล์ในเครื่องนี้ → **แก้ config** / **ตรวจ config** ได้ก่อนอัปโหลด ระบบจะอัปโหลดเป็น `<โฟลเดอร์ปลายทาง>/config` (เว้นว่าง = ใช้ไฟล์บนเซิร์ฟเวอร์)
+5. **ตั้งค่า PM2 / SSL** — PM2 Name · Instances (-i) 1–16 · พอร์ต · HTTPS (SSL_ENABLE=1)
+
+#### ขั้นที่ 2 — ติดตั้งครั้งแรกบน Linux (ทำครั้งเดียวต่อเครื่อง) กดเรียง 1 → 2 → 3 → 4
+
+1. **1) ตรวจระบบปลายทาง (SSH)** — ตรวจ OS, package manager, Node.js, Git, PM2, สิทธิ์ sudo, ดิสก์ และ RAM
+2. **2) ลง Node 24 / Git / PM2 & Tools** — ติดตั้ง curl/git/build tools + **Node.js 24 (NodeSource)** + `npm i -g pm2 nodemon typescript ts-node` รองรับ `apt-get` / `dnf` / `yum` และ**รอ apt/dpkg lock** (unattended-upgrades) ให้อัตโนมัติ
+3. **3) ติดตั้ง / เริ่มใช้งาน** — `mkdir` + `chown` → `git clone https://github.com/superpck/his-connect` → `npm install` → อัปโหลด `config` (base64) หรือ fallback `config.txt`/`config.example`/`config.default` → ตรวจ `app/app.js` → `pm2 delete` ตัวเดิม → `pm2 start app/app.js -i N --name <PM2 Name>` → `pm2 save`
+4. **4) ตั้ง Auto-Start (systemd)** — `pm2 startup systemd` + `pm2 save` ให้ PM2 เริ่มเองหลังเปิดเครื่อง Linux
+
+> **สำคัญ:** ถ้ายังไม่มีไฟล์ config บนเครื่องปลายทาง โปรแกรมจะคัดลอกจาก `config.example` / `config.default` ไว้ให้แล้วหยุดรอ — แก้ค่า DB / `REQUEST_KEY` ใน `<โฟลเดอร์ปลายทาง>/config` บนเซิร์ฟเวอร์ (เช่น `sudo nano /opt/his_connect/config`) หรือแก้ไฟล์ในเครื่องนี้แล้วเลือกอัปโหลดใหม่ จากนั้นกด **เริ่ม / Restart**
+>
+> ต้องเป็น `root` หรือ user ที่ `sudo` ได้แบบไม่ถามรหัสผ่าน (NOPASSWD) — ทดสอบด้วย `sudo -n true` · ถ้าใช้ user ปกติสามารถตั้งสิทธิ์ได้ด้วย  
+> `echo "$USER ALL=(ALL) NOPASSWD:ALL" | sudo tee /etc/sudoers.d/hisconnect && sudo chmod 440 /etc/sudoers.d/hisconnect`
+
+#### ขั้นที่ 3 — ใช้งานประจำบน Linux (ทำทุกครั้ง)
+
+- **เริ่ม / Restart** · **อัปเดต (git pull)** (+ ติ๊ก “รัน npm install ตอนอัปเดต”) · **สถานะ (pm2 status)** · **pm2 save**
+- **ทดสอบ /his/alive** — เรียก `http(s)://<Host>:<พอร์ต>/his/alive` จากเครื่องนี้ไปยังเครื่อง Linux  
+  (ต้องเปิดพอร์ตฝั่ง Linux ด้วย เช่น `sudo ufw allow <พอร์ต>/tcp` หรือ `sudo firewall-cmd --add-port=<พอร์ต>/tcp --permanent && sudo firewall-cmd --reload`)
+- **Copy API URL** / **Copy REQUEST_KEY** — ดึงค่า `REQUEST_KEY` จาก config บนเครื่องปลายทางผ่าน SSH แล้วคัดลอกลง Clipboard (ไม่แสดงบนจอ)
+- **ระวัง:** **ลบ Service (Delete)** และ **หยุดทั้งหมด (pm2 kill)** — ถามยืนยันก่อนทุกครั้ง
+
+#### ขั้นที่ 4 — ดู Log & ตรวจสอบ
+
+- **Logs ล่าสุด** — `pm2 logs <PM2 Name> --nostream --lines 150` ผ่าน SSH
+- **Logs สด (CMD)** / **pm2 monit** — เปิดหน้าต่าง `ssh.exe -tt` ไปรันคำสั่งบนเครื่องปลายทาง (โหมดรหัสผ่านให้พิมพ์รหัสในหน้าต่าง SSH)
+- **ล้าง Log หน้าจอ**
+
+### 4) ตรวจสอบหลังติดตั้ง (ทั้ง 2 โหมด)
+
+- [ ] **pm2 status** แสดง service ชื่อ `<PM2 Name>` สถานะ online
+- [ ] **ทดสอบ /his/alive** ผ่าน — API ตอบกลับจากพอร์ตที่ตั้งไว้
+- [ ] เปิดจากเครื่องอื่นในวง LAN ได้: `http://<IP>:<พอร์ต>/his/alive` (Windows เพิ่มกฎ Firewall แล้ว · Linux เปิดพอร์ตใน ufw/firewalld แล้ว)
+- [ ] **Copy API URL** + **Copy REQUEST_KEY** ไปตั้งค่า nRefer / PHER+ เรียบร้อย
+- [ ] ตั้ง Auto-Start แล้ว (Windows ข้อ 4 · Linux ข้อ 4) และกด **pm2 save** ล่าสุด
+- [ ] ถ้าใช้ HTTPS: มีไฟล์ SSL ใน `public\ssl` และ `SSL_ENABLE=1` ใน config
+
+### 5) อัปเดตโปรแกรม
+
+เปิดโปรแกรมทิ้งไว้ ระบบจะตรวจหาอัปเดตจาก GitHub ทุกครั้งที่เปิด — ถ้ามีรุ่นใหม่จะขึ้น **“มีเวอร์ชันใหม่ vX.Y.Z”** พร้อมปุ่ม **อัปเดตเลย** จากนั้นดาวน์โหลด + ตรวจขนาดและ SHA-256 + สลับไฟล์และเปิดเวอร์ชันใหม่ให้เอง (ดูหัวข้อ “ระบบอัปเดตอัตโนมัติ” ด้านล่าง) หรือดาวน์โหลด `.exe` ใหม่จากหน้าเว็บได้ทุกเมื่อ
+
+### 6) แก้ปัญหาเบื้องต้น
+
+- **เปิดโปรแกรมแล้ว Windows SmartScreen เตือน** — ไฟล์ยังไม่ได้ลง digital signature → คลิก **More info → Run anyway** (ควรตรวจ SHA-256 ให้ตรงกับหน้าเว็บก่อนใช้งาน)
+- **ตรวจระบบแล้วไม่พบ Node.js หรือ Node ต่ำกว่า v24** — ติดตั้ง Node.js v24 (LTS) จาก nodejs.org และ Git for Windows จาก git-scm.com แล้วเปิดโปรแกรมใหม่ / กดตรวจอีกครั้ง
+- **ปุ่มติดตั้งค้างที่ “รอ apt/dpkg lock” (โหมด Linux)** — มี unattended-upgrades กำลังทำงานอยู่ สคริปต์จะรอจนล็อกว่างแล้วติดตั้งต่อให้เอง อาจใช้เวลาหลายนาที
+- **ขึ้น “ต้องเป็น root หรือ sudo NOPASSWD”** — ใช้ user `root` หรือตั้งสิทธิ์ sudo แบบไม่ถามรหัสผ่านก่อน (คำสั่งอยู่ด้านบน)
+- **ขึ้น “ไม่พบไฟล์ config” / “ยังไม่มีไฟล์ config”** — Windows: เลือกไฟล์ config ในช่อง “ไฟล์ config เก่า” แล้วกด **3) ติดตั้ง / เริ่มใช้งาน** อีกครั้ง · Linux: แก้ `<โฟลเดอร์ปลายทาง>/config` บนเซิร์ฟเวอร์ (DB / REQUEST_KEY) แล้วกด **เริ่ม / Restart**
+- **ทดสอบ /his/alive ไม่ผ่าน** — ตรวจ **สถานะ (pm2 status)** และ **Logs ล่าสุด** · ตรวจว่า config ตั้งพอร์ต / REQUEST_KEY / SSL ถูกต้อง · ตรวจว่าเปิดพอร์ตใน Firewall แล้ว (Windows Firewall / ufw / firewalld) · โหมด HTTPS ต้องมีไฟล์ SSL ใน `public\ssl`
+- **อัปเดตโปรแกรมไม่สำเร็จ** — ตรวจอินเทอร์เน็ตแล้วกด **ลองใหม่** / **ตรวจอีกครั้ง** หรือดาวน์โหลด `HisConnectInstaller.exe` รุ่นใหม่จากหน้าเว็บไปวางทับไฟล์เดิม
+
+---
+
 ## ไฟล์ใน repo นี้
 
 | ไฟล์ | หน้าที่ |
 |---|---|
-| `index.html` | หน้าเว็บแนะนำ + ปุ่มดาวน์โหลด (GitHub Pages) |
+| `index.html` | หน้าเว็บแนะนำ + คู่มือการติดตั้ง + ปุ่มดาวน์โหลด (GitHub Pages) |
 | `latest.json` | ข้อมูลเวอร์ชันล่าสุดสำหรับ auto-update (`version`, `download_url`, `sha256`, `size`, `notes`, `published_at`) |
 | `screenshot.png`, `screenshot-linux.png`, `screenshot-windows.png`, `favicon.ico` | สื่อสำหรับหน้าเว็บ |
 | GitHub Releases (tag `vX.Y.Z`) | ไฟล์ `HisConnectInstaller.exe` และ `latest.json` ของเวอร์ชันนั้น |

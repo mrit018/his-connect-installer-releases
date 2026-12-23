@@ -83,14 +83,53 @@
   footer{border-top:1px solid var(--line);padding:26px 0 34px;color:var(--muted);font-size:13.5px}
   footer .wrap{display:flex;flex-wrap:wrap;gap:10px 20px;justify-content:space-between;align-items:center}
   code{font-family:"JetBrains Mono",Consolas,monospace;font-size:12.5px;background:#eef2f7;border-radius:6px;padding:1px 6px}
+  /* --- installation manual --- */
+  .jump{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+  .jump a{font-size:13px;font-weight:700;color:var(--blue-d);background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px}
+  .jump a:hover{border-color:#b9d5ee;background:#f2f8fd}
+  .req{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0 0 6px}
+  .req .card{padding:18px 18px 16px}
+  .req .card h4{margin:0 0 6px;font-size:15.5px;font-weight:800}
+  .req .card ul{margin:0;padding-left:18px;font-size:13.5px;color:var(--muted)}
+  .req .card li{margin:4px 0}
+  .manual{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px 24px 22px;box-shadow:0 12px 32px rgba(15,23,42,.06);margin-top:18px}
+  .manual-head{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-bottom:4px}
+  .manual-head h3{margin:0;font-size:20px;font-weight:800;letter-spacing:-.1px}
+  .badge{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:3px 11px;color:#fff;white-space:nowrap}
+  .badge.blue{background:var(--blue)} .badge.green{background:var(--green)} .badge.amber{background:var(--amber)} .badge.grey{background:#55555f}
+  .manual > p.lead-s{color:var(--muted);font-size:14.5px;margin:4px 0 18px}
+  .manual h4{font-size:15.5px;margin:20px 0 10px;font-weight:800}
+  .manual h4:first-of-type{margin-top:0}
+  .flow{list-style:none;counter-reset:f;margin:0;padding:0;display:grid;gap:10px}
+  .flow > li{counter-increment:f;position:relative;padding:11px 14px 11px 50px;background:#f8fafc;border:1px solid var(--line);border-radius:12px;font-size:14px;color:var(--ink)}
+  .flow > li:before{content:counter(f);position:absolute;left:14px;top:11px;width:24px;height:24px;border-radius:7px;background:var(--blue);color:#fff;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
+  .flow.green > li:before{background:var(--green)}
+  .flow > li > b{display:block;font-size:14.5px;margin-bottom:2px}
+  .flow > li span{color:var(--muted);display:block;font-size:13.5px}
+  .flow > li span b{color:var(--ink);font-weight:700}
+  .flow > li span code{word-break:break-word}
+  .callout{margin:14px 0 0;padding:12px 15px;border-radius:12px;background:#fff8ec;border:1px solid #f2d9a8;font-size:13.5px;color:#7a4a07;line-height:1.7}
+  .callout.blue{background:#eff7fd;border-color:#c9e0f5;color:#0b4f80}
+  .callout code{background:rgba(15,23,42,.06)}
+  .checklist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:9px 20px;font-size:14px}
+  .checklist li{padding-left:26px;position:relative;color:var(--muted)}
+  .checklist li:before{content:"✓";position:absolute;left:0;top:0;color:var(--green);font-weight:800}
+  .checklist b{color:var(--ink)}
+  .faq{display:grid;gap:9px}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+  .faq summary{cursor:pointer;font-weight:700;font-size:14.5px}
+  .faq details p{margin:8px 0 0;font-size:14px;color:var(--muted)}
+  .faq details p code{word-break:break-word}
   @media (max-width:880px){
-    .hero-grid,.dl,.modes{grid-template-columns:1fr}
+    .hero-grid,.dl,.modes,.req{grid-template-columns:1fr}
     .cards{grid-template-columns:1fr 1fr}
     .steps{grid-template-columns:1fr 1fr}
+    .checklist{grid-template-columns:1fr}
     h1{font-size:31px}
     nav{display:none}
   }
-  @media (max-width:560px){.cards,.steps{grid-template-columns:1fr}.hero{padding-top:40px}}
+  @media (max-width:1000px){nav{gap:13px;font-size:13.5px}}
+  @media (max-width:560px){.cards,.steps{grid-template-columns:1fr}.hero{padding-top:40px}.manual{padding:18px 16px}}
 </style>
 </head>
 <body>
@@ -100,6 +139,7 @@
     <div class="brand"><img src="favicon.ico" alt=""> HIS-Connect Installer <span class="vpill" id="ver-pill">v1.2.0</span></div>
     <nav>
       <a href="#modes">2 โหมด</a>
+      <a href="#install">คู่มือติดตั้ง</a>
       <a href="#features">ฟีเจอร์</a>
       <a href="#how">การอัปเดต</a>
       <a href="#download">ดาวน์โหลด</a>
@@ -116,7 +156,7 @@
       <p class="lead">ตัวติดตั้ง/ตัวจัดการ HIS-Connect API เขียนด้วย Rust — <strong>โหมด Windows</strong> จัดการ Node.js / PM2 บนเครื่องนี้เหมือนเดิม และ<strong>โหมด Linux</strong> สั่งงานเครื่องปลายทางผ่าน SSH ได้ทั้งรหัสผ่านหรือ Private Key พร้อม<strong>อัปเดตตัวเองอัตโนมัติผ่าน GitHub</strong></p>
       <div class="cta">
         <a class="btn btn-primary" id="dl-main" href="https://github.com/mrit018/his-connect-installer-releases/releases/latest/download/HisConnectInstaller.exe">⬇ ดาวน์โหลดสำหรับ Windows <span id="dl-ver">v1.2.0</span></a>
-        <a class="btn btn-ghost" href="https://github.com/mrit018/his-connect-installer-releases/releases" target="_blank" rel="noopener">Release Notes</a>
+        <a class="btn btn-ghost" href="#install">📖 คู่มือการติดตั้ง</a>
       </div>
       <div class="meta">
         <span>ขนาด <b id="m-size">8.3 MB</b></span>
@@ -145,6 +185,175 @@
       </figure>
     </div>
     <p class="note">โหมด Linux ต้องเป็น <code>root</code> หรือ user ที่ <code>sudo</code> ได้แบบไม่ถามรหัสผ่าน (NOPASSWD) · รองรับ Ubuntu/Debian (apt) และ CentOS/RHEL/Rocky/Alma (dnf/yum) · รหัสผ่าน SSH เก็บในหน่วยความจำของโปรแกรมเท่านั้น ไม่บันทึกลงไฟล์ · ซอร์สโค้ดเป็น private เหมือนเดิม</p>
+  </div>
+</section>
+
+<section id="install" style="padding-top:34px">
+  <div class="wrap">
+    <h2>คู่มือการติดตั้ง</h2>
+    <p class="sub">ทำตามทีละขั้น — ใช้ไฟล์ <code>HisConnectInstaller.exe</code> เดียวกันทั้งโหมด Windows และโหมด Linux (SSH)</p>
+    <div class="jump">
+      <a href="#req">สิ่งที่ต้องเตรียม</a>
+      <a href="#install-win">โหมด Windows</a>
+      <a href="#install-linux">โหมด Linux (SSH)</a>
+      <a href="#verify">ตรวจสอบหลังติดตั้ง</a>
+      <a href="#faq">แก้ปัญหาเบื้องต้น</a>
+    </div>
+
+    <div id="req" class="req">
+      <div class="card">
+        <span class="tag one">ทุกโหมด</span>
+        <h4>เครื่อง Windows ที่จะรันโปรแกรม</h4>
+        <ul>
+          <li>Windows 10/11 (x64) — ดาวน์โหลด <code>.exe</code> แล้วดับเบิลคลิกได้เลย <b>ไม่ต้องติดตั้ง .NET Runtime</b></li>
+          <li>อินเทอร์เน็ตสำหรับตรวจอัปเดตจาก GitHub</li>
+          <li>ถ้า SmartScreen เตือน (ไฟล์ไม่มี digital signature) → <b>More info → Run anyway</b></li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="tag one">โหมด Windows</span>
+        <h4>สำหรับติดตั้งบนเครื่องนี้</h4>
+        <ul>
+          <li><b>Node.js v24 ขึ้นไป</b> + npm และ <b>Git for Windows</b> (ตัวโปรแกรมตรวจให้ แต่ไม่ได้รับติดตั้งให้)</li>
+          <li>อินเทอร์เน็ตให้ <code>git clone</code> / <code>npm install</code></li>
+          <li>สิทธิ์ Administrator (UAC) สำหรับปุ่ม Firewall / Auto-Start / <code>npm -g</code></li>
+          <li>ไฟล์ config ของ HIS-Connect ถ้ามีของเดิม (หรือใช้ <code>config.example</code> ใน repo)</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="tag every">โหมด Linux (SSH)</span>
+        <h4>สำหรับเครื่องปลายทาง</h4>
+        <ul>
+          <li>Ubuntu/Debian (<code>apt</code>) หรือ CentOS/RHEL/Rocky/Alma (<code>dnf</code>/<code>yum</code>)</li>
+          <li>เปิด SSH และรู้ <b>Host/IP · Port · User</b> + รหัสผ่าน หรือ Private Key (Ed25519/RSA)</li>
+          <li>เป็น <code>root</code> หรือ <code>sudo</code> แบบไม่ถามรหัสผ่าน (NOPASSWD)</li>
+          <li>อินเทอร์เน็ตบนเครื่องปลายทาง (NodeSource, GitHub, npm)</li>
+        </ul>
+      </div>
+    </div>
+    <p class="callout blue"><b>ไม่ต้องติดตั้งโปรแกรมนี้บนเครื่อง Linux</b> — โปรแกรมบน Windows จะล็อกอิน SSH ไปสั่งงานให้ทั้งหมด และ<b>ไม่บันทึกรหัสผ่าน SSH ลงไฟล์</b> (เก็บในหน่วยความจำเท่านั้น)</p>
+
+    <!-- 1) download -->
+    <div class="manual">
+      <div class="manual-head"><h3>1) ดาวน์โหลดและเปิดโปรแกรม</h3><span class="badge grey">ทำครั้งเดียว</span></div>
+      <p class="lead-s">ได้ไฟล์ <code>.exe</code> เดียว รันได้ทันที ไม่มีขั้นตอนติดตั้ง</p>
+      <ol class="flow">
+        <li><b>ดาวน์โหลด</b><span>กดปุ่ม “ดาวน์โหลดสำหรับ Windows” ด้านบน หรือลิงก์ตรง <code>github.com/mrit018/his-connect-installer-releases/releases/latest/download/HisConnectInstaller.exe</code></span></li>
+        <li><b>ตรวจ SHA-256 (แนะนำ)</b><span>เปิด PowerShell แล้วรัน <code>Get-FileHash .\HisConnectInstaller.exe -Algorithm SHA256</code> — ค่าแฮชต้องตรงกับที่แสดงในกล่องดาวน์โหลดด้านล่างหรือไฟล์ <code>latest.json</code></span></li>
+        <li><b>วางไฟล์ในโฟลเดอร์ที่เขียนได้</b><span>เช่น <code>C:\Tools\HisConnectInstaller\</code> แล้วดับเบิลคลิกเพื่อเปิดโปรแกรม</span></li>
+        <li><b>ตรวจหาอัปเดตอัตโนมัติ</b><span>แถบหัวโปรแกรมจะแสดงเลขเวอร์ชันและเช็ก <code>latest.json</code> จาก GitHub ทุกครั้งที่เปิด — ถ้ามีรุ่นใหม่จะมีปุ่ม <b>อัปเดตเลย</b></span></li>
+      </ol>
+    </div>
+
+    <!-- 2) Windows mode -->
+    <div class="manual" id="install-win">
+      <div class="manual-head"><h3>2) โหมด 1: Windows (เครื่องนี้)</h3><span class="badge blue">ติดตั้งบนเครื่องนี้</span></div>
+      <p class="lead-s">ใช้เมื่อจะติดตั้ง/รัน HIS-Connect API บนเครื่อง Windows เครื่องนี้โดยตรง — สลับโหมดที่แถบ <b>“โหมดติดตั้ง”</b> ด้านบนสุดเป็น <b>Windows (เครื่องนี้)</b></p>
+
+      <h4>ขั้นที่ 1 — ตั้งค่าตำแหน่งติดตั้ง &amp; config (ทำครั้งแรกครั้งเดียว)</h4>
+      <ol class="flow">
+        <li><b>เลือกไดรฟ์ติดตั้ง</b><span>ค่าเริ่มต้นคือ <code>&lt;ไดรฟ์&gt;\api\his_connect</code> (ไม่ต้องลง isdb) — อยากเปลี่ยนตำแหน่งให้กด <b>เลือกโฟลเดอร์...</b> หรือพิมพ์ในช่อง “โฟลเดอร์ API”</span></li>
+        <li><b>นำเข้าไฟล์ config เก่า (ถ้ามี)</b><span>กด <b>เลือก config เก่า...</b> แล้วชี้ไปที่ไฟล์ config เดิม — เว้นว่างได้ถ้ามี <code>config</code> ในโฟลเดอร์อยู่แล้ว หรือจะใช้ <code>config.example</code> ของ repo</span></li>
+        <li><b>ตั้งค่า PM2 / SSL</b><span>กรอก PM2 Name, Instances (-i) 1–16, พอร์ต และติ๊ก <b>HTTPS (SSL_ENABLE=1)</b> ถ้าใช้ SSL</span></li>
+        <li><b>ตรวจ config</b><span>กด <b>ตรวจ config</b> เพื่อเช็ก <code>REQUEST_KEY</code>, <code>PM2_NAME</code>, <code>SSL_ENABLE</code>, พอร์ต และลบ UTF-8 BOM ให้ (สำรองเป็น <code>config.bak</code> ก่อนแก้) · แก้ค่าในไฟล์ด้วยปุ่ม <b>แก้ config</b> (เปิด Notepad)</span></li>
+        <li><b>คัดลอกไฟล์ SSL (เฉพาะโหมด HTTPS)</b><span>กด <b>คัดลอกไฟล์ SSL</b> เพื่อคัดลอก certificate/key ไปไว้ที่ <code>public\ssl</code> (ถามยืนยันก่อนเขียนทับ)</span></li>
+      </ol>
+
+      <h4>ขั้นที่ 2 — ติดตั้งครั้งแรก (ทำครั้งเดียวต่อเครื่อง) กดเรียง 1 → 2 → 3 → 4</h4>
+      <ol class="flow">
+        <li><b>1) ตรวจระบบ (Node/Git/PM2)</b><span>ตรวจ Node.js (ต้อง ≥ v24), npm, Git, PM2 — ถ้าไม่ครบให้ติดตั้ง Node.js 24 จาก nodejs.org และ Git จาก git-scm.com ก่อน</span></li>
+        <li><b>2) ลง PM2 &amp; Tools (Global)</b><span>ติดตั้ง <code>pm2 nodemon typescript ts-node</code> แบบ global (จะขอสิทธิ์ Administrator ผ่าน UAC)</span></li>
+        <li><b>3) ติดตั้ง / เริ่มใช้งาน</b><span><code>git clone https://github.com/superpck/his-connect</code> → <code>npm install</code> → จัดการ <code>config</code> → <code>pm2 delete</code> ตัวเดิม → <code>pm2 start app/app.js -i N --name &lt;PM2 Name&gt;</code> → <code>pm2 save</code></span></li>
+        <li><b>4) ตั้ง Auto-Start Windows</b><span>ติดตั้ง <code>pm2-windows-startup</code> + <code>pm2-startup install</code> ให้ PM2 เริ่มเองหลังรีบูต</span></li>
+        <li><b>เปิด Firewall (ครั้งเดียว)</b><span>เพิ่มกฎ Windows Firewall ตามพอร์ตในช่อง “พอร์ต” (ต้องอนุญาต Administrator ผ่าน UAC)</span></li>
+      </ol>
+      <p class="callout"><b>สำคัญ:</b> ถ้าโปรแกรมสร้าง <code>config</code> จาก <code>config.example</code> / <code>config.default</code> ให้แก้ค่าเชื่อมต่อฐานข้อมูล HIS และ <code>REQUEST_KEY</code> ให้ครบก่อน (ข้ามส่วน <code>[ISDB]</code> ได้) แล้วกด <b>3) ติดตั้ง / เริ่มใช้งาน</b> อีกครั้ง</p>
+
+      <h4>ขั้นที่ 3 — ใช้งานประจำ (ทำทุกครั้ง)</h4>
+      <div class="manual" style="box-shadow:none;margin-top:0;padding:16px 18px;background:#f8fafc">
+        <ul style="margin:0;padding-left:20px;font-size:14px;color:var(--muted);line-height:1.9">
+          <li><b>เริ่ม / Restart</b> — <code>pm2 restart &lt;PM2 Name&gt;</code> ใช้หลังแก้ config หรืออัปเดตโค้ด</li>
+          <li><b>อัปเดต (git pull)</b> — ดึงโค้ดใหม่ + <code>npm install</code> (ถ้าติ๊ก “รัน npm install ตอนอัปเดต”) แล้ว restart ให้อัตโนมัติ</li>
+          <li><b>สถานะ (pm2 status)</b> · <b>ทดสอบ /his/alive</b> · <b>pm2 save</b></li>
+          <li><b>Copy API URL</b> / <b>Copy REQUEST_KEY</b> — คัดลอกไปตั้งค่า nRefer / PHER+ (ค่า REQUEST_KEY ไม่แสดงบนจอ)</li>
+          <li><b>ระวัง:</b> <b>ลบ Service (Delete)</b> และ <b>หยุดทั้งหมด (pm2 kill)</b> — มีกล่องยืนยันก่อนทุกครั้ง</li>
+        </ul>
+      </div>
+
+      <h4>ขั้นที่ 4 — ดู Log &amp; ตรวจสอบ</h4>
+      <p class="lead-s" style="margin-bottom:0">ปุ่มอยู่หัวแผง Log ด้านล่าง: <b>Logs ล่าสุด</b> · <b>Logs สด (CMD)</b> · <b>pm2 monit</b> · <b>ล้าง Log หน้าจอ</b> — ทุกปุ่มมี tooltip อธิบายการทำงานเมื่อชี้เมาส์ค้างไว้</p>
+    </div>
+
+    <!-- 3) Linux mode -->
+    <div class="manual" id="install-linux">
+      <div class="manual-head"><h3>3) โหมด 2: Linux (ระยะไกลผ่าน SSH)</h3><span class="badge green">สั่งงานเครื่องปลายทาง</span></div>
+      <p class="lead-s">ใช้เมื่อจะติดตั้ง/จัดการ HIS-Connect API บนเครื่อง Linux ผ่าน SSH — สลับโหมดที่แถบ <b>“โหมดติดตั้ง”</b> ด้านบนสุดเป็น <b>Linux (ระยะไกลผ่าน SSH)</b> แล้วกรอกข้อมูลต่อไปนี้</p>
+
+      <h4>ขั้นที่ 1 — ตั้งค่าการเชื่อมต่อ SSH &amp; config (ทำครั้งแรกครั้งเดียว)</h4>
+      <ol class="flow green">
+        <li><b>กรอก Host / IP · Port · SSH User</b><span>เช่น <code>192.168.1.50</code> · <code>22</code> · <code>ubuntu</code> (หรือ <code>root</code>)</span></li>
+        <li><b>เลือกวิธียืนยันตัวตน</b><span><b>รหัสผ่าน</b> → พิมพ์รหัส SSH (เก็บในหน่วยความจำเท่านั้น ไม่บันทึกลงไฟล์) หรือ <b>Private Key</b> → กด <b>เลือกไฟล์...</b> ชี้ไปที่ private key (Ed25519/RSA) + ใส่ Passphrase ถ้ามี</span></li>
+        <li><b>กำหนดโฟลเดอร์ปลายทาง</b><span>ต้องเป็น absolute path เช่น <code>/opt/his_connect</code> แล้วกด <b>ทดสอบเชื่อมต่อ SSH</b> เพื่อเช็กการล็อกอินและดูข้อมูลเครื่องปลายทาง</span></li>
+        <li><b>เตรียมไฟล์ config (อัปโหลด)</b><span>กด <b>เลือก config เก่า...</b> ชี้ไฟล์ในเครื่องนี้ → <b>แก้ config</b> / <b>ตรวจ config</b> ได้ก่อนอัปโหลด — ระบบจะอัปโหลดเป็น <code>&lt;โฟลเดอร์ปลายทาง&gt;/config</code> (เว้นว่าง = ใช้ไฟล์บนเซิร์ฟเวอร์)</span></li>
+        <li><b>ตั้งค่า PM2 / SSL</b><span>PM2 Name · Instances (-i) 1–16 · พอร์ต · HTTPS (SSL_ENABLE=1) — พอร์ต/HTTPS ใช้สำหรับทดสอบ <code>/his/alive</code> และ Copy URL</span></li>
+      </ol>
+
+      <h4>ขั้นที่ 2 — ติดตั้งครั้งแรกบน Linux (ทำครั้งเดียวต่อเครื่อง) กดเรียง 1 → 2 → 3 → 4</h4>
+      <ol class="flow green">
+        <li><b>1) ตรวจระบบปลายทาง (SSH)</b><span>ตรวจ OS, package manager, Node.js, Git, PM2, สิทธิ์ sudo, ดิสก์ และ RAM บนเครื่อง Linux</span></li>
+        <li><b>2) ลง Node 24 / Git / PM2 &amp; Tools</b><span>ติดตั้ง curl/git/build tools + <b>Node.js 24 (NodeSource)</b> + <code>npm i -g pm2 nodemon typescript ts-node</code> — รองรับ <code>apt-get</code> / <code>dnf</code> / <code>yum</code> และ<b>รอ apt/dpkg lock</b> (unattended-upgrades) ให้อัตโนมัติ</span></li>
+        <li><b>3) ติดตั้ง / เริ่มใช้งาน</b><span><code>mkdir</code> + <code>chown</code> → <code>git clone https://github.com/superpck/his-connect</code> → <code>npm install</code> → อัปโหลด <code>config</code> (base64) หรือ fallback <code>config.txt</code>/<code>config.example</code>/<code>config.default</code> → ตรวจ <code>app/app.js</code> → <code>pm2 delete</code> ตัวเดิม → <code>pm2 start app/app.js -i N --name &lt;PM2 Name&gt;</code> → <code>pm2 save</code></span></li>
+        <li><b>4) ตั้ง Auto-Start (systemd)</b><span><code>pm2 startup systemd</code> + <code>pm2 save</code> ให้ PM2 เริ่มเองหลังเปิดเครื่อง Linux</span></li>
+      </ol>
+      <p class="callout"><b>สำคัญ:</b> ถ้ายังไม่มีไฟล์ config บนเครื่องปลายทาง โปรแกรมจะคัดลอกจาก <code>config.example</code> / <code>config.default</code> ไว้ให้แล้วหยุดรอ — ให้แก้ค่า DB / <code>REQUEST_KEY</code> ใน <code>&lt;โฟลเดอร์ปลายทาง&gt;/config</code> บนเซิร์ฟเวอร์ (เช่น <code>sudo nano /opt/his_connect/config</code>) หรือแก้ไฟล์ในเครื่องนี้แล้วเลือกอัปโหลดใหม่ จากนั้นกด <b>เริ่ม / Restart</b></p>
+      <p class="callout blue">ต้องเป็น <code>root</code> หรือ user ที่ <code>sudo</code> ได้แบบไม่ถามรหัสผ่าน (NOPASSWD) — ทดสอบด้วย <code>sudo -n true</code> · ถ้าใช้ user ปกติสามารถตั้งสิทธิ์ได้ด้วย <code>echo "$USER ALL=(ALL) NOPASSWD:ALL" | sudo tee /etc/sudoers.d/hisconnect &amp;&amp; sudo chmod 440 /etc/sudoers.d/hisconnect</code></p>
+
+      <h4>ขั้นที่ 3 — ใช้งานประจำบน Linux (ทำทุกครั้ง)</h4>
+      <div class="manual" style="box-shadow:none;margin-top:0;padding:16px 18px;background:#f8fafc">
+        <ul style="margin:0;padding-left:20px;font-size:14px;color:var(--muted);line-height:1.9">
+          <li><b>เริ่ม / Restart</b> · <b>อัปเดต (git pull)</b> (+ ติ๊ก “รัน npm install ตอนอัปเดต”) · <b>สถานะ (pm2 status)</b> · <b>pm2 save</b></li>
+          <li><b>ทดสอบ /his/alive</b> — เรียก <code>http(s)://&lt;Host&gt;:&lt;พอร์ต&gt;/his/alive</code> จากเครื่องนี้ไปยังเครื่อง Linux (ต้องเปิดพอร์ตฝั่ง Linux ด้วย เช่น <code>sudo ufw allow &lt;พอร์ต&gt;/tcp</code> หรือ <code>sudo firewall-cmd --add-port=&lt;พอร์ต&gt;/tcp --permanent &amp;&amp; sudo firewall-cmd --reload</code>)</li>
+          <li><b>Copy API URL</b> / <b>Copy REQUEST_KEY</b> — ดึงค่า <code>REQUEST_KEY</code> จากไฟล์ config บนเครื่องปลายทางผ่าน SSH แล้วคัดลอกลง Clipboard (ไม่แสดงบนจอ)</li>
+          <li><b>ระวัง:</b> <b>ลบ Service (Delete)</b> และ <b>หยุดทั้งหมด (pm2 kill)</b> — ถามยืนยันก่อนทุกครั้ง</li>
+        </ul>
+      </div>
+
+      <h4>ขั้นที่ 4 — ดู Log &amp; ตรวจสอบ</h4>
+      <p class="lead-s" style="margin-bottom:0"><b>Logs ล่าสุด</b> (<code>pm2 logs &lt;PM2 Name&gt; --nostream --lines 150</code> ผ่าน SSH) · <b>Logs สด (CMD)</b> / <b>pm2 monit</b> — เปิดหน้าต่าง <code>ssh.exe -tt</code> ไปรันคำสั่งบนเครื่องปลายทาง (โหมดรหัสผ่านให้พิมพ์รหัสในหน้าต่าง SSH) · <b>ล้าง Log หน้าจอ</b></p>
+    </div>
+
+    <!-- 4) verify -->
+    <div class="manual" id="verify">
+      <div class="manual-head"><h3>4) ตรวจสอบหลังติดตั้ง</h3><span class="badge grey">ทั้ง 2 โหมด</span></div>
+      <ul class="checklist" style="margin-top:14px">
+        <li><b>pm2 status</b> แสดง service ชื่อ <code>&lt;PM2 Name&gt;</code> สถานะ online</li>
+        <li><b>ทดสอบ /his/alive</b> ผ่าน — API ตอบกลับจากพอร์ตที่ตั้งไว้</li>
+        <li>เปิดจากเครื่องอื่นในวง LAN ได้: <code>http://&lt;IP&gt;:&lt;พอร์ต&gt;/his/alive</code> (Windows เพิ่มกฎ Firewall แล้ว · Linux เปิดพอร์ตใน ufw/firewalld แล้ว)</li>
+        <li><b>Copy API URL</b> + <b>Copy REQUEST_KEY</b> ไปตั้งค่า nRefer / PHER+ เรียบร้อย</li>
+        <li>ตั้ง Auto-Start แล้ว (Windows ข้อ 4 · Linux ข้อ 4) และกด <b>pm2 save</b> ล่าสุด</li>
+        <li>ถ้าใช้ HTTPS: มีไฟล์ SSL ใน <code>public\ssl</code> และ <code>SSL_ENABLE=1</code> ใน config</li>
+      </ul>
+    </div>
+
+    <!-- 5) updates -->
+    <div class="manual">
+      <div class="manual-head"><h3>5) อัปเดตโปรแกรม</h3><span class="badge amber">อัตโนมัติ</span></div>
+      <p class="lead-s" style="margin-bottom:0">เปิดโปรแกรมทิ้งไว้ ระบบจะตรวจหาอัปเดตจาก GitHub ทุกครั้งที่เปิด — ถ้ามีรุ่นใหม่จะขึ้น <b>“มีเวอร์ชันใหม่ vX.Y.Z”</b> พร้อมปุ่ม <b>อัปเดตเลย</b> จากนั้นดาวน์โหลด + ตรวจขนาดและ SHA-256 + สลับไฟล์และเปิดเวอร์ชันใหม่ให้เอง (ดูขั้นตอนที่หัวข้อ <a href="#how">อัปเดตอัตโนมัติทำงานอย่างไร</a>) หรือดาวน์โหลด <code>.exe</code> ใหม่จากปุ่มด้านบนได้ทุกเมื่อ</p>
+    </div>
+
+    <!-- 6) FAQ -->
+    <div class="manual" id="faq">
+      <div class="manual-head"><h3>6) แก้ปัญหาเบื้องต้น</h3><span class="badge grey">FAQ</span></div>
+      <div class="faq" style="margin-top:14px">
+        <details><summary>เปิดโปรแกรมแล้ว Windows SmartScreen เตือน</summary><p>ไฟล์ยังไม่ได้ลง digital signature — คลิก <b>More info → Run anyway</b> (ควรตรวจ SHA-256 ให้ตรงกับหน้าเว็บก่อนเปิดใช้งาน)</p></details>
+        <details><summary>ตรวจระบบแล้วไม่พบ Node.js หรือ Node ต่ำกว่า v24</summary><p>ติดตั้ง Node.js v24 (LTS) จาก nodejs.org และ Git for Windows จาก git-scm.com แล้วเปิดโปรแกรมใหม่ / กดตรวจอีกครั้ง</p></details>
+        <details><summary>ปุ่มติดตั้งค้างที่ “รอ apt/dpkg lock” (โหมด Linux)</summary><p>มี unattended-upgrades กำลังทำงานอยู่ — สคริปต์จะรอจนล็อกว่างแล้วติดตั้งต่อให้เอง อาจใช้เวลาหลายนาที ปล่อยหน้าต่างไว้ได้เลย</p></details>
+        <details><summary>ขึ้นข้อความ “ต้องเป็น root หรือ sudo NOPASSWD”</summary><p>ให้ใช้ user <code>root</code> หรือตั้งสิทธิ์ sudo แบบไม่ถามรหัสผ่านก่อน: <code>echo "$USER ALL=(ALL) NOPASSWD:ALL" | sudo tee /etc/sudoers.d/hisconnect &amp;&amp; sudo chmod 440 /etc/sudoers.d/hisconnect</code></p></details>
+        <details><summary>ขึ้น “ไม่พบไฟล์ config” / “ยังไม่มีไฟล์ config”</summary><p><b>Windows:</b> เลือกไฟล์ config ในช่อง “ไฟล์ config เก่า” แล้วกด <b>3) ติดตั้ง / เริ่มใช้งาน</b> อีกครั้ง · <b>Linux:</b> แก้ <code>&lt;โฟลเดอร์ปลายทาง&gt;/config</code> บนเซิร์ฟเวอร์ให้ครบ (DB / REQUEST_KEY) แล้วกด <b>เริ่ม / Restart</b></p></details>
+        <details><summary>ทดสอบ /his/alive ไม่ผ่าน</summary><p>ตรวจ <b>สถานะ (pm2 status)</b> และ <b>Logs ล่าสุด</b> · ตรวจว่า config ตั้งพอร์ต / REQUEST_KEY / SSL ถูกต้อง · ตรวจว่าเปิดพอร์ตใน Firewall แล้ว (Windows Firewall / ufw / firewalld) · โหมด HTTPS ต้องมีไฟล์ SSL ใน <code>public\ssl</code></p></details>
+        <details><summary>อัปเดตโปรแกรมไม่สำเร็จ</summary><p>ตรวจการเชื่อมต่ออินเทอร์เน็ตแล้วกด <b>ลองใหม่</b> / <b>ตรวจอีกครั้ง</b> — หรือดาวน์โหลด <code>HisConnectInstaller.exe</code> รุ่นใหม่จากหน้าเว็บนี้ไปวางทับไฟล์เดิม</p></details>
+      </div>
+    </div>
   </div>
 </section>
 
