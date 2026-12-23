@@ -1,8 +1,8 @@
 {
-  "version": "1.2.0",
+  "version": "1.2.1",
   "published_at": "2026-12-23",
-  "notes": "เพิ่มโหมดที่ 2: ติดตั้ง/จัดการเครื่อง Linux ผ่าน SSH (รหัสผ่านหรือ Private Key) — ตรวจระบบ, ติดตั้ง Node.js 24 + Git + PM2 อัตโนมัติ (apt/dnf/yum), git clone + npm install + อัปโหลด config + pm2 start, Auto-Start systemd, ใช้งานประจำ/ดู log ผ่าน SSH; โหมด Windows เดิมยังอยู่ครบ + เลือกโหมดได้จากแถบด้านบน",
-  "download_url": "https://github.com/mrit018/his-connect-installer-releases/releases/download/v1.2.0/HisConnectInstaller.exe",
-  "sha256": "e58ec564c80cacbb1919e3a9fcc5c7f741567d140bfdba87e577ae57eee595dc",
-  "size": 8651264
+  "notes": "เปลี่ยนโลโก้/ไอคอนใหม่เป็นมอนอแกรม HC (สีฟ้า-เขียว + จุดโหนดเชื่อมต่อ) ทั้งในโปรแกรม หน้าเว็บ และ favicon — ฟีเจอร์อื่นเหมือน v1.2.0 ทุกอย่าง",
+  "download_url": "https://github.com/mrit018/his-connect-installer-releases/releases/download/v1.2.1/HisConnectInstaller.exe",
+  "sha256": "45b6f51bfcb8c148bc777e343891106c08e128119d9b711bac3902876cb9166e",
+  "size": 8643072
 }

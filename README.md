@@ -148,7 +148,8 @@
 |---|---|
 | `index.html` | หน้าเว็บแนะนำ + คู่มือการติดตั้ง + ปุ่มดาวน์โหลด (GitHub Pages) |
 | `latest.json` | ข้อมูลเวอร์ชันล่าสุดสำหรับ auto-update (`version`, `download_url`, `sha256`, `size`, `notes`, `published_at`) |
-| `screenshot.png`, `screenshot-linux.png`, `screenshot-windows.png`, `favicon.ico` | สื่อสำหรับหน้าเว็บ |
+| `screenshot.png`, `screenshot-linux.png`, `screenshot-windows.png` | ภาพหน้าจอโปรแกรม v1.2.1 (โหมด Windows / Linux) |
+| `favicon.ico`, `icon-256.png` | โลโก้/ไอคอนใหม่มอนอแกรม **HC** (ico หลายขนาด 16–256px + PNG 256px) |
 | GitHub Releases (tag `vX.Y.Z`) | ไฟล์ `HisConnectInstaller.exe` และ `latest.json` ของเวอร์ชันนั้น |
 
 ## ระบบอัปเดตอัตโนมัติ
