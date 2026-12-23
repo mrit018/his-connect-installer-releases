@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HIS-Connect API Installer — ดาวน์โหลดสำหรับ Windows</title>
+<meta name="description" content="HIS-Connect API Installer & Manager (Rust) — ติดตั้ง จัดการ PM2 ตรวจ config ดู Log และอัปเดตอัตโนมัติผ่าน GitHub ในไฟล์ exe เดียว">
+<link rel="icon" href="favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue:#006cb2; --blue-d:#00558c; --green:#16825d; --green-d:#0f6a4b;
+    --ink:#0f172a; --muted:#5b6474; --line:#e3e8f0; --bg:#f4f7fb; --card:#ffffff;
+    --amber:#b45309;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Noto Sans Thai",system-ui,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;-webkit-font-smoothing:antialiased}
+  a{color:var(--blue);text-decoration:none}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+  header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  header .wrap{display:flex;align-items:center;gap:12px;height:62px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;color:var(--ink)}
+  .brand img{width:28px;height:28px}
+  .vpill{font-size:12px;font-weight:700;color:#fff;background:var(--blue);padding:2px 9px;border-radius:999px;letter-spacing:.2px}
+  nav{margin-left:auto;display:flex;gap:18px;font-size:14px;font-weight:600}
+  nav a{color:var(--muted)}
+  nav a:hover{color:var(--blue)}
+  .hero{padding:66px 0 42px;background:
+    radial-gradient(900px 420px at 85% -10%, rgba(0,108,178,.16), transparent 60%),
+    radial-gradient(700px 380px at 0% 20%, rgba(22,130,93,.12), transparent 60%),
+    linear-gradient(180deg,#ffffff 0%, var(--bg) 100%);
+    border-bottom:1px solid var(--line)}
+  .hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:42px;align-items:center}
+  .kicker{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--blue-d);background:#e6f1fb;border:1px solid #c9e0f5;padding:5px 12px;border-radius:999px}
+  h1{font-size:40px;line-height:1.25;margin:16px 0 12px;letter-spacing:-.4px;font-weight:800}
+  h1 span{color:var(--blue)}
+  .lead{font-size:17px;color:var(--muted);margin:0 0 24px;max-width:560px}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  .btn{display:inline-flex;align-items:center;gap:9px;font-weight:700;font-size:16px;padding:13px 22px;border-radius:12px;border:1px solid transparent;transition:.15s;cursor:pointer}
+  .btn-primary{background:linear-gradient(180deg,var(--green),var(--green-d));color:#fff;box-shadow:0 8px 20px rgba(22,130,93,.25)}
+  .btn-primary:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(22,130,93,.32)}
+  .btn-ghost{background:#fff;border-color:var(--line);color:var(--ink)}
+  .btn-ghost:hover{border-color:#c7d2e0}
+  .meta{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;color:var(--muted)}
+  .meta b{color:var(--ink);font-weight:600}
+  .shot{border-radius:16px;border:1px solid var(--line);box-shadow:0 24px 60px rgba(15,23,42,.16);width:100%;display:block;background:#fff}
+  section{padding:54px 0}
+  h2{font-size:28px;letter-spacing:-.2px;margin:0 0 8px;font-weight:800}
+  .sub{color:var(--muted);margin:0 0 26px}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 18px;transition:.15s}
+  .card:hover{box-shadow:0 10px 26px rgba(15,23,42,.07);transform:translateY(-2px)}
+  .tag{display:inline-block;font-size:11.5px;font-weight:700;color:#fff;border-radius:999px;padding:2px 9px;margin-bottom:10px}
+  .tag.one{background:var(--blue)} .tag.every{background:var(--green)} .tag.log{background:#55555f}
+  .card h3{margin:0 0 6px;font-size:16.5px;font-weight:700}
+  .card p{margin:0;font-size:14px;color:var(--muted)}
+  .steps{counter-reset:s;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+  .step:before{counter-increment:s;content:counter(s);display:inline-flex;width:28px;height:28px;border-radius:8px;background:var(--blue);color:#fff;font-weight:800;align-items:center;justify-content:center;font-size:14px;margin-bottom:10px}
+  .step h4{margin:0 0 4px;font-size:15px}
+  .step p{margin:0;font-size:13px;color:var(--muted)}
+  .dl{background:#0f172a;color:#e7edf6;border-radius:18px;padding:30px 28px;display:grid;grid-template-columns:1.05fr .95fr;gap:26px;align-items:center}
+  .dl h2{color:#fff;margin:0 0 6px}
+  .dl p{color:#a9b6c9;margin:0 0 18px;font-size:14.5px}
+  .dl .btn-primary{box-shadow:none}
+  .kv{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:16px;font-size:13px}
+  .kv .row{display:flex;gap:10px;padding:5px 0;border-bottom:1px dashed rgba(255,255,255,.09)}
+  .kv .row:last-child{border-bottom:0}
+  .kv .k{width:86px;flex:none;color:#8fa1b8}
+  .kv .v{word-break:break-all;font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-size:12px;color:#d7e3f4}
+  .notes{color:#f3d9a8;font-size:13px;margin-top:10px;white-space:pre-wrap}
+  footer{border-top:1px solid var(--line);padding:26px 0 34px;color:var(--muted);font-size:13.5px}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px 20px;justify-content:space-between;align-items:center}
+  code{font-family:"JetBrains Mono",Consolas,monospace;font-size:12.5px;background:#eef2f7;border-radius:6px;padding:1px 6px}
+  @media (max-width:880px){
+    .hero-grid,.dl{grid-template-columns:1fr}
+    .cards{grid-template-columns:1fr 1fr}
+    .steps{grid-template-columns:1fr 1fr}
+    h1{font-size:31px}
+    nav{display:none}
+  }
+  @media (max-width:560px){.cards,.steps{grid-template-columns:1fr}.hero{padding-top:40px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="brand"><img src="favicon.ico" alt=""> HIS-Connect Installer <span class="vpill" id="ver-pill">v1.1.0</span></div>
+    <nav>
+      <a href="#features">ฟีเจอร์</a>
+      <a href="#how">การอัปเดต</a>
+      <a href="#download">ดาวน์โหลด</a>
+      <a href="https://github.com/mrit018/his-connect-installer-releases/releases" target="_blank" rel="noopener">Releases</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="kicker">● Windows x64 · ไฟล์ exe เดียว · ไม่ต้องติดตั้ง .NET</span>
+      <h1>ติดตั้งและจัดการ <span>HIS-Connect API</span> บน Windows ในไฟล์เดียว</h1>
+      <p class="lead">ตัวติดตั้งและตัวจัดการ HIS-Connect API (Node.js / PM2) เขียนด้วย Rust — ตั้งค่าโฟลเดอร์และ config, ติดตั้ง PM2, เริ่ม/รีสตาร์ทบริการ, ตรวจ <code>/his/alive</code>, ดู Log และ<strong>อัปเดตตัวเองอัตโนมัติผ่าน GitHub</strong></p>
+      <div class="cta">
+        <a class="btn btn-primary" id="dl-main" href="https://github.com/mrit018/his-connect-installer-releases/releases/latest/download/HisConnectInstaller.exe">⬇ ดาวน์โหลดสำหรับ Windows <span id="dl-ver">v1.1.0</span></a>
+        <a class="btn btn-ghost" href="https://github.com/mrit018/his-connect-installer-releases/releases" target="_blank" rel="noopener">Release Notes</a>
+      </div>
+      <div class="meta">
+        <span>ขนาด <b id="m-size">5.8 MB</b></span>
+        <span>อัปเดตล่าสุด <b id="m-date">2026-12-23</b></span>
+        <span>อัปเดตอัตโนมัติผ่าน <b>GitHub Releases</b></span>
+      </div>
+    </div>
+    <div>
+      <img class="shot" src="screenshot.png" alt="หน้าจอโปรแกรม HIS-Connect API Installer & Manager">
+    </div>
+  </div>
+</div>
+
+<section id="features">
+  <div class="wrap">
+    <h2>ทุกอย่างที่ต้องใช้ จัดหมวดให้ชัด</h2>
+    <p class="sub">หน้าจอแบ่งเป็น <em>ทำครั้งเดียว</em> · <em>ทำทุกครั้ง</em> · <em>ดู Log</em> พร้อมคำอธิบายในโปรแกรม</p>
+    <div class="cards">
+      <div class="card"><span class="tag one">ทำครั้งเดียว</span><h3>ตั้งค่าตำแหน่งติดตั้ง &amp; config</h3><p>เลือกไดรฟ์/โฟลเดอร์, นำเข้า config เก่า, ตั้ง PM2 Name, จำนวน instances, พอร์ต, HTTPS, ตรวจ config และคัดลอกไฟล์ SSL</p></div>
+      <div class="card"><span class="tag one">ทำครั้งเดียว</span><h3>ติดตั้งครั้งแรกครบจบ</h3><p>ตรวจ Node.js 24+ / npm / Git / PM2, ลง Global Packages, <code>git clone</code> + <code>npm install</code> + <code>pm2 start</code>, ตั้ง Auto-Start Windows และเปิด Firewall (UAC)</p></div>
+      <div class="card"><span class="tag every">ทำทุกครั้ง</span><h3>ใช้งานประจำ</h3><p>เริ่ม / Restart, ดูสถานะ PM2, ทดสอบ <code>/his/alive</code>, <code>git pull</code> + <code>npm install</code> แล้ว restart อัตโนมัติ, <code>pm2 save</code>, คัดลอก API URL / REQUEST_KEY</p></div>
+      <div class="card"><span class="tag log">ดู Log</span><h3>Log ในตัว</h3><p>ช่อง Log สีเข้มด้านล่าง แสดงทุกคำสั่งแบบเรียลไทม์ พร้อมปุ่ม Logs ล่าสุด, Logs สด (CMD) และ <code>pm2 monit</code></p></div>
+      <div class="card"><span class="tag one">อัตโนมัติ</span><h3>Auto-Update ผ่าน GitHub</h3><p>ตรวจเวอร์ชันใหม่จาก GitHub ทุกครั้งที่เปิด, แจ้งเตือนบนแถบด้านบน, ดาวน์โหลด ตรวจ SHA-256 แล้วสลับไฟล์และเปิดเวอร์ชันใหม่ให้เอง</p></div>
+      <div class="card"><span class="tag every">เสถียร</span><h3>ไม่ต้องพึ่ง .NET Runtime</h3><p>เป็นไฟล์ exe เดียว รองรับหน้าจอ DPI สูง ฟอนต์ไทยชัดเจน มีเลขเวอร์ชันในหน้าต่างโปรแกรมและใน File Properties ของ Windows</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="how" style="padding-top:8px">
+  <div class="wrap">
+    <h2>อัปเดตอัตโนมัติทำงานอย่างไร</h2>
+    <p class="sub">ทุกครั้งที่เปิดโปรแกรมจะเช็ก <code>latest.json</code> จาก GitHub แบบเงียบ ๆ</p>
+    <div class="steps">
+      <div class="step"><h4>ตรวจเวอร์ชัน</h4><p>เทียบเลขเวอร์ชันในโปรแกรมกับ <code>latest.json</code> ล่าสุดบน GitHub</p></div>
+      <div class="step"><h4>แสดงปุ่มอัปเดต</h4><p>ถ้ามีรุ่นใหม่ จะขึ้น <b>“มีเวอร์ชันใหม่”</b> พร้อมปุ่ม <b>อัปเดตเลย</b> บนแถบด้านบน</p></div>
+      <div class="step"><h4>ดาวน์โหลด + ตรวจ SHA-256</h4><p>ดาวน์โหลดไฟล์ exe รุ่นใหม่จาก GitHub Releases แล้วตรวจขนาดและค่าแฮช SHA-256</p></div>
+      <div class="step"><h4>สลับไฟล์และเปิดใหม่</h4><p>ปิดโปรแกรมเดิม ตัวช่วยจะสลับไฟล์แล้วเปิดเวอร์ชันใหม่ให้อัตโนมัติ</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="download" style="padding-top:8px">
+  <div class="wrap">
+    <div class="dl">
+      <div>
+        <h2>ดาวน์โหลดเวอร์ชันล่าสุด</h2>
+        <p>สำหรับ Windows 10/11 (x64) — ดับเบิลคลิกแล้วใช้งานได้ทันที ไม่ต้องติดตั้งอะไรเพิ่ม<br>ซอร์สโค้ดเป็นแบบ private · ไฟล์โปรแกรมและเว็บนี้เป็น public</p>
+        <div class="cta">
+          <a class="btn btn-primary" id="dl-bottom" href="https://github.com/mrit018/his-connect-installer-releases/releases/latest/download/HisConnectInstaller.exe">⬇ ดาวน์โหลด HisConnectInstaller.exe</a>
+          <a class="btn btn-ghost" href="https://github.com/mrit018/his-connect-installer-releases" target="_blank" rel="noopener" style="background:transparent;color:#dbe6f5;border-color:rgba(255,255,255,.22)">ดูบน GitHub</a>
+        </div>
+        <div class="notes" id="notes"></div>
+      </div>
+      <div class="kv">
+        <div class="row"><span class="k">เวอร์ชัน</span><span class="v" id="k-ver">1.1.0</span></div>
+        <div class="row"><span class="k">เผยแพร่</span><span class="v" id="k-date">2026-12-23</span></div>
+        <div class="row"><span class="k">ขนาด</span><span class="v" id="k-size">5.8 MB</span></div>
+        <div class="row"><span class="k">SHA-256</span><span class="v" id="k-sha">a9a10c6e705d0ce3cdd3a9da469bb4327c27f87a89b44afc41168b6b51e4e379</span></div>
+        <div class="row"><span class="k">อัปเดต</span><span class="v">ในโปรแกรม (GitHub Releases)</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 mrit018 · HIS-Connect API Installer &amp; Manager — Rust port</div>
+    <div>Source: private · <a href="https://github.com/mrit018/his-connect-installer-releases" target="_blank" rel="noopener">Public releases repo</a></div>
+  </div>
+</footer>
+
+<script>
+(async function () {
+  try {
+    const r = await fetch('latest.json?t=' + Date.now(), { cache: 'no-store' });
+    if (!r.ok) return;
+    const d = await r.json();
+    const mb = (d.size / 1048576).toFixed(1) + ' MB';
+    const ver = 'v' + d.version;
+    document.querySelectorAll('#ver-pill, #dl-ver').forEach(el => el.textContent = ver);
+    document.getElementById('m-size').textContent = mb;
+    document.getElementById('m-date').textContent = d.published_at || '-';
+    document.getElementById('dl-main').href = d.download_url;
+    document.getElementById('dl-bottom').href = d.download_url;
+    document.getElementById('k-ver').textContent = d.version;
+    document.getElementById('k-date').textContent = d.published_at || '-';
+    document.getElementById('k-size').textContent = mb;
+    document.getElementById('k-sha').textContent = d.sha256 || '-';
+    document.getElementById('notes').textContent = d.notes ? 'มีอะไรใหม่: ' + d.notes : '';
+    document.title = 'HIS-Connect API Installer ' + ver + ' — ดาวน์โหลดสำหรับ Windows';
+  } catch (e) { /* static fallback already in HTML */ }
+})();
+</script>
+</body>
+</html>
