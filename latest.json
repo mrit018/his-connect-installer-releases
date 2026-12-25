@@ -1,8 +1,8 @@
 {
-  "version": "1.2.2",
-  "published_at": "2026-12-23",
-  "notes": "อัปเดตอัตโนมัติทันทีเมื่อเปิดโปรแกรมแล้วพบเวอร์ชันใหม่ — ดาวน์โหลด + ตรวจ SHA-256 + สลับไฟล์ + เปิดเวอร์ชันใหม่ให้เองโดยไม่ต้องกดปุ่ม 'อัปเดตเลย' (ถ้ากำลังทำงานอยู่จะรอจนงานนั้นเสร็จก่อน)",
-  "download_url": "https://github.com/mrit018/his-connect-installer-releases/releases/download/v1.2.2/HisConnectInstaller.exe",
-  "sha256": "fb7c8513925df02f7360a5e6d8f74ca43ceb05ab714c8ce37c9dd974019669d0",
-  "size": 8643584
+  "version": "1.2.3",
+  "published_at": "2026-12-25",
+  "notes": "เพิ่มระบบตรวจสอบ config เทียบกับ config.sample — ตรวจคีย์จำเป็นที่ขาด/เว้นว่าง, ค่าที่ยังเป็นค่าตัวอย่าง (HOSPCODE=00000, user/password, REQUEST_KEY/SECRET_KEY/MOPH_ERP_APIKEY), คีย์ที่ไม่มีในไฟล์ตัวอย่าง, HOSPCODE ต้องมี 5 หรือ 9 หลัก, HIS_DB_CLIENT ต้องรองรับ และต้องมี API Key จริง (NREFER_APIKEY/MOPH_ERP_APIKEY) — ใช้ได้ทั้งโหมด Windows และ Linux",
+  "download_url": "https://github.com/mrit018/his-connect-installer-releases/releases/download/v1.2.3/HisConnectInstaller.exe",
+  "sha256": "8c4176f90e9cabefc258c8af5eb8449ce315b64a843efc2a0c1f2f692824cf23",
+  "size": 8679936
 }

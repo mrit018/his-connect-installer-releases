@@ -137,7 +137,7 @@
 
 <header>
   <div class="wrap">
-    <div class="brand"><img src="favicon.ico" alt=""> HIS-Connect Installer <span class="vpill" id="ver-pill">v1.2.2</span></div>
+    <div class="brand"><img src="favicon.ico" alt=""> HIS-Connect Installer <span class="vpill" id="ver-pill">v1.2.3</span></div>
     <nav>
       <a href="#modes">2 โหมด</a>
       <a href="#install">คู่มือติดตั้ง</a>
@@ -156,17 +156,17 @@
       <h1>ติดตั้งและจัดการ <span>HIS-Connect API</span> ทั้งบน Windows และ Linux ในไฟล์เดียว</h1>
       <p class="lead">ตัวติดตั้ง/ตัวจัดการ HIS-Connect API เขียนด้วย Rust — <strong>โหมด Windows</strong> จัดการ Node.js / PM2 บนเครื่องนี้เหมือนเดิม และ<strong>โหมด Linux</strong> สั่งงานเครื่องปลายทางผ่าน SSH ได้ทั้งรหัสผ่านหรือ Private Key พร้อม<strong>อัปเดตตัวเองอัตโนมัติผ่าน GitHub</strong></p>
       <div class="cta">
-        <a class="btn btn-primary" id="dl-main" href="https://github.com/mrit018/his-connect-installer-releases/releases/latest/download/HisConnectInstaller.exe">⬇ ดาวน์โหลดสำหรับ Windows <span id="dl-ver">v1.2.2</span></a>
+        <a class="btn btn-primary" id="dl-main" href="https://github.com/mrit018/his-connect-installer-releases/releases/latest/download/HisConnectInstaller.exe">⬇ ดาวน์โหลดสำหรับ Windows <span id="dl-ver">v1.2.3</span></a>
         <a class="btn btn-ghost" href="#install">📖 คู่มือการติดตั้ง</a>
       </div>
       <div class="meta">
-        <span>ขนาด <b id="m-size">8.2 MB</b></span>
-        <span>อัปเดตล่าสุด <b id="m-date">2026-12-23</b></span>
+        <span>ขนาด <b id="m-size">8.3 MB</b></span>
+        <span>อัปเดตล่าสุด <b id="m-date">2026-12-25</b></span>
         <span>2 โหมด: <b>Windows</b> · <b>Linux (SSH)</b></span>
       </div>
     </div>
     <div>
-      <img class="shot" src="screenshot.png" alt="หน้าจอโหมด Windows ของ HIS-Connect API Installer & Manager v1.2.2">
+      <img class="shot" src="screenshot.png" alt="หน้าจอโหมด Windows ของ HIS-Connect API Installer & Manager v1.2.3">
     </div>
   </div>
 </div>
@@ -256,7 +256,7 @@
         <li><b>เลือกไดรฟ์ติดตั้ง</b><span>ค่าเริ่มต้นคือ <code>&lt;ไดรฟ์&gt;\api\his_connect</code> (ไม่ต้องลง isdb) — อยากเปลี่ยนตำแหน่งให้กด <b>เลือกโฟลเดอร์...</b> หรือพิมพ์ในช่อง “โฟลเดอร์ API”</span></li>
         <li><b>นำเข้าไฟล์ config เก่า (ถ้ามี)</b><span>กด <b>เลือก config เก่า...</b> แล้วชี้ไปที่ไฟล์ config เดิม — เว้นว่างได้ถ้ามี <code>config</code> ในโฟลเดอร์อยู่แล้ว หรือจะใช้ <code>config.example</code> ของ repo</span></li>
         <li><b>ตั้งค่า PM2 / SSL</b><span>กรอก PM2 Name, Instances (-i) 1–16, พอร์ต และติ๊ก <b>HTTPS (SSL_ENABLE=1)</b> ถ้าใช้ SSL</span></li>
-        <li><b>ตรวจ config</b><span>กด <b>ตรวจ config</b> เพื่อเช็ก <code>REQUEST_KEY</code>, <code>PM2_NAME</code>, <code>SSL_ENABLE</code>, พอร์ต และลบ UTF-8 BOM ให้ (สำรองเป็น <code>config.bak</code> ก่อนแก้) · แก้ค่าในไฟล์ด้วยปุ่ม <b>แก้ config</b> (เปิด Notepad)</span></li>
+        <li><b>ตรวจ config (เทียบกับ config.sample)</b><span>กด <b>ตรวจ config</b> เพื่อเช็ก <code>REQUEST_KEY</code>, <code>PM2_NAME</code>, <code>SSL_ENABLE</code>, พอร์ต และลบ UTF-8 BOM ให้ (สำรองเป็น <code>config.bak</code> ก่อนแก้) · ตรวจเทียบกับไฟล์ตัวอย่าง <code>config.sample</code> / <code>config.example</code> เพิ่มเติม: คีย์จำเป็นที่ขาดหรือเว้นว่าง, ค่าที่ยังเป็นค่าตัวอย่าง (เช่น <code>HOSPCODE=00000</code>, <code>HIS_DB_USER=user</code>, <code>HIS_DB_PASSWORD=password</code>, <code>REQUEST_KEY</code>/<code>SECRET_KEY</code>/<code>MOPH_ERP_APIKEY</code>), <code>HOSPCODE</code> ต้องมี 5 หรือ 9 หลัก, <code>HIS_DB_CLIENT</code> ต้องเป็นค่าที่รองรับ และต้องมี API Key จริง (<code>NREFER_APIKEY</code> หรือ <code>MOPH_ERP_APIKEY</code>) · แก้ค่าในไฟล์ด้วยปุ่ม <b>แก้ config</b> (เปิด Notepad)</span></li>
         <li><b>คัดลอกไฟล์ SSL (เฉพาะโหมด HTTPS)</b><span>กด <b>คัดลอกไฟล์ SSL</b> เพื่อคัดลอก certificate/key ไปไว้ที่ <code>public\ssl</code> (ถามยืนยันก่อนเขียนทับ)</span></li>
       </ol>
 
@@ -295,7 +295,7 @@
         <li><b>กรอก Host / IP · Port · SSH User</b><span>เช่น <code>192.168.1.50</code> · <code>22</code> · <code>ubuntu</code> (หรือ <code>root</code>)</span></li>
         <li><b>เลือกวิธียืนยันตัวตน</b><span><b>รหัสผ่าน</b> → พิมพ์รหัส SSH (เก็บในหน่วยความจำเท่านั้น ไม่บันทึกลงไฟล์) หรือ <b>Private Key</b> → กด <b>เลือกไฟล์...</b> ชี้ไปที่ private key (Ed25519/RSA) + ใส่ Passphrase ถ้ามี</span></li>
         <li><b>กำหนดโฟลเดอร์ปลายทาง</b><span>ต้องเป็น absolute path เช่น <code>/opt/his_connect</code> แล้วกด <b>ทดสอบเชื่อมต่อ SSH</b> เพื่อเช็กการล็อกอินและดูข้อมูลเครื่องปลายทาง</span></li>
-        <li><b>เตรียมไฟล์ config (อัปโหลด)</b><span>กด <b>เลือก config เก่า...</b> ชี้ไฟล์ในเครื่องนี้ → <b>แก้ config</b> / <b>ตรวจ config</b> ได้ก่อนอัปโหลด — ระบบจะอัปโหลดเป็น <code>&lt;โฟลเดอร์ปลายทาง&gt;/config</code> (เว้นว่าง = ใช้ไฟล์บนเซิร์ฟเวอร์)</span></li>
+        <li><b>เตรียมไฟล์ config (อัปโหลด)</b><span>กด <b>เลือก config เก่า...</b> ชี้ไฟล์ในเครื่องนี้ → <b>แก้ config</b> / <b>ตรวจ config</b> (ตรวจเทียบกับ <code>config.sample</code> เช่นเดียวกับโหมด Windows) ได้ก่อนอัปโหลด — ระบบจะอัปโหลดเป็น <code>&lt;โฟลเดอร์ปลายทาง&gt;/config</code> (เว้นว่าง = ใช้ไฟล์บนเซิร์ฟเวอร์)</span></li>
         <li><b>ตั้งค่า PM2 / SSL</b><span>PM2 Name · Instances (-i) 1–16 · พอร์ต · HTTPS (SSL_ENABLE=1) — พอร์ต/HTTPS ใช้สำหรับทดสอบ <code>/his/alive</code> และ Copy URL</span></li>
       </ol>
 
@@ -351,6 +351,7 @@
         <details><summary>ปุ่มติดตั้งค้างที่ “รอ apt/dpkg lock” (โหมด Linux)</summary><p>มี unattended-upgrades กำลังทำงานอยู่ — สคริปต์จะรอจนล็อกว่างแล้วติดตั้งต่อให้เอง อาจใช้เวลาหลายนาที ปล่อยหน้าต่างไว้ได้เลย</p></details>
         <details><summary>ขึ้นข้อความ “ต้องเป็น root หรือ sudo NOPASSWD”</summary><p>ให้ใช้ user <code>root</code> หรือตั้งสิทธิ์ sudo แบบไม่ถามรหัสผ่านก่อน: <code>echo "$USER ALL=(ALL) NOPASSWD:ALL" | sudo tee /etc/sudoers.d/hisconnect &amp;&amp; sudo chmod 440 /etc/sudoers.d/hisconnect</code></p></details>
         <details><summary>ขึ้น “ไม่พบไฟล์ config” / “ยังไม่มีไฟล์ config”</summary><p><b>Windows:</b> เลือกไฟล์ config ในช่อง “ไฟล์ config เก่า” แล้วกด <b>3) ติดตั้ง / เริ่มใช้งาน</b> อีกครั้ง · <b>Linux:</b> แก้ <code>&lt;โฟลเดอร์ปลายทาง&gt;/config</code> บนเซิร์ฟเวอร์ให้ครบ (DB / REQUEST_KEY) แล้วกด <b>เริ่ม / Restart</b></p></details>
+        <details><summary>ตรวจ config ขึ้นว่าขาดคีย์ / ค่ายังเป็นค่าตัวอย่างจาก config.sample</summary><p>เปิดไฟล์ <code>config.sample</code> / <code>config.example</code> เทียบแล้วเพิ่มคีย์ที่ขาด หรือคัดลอกค่าจริงแทนค่าตัวอย่าง: ตั้ง <code>HOSPCODE</code> เป็นรหัสโรงพยาบาลจริง 5 หรือ 9 หลัก, ตั้งค่า <code>HIS_DB_*</code> ให้เป็นฐานข้อมูลจริง, ตั้ง API Key จริงที่ <code>NREFER_APIKEY</code> หรือ <code>MOPH_ERP_APIKEY</code> (ห้ามใช้ค่าตัวอย่างที่มีคำว่า “กรุณา” หรือ “ใส่อะไรก็ได้”) และตรวจว่า <code>HIS_DB_CLIENT</code> เป็น mysql / mysql2 / pg / mssql / oracledb — ระบบจะหาไฟล์ตัวอย่างจาก <code>config.sample</code> → <code>config.example</code> → <code>config.default</code> ในโฟลเดอร์เดียวกับ config ก่อน ถ้าไม่มีจะใช้ตัวอย่างที่ฝังในโปรแกรม</p></details>
         <details><summary>ทดสอบ /his/alive ไม่ผ่าน</summary><p>ตรวจ <b>สถานะ (pm2 status)</b> และ <b>Logs ล่าสุด</b> · ตรวจว่า config ตั้งพอร์ต / REQUEST_KEY / SSL ถูกต้อง · ตรวจว่าเปิดพอร์ตใน Firewall แล้ว (Windows Firewall / ufw / firewalld) · โหมด HTTPS ต้องมีไฟล์ SSL ใน <code>public\ssl</code></p></details>
         <details><summary>อัปเดตโปรแกรมไม่สำเร็จ / อยากอัปเดตใหม่ทันที</summary><p>ระบบอัปเดตอัตโนมัติทันทีเมื่อเปิดโปรแกรม — ถ้าดาวน์โหลดไม่สำเร็จให้ตรวจอินเทอร์เน็ตแล้วกด <b>ลองใหม่</b> / <b>ตรวจอีกครั้ง</b> หรือดาวน์โหลด <code>HisConnectInstaller.exe</code> รุ่นใหม่จากหน้าเว็บนี้ไปวางทับไฟล์เดิม</p></details>
       </div>
@@ -363,7 +364,7 @@
     <h2>ทุกอย่างที่ต้องใช้ จัดหมวดให้ชัด</h2>
     <p class="sub">หน้าจอแบ่งเป็น <em>ทำครั้งเดียว</em> · <em>ทำทุกครั้ง</em> · <em>ดู Log</em> พร้อมคำอธิบายในโปรแกรม</p>
     <div class="cards">
-      <div class="card"><span class="tag one">ทำครั้งเดียว</span><h3>ตั้งค่าตำแหน่งติดตั้ง &amp; config</h3><p>เลือกไดรฟ์/โฟลเดอร์, นำเข้า config เก่า, ตั้ง PM2 Name, จำนวน instances, พอร์ต, HTTPS, ตรวจ config และคัดลอกไฟล์ SSL</p></div>
+      <div class="card"><span class="tag one">ทำครั้งเดียว</span><h3>ตั้งค่าตำแหน่งติดตั้ง &amp; config</h3><p>เลือกไดรฟ์/โฟลเดอร์, นำเข้า config เก่า, ตั้ง PM2 Name, จำนวน instances, พอร์ต, HTTPS, <b>ตรวจ config เทียบกับ config.sample</b> (คีย์ขาด/ว่าง/ค่าตัวอย่าง, HOSPCODE, HIS_DB_CLIENT, API Key) และคัดลอกไฟล์ SSL</p></div>
       <div class="card"><span class="tag one">ทำครั้งเดียว</span><h3>ติดตั้งครั้งแรกบน Windows</h3><p>ตรวจ Node.js 24+ / npm / Git / PM2, ลง Global Packages, <code>git clone</code> + <code>npm install</code> + <code>pm2 start</code>, ตั้ง Auto-Start Windows และเปิด Firewall (UAC)</p></div>
       <div class="card"><span class="tag one">ทำครั้งเดียว</span><h3>โหมด Linux ผ่าน SSH</h3><p>รองรับ Password และ Private Key (Ed25519/RSA), ติดตั้ง Node.js 24 + Git + PM2 อัตโนมัติ, รอ apt/dpkg lock ให้, clone + npm install + อัปโหลด config + pm2 start, Auto-Start systemd</p></div>
       <div class="card"><span class="tag every">ทำทุกครั้ง</span><h3>ใช้งานประจำ</h3><p>เริ่ม / Restart, ดูสถานะ PM2, ทดสอบ <code>/his/alive</code>, <code>git pull</code> + <code>npm install</code> แล้ว restart อัตโนมัติ, <code>pm2 save</code>, คัดลอก API URL / REQUEST_KEY (ดึงจากเครื่อง Linux ผ่าน SSH ได้)</p></div>
@@ -399,10 +400,10 @@
         <div class="notes" id="notes"></div>
       </div>
       <div class="kv">
-        <div class="row"><span class="k">เวอร์ชัน</span><span class="v" id="k-ver">1.2.2</span></div>
-        <div class="row"><span class="k">เผยแพร่</span><span class="v" id="k-date">2026-12-23</span></div>
-        <div class="row"><span class="k">ขนาด</span><span class="v" id="k-size">8.2 MB</span></div>
-        <div class="row"><span class="k">SHA-256</span><span class="v" id="k-sha">fb7c8513925df02f7360a5e6d8f74ca43ceb05ab714c8ce37c9dd974019669d0</span></div>
+        <div class="row"><span class="k">เวอร์ชัน</span><span class="v" id="k-ver">1.2.3</span></div>
+        <div class="row"><span class="k">เผยแพร่</span><span class="v" id="k-date">2026-12-25</span></div>
+        <div class="row"><span class="k">ขนาด</span><span class="v" id="k-size">8.3 MB</span></div>
+        <div class="row"><span class="k">SHA-256</span><span class="v" id="k-sha">8c4176f90e9cabefc258c8af5eb8449ce315b64a843efc2a0c1f2f692824cf23</span></div>
         <div class="row"><span class="k">อัปเดต</span><span class="v">ในโปรแกรม (GitHub Releases)</span></div>
         <div class="row"><span class="k">โหมด</span><span class="v">Windows / Linux (SSH)</span></div>
       </div>
