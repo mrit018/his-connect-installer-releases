@@ -1,8 +1,8 @@
 {
-  "version": "1.2.3",
+  "version": "1.3.0",
   "published_at": "2026-12-25",
-  "notes": "เพิ่มระบบตรวจสอบ config เทียบกับ config.sample — ตรวจคีย์จำเป็นที่ขาด/เว้นว่าง, ค่าที่ยังเป็นค่าตัวอย่าง (HOSPCODE=00000, user/password, REQUEST_KEY/SECRET_KEY/MOPH_ERP_APIKEY), คีย์ที่ไม่มีในไฟล์ตัวอย่าง, HOSPCODE ต้องมี 5 หรือ 9 หลัก, HIS_DB_CLIENT ต้องรองรับ และต้องมี API Key จริง (NREFER_APIKEY/MOPH_ERP_APIKEY) — ใช้ได้ทั้งโหมด Windows และ Linux",
-  "download_url": "https://github.com/mrit018/his-connect-installer-releases/releases/download/v1.2.3/HisConnectInstaller.exe",
-  "sha256": "8c4176f90e9cabefc258c8af5eb8449ce315b64a843efc2a0c1f2f692824cf23",
-  "size": 8679936
+  "notes": "เพิ่มแดชบอร์ดบริการ (0) แดชบอร์ดบริการ) ใช้ได้ทั้งโหมด Windows และ Linux ผ่าน SSH — สถานะบริการ + uptime, ปุ่มเริ่มบริการใหม่ / หยุดบริการ / เริ่มบริการ / ทดสอบบริการ, การ์ดบริการ (API URL, เวอร์ชัน, PM2, RAM/CPU), การ์ดฐานข้อมูล HIS จาก config, การ์ดตรวจสอบ API (/his/alive) และตารางงานส่งข้อมูล (updateAlive, sendBedOccupancy, sendWardName, sendBedNo, mophIot, opdTimeService, sendNRefer, sendISOnline) รีเฟรชอัตโนมัติทุก 10 วินาที",
+  "download_url": "https://github.com/mrit018/his-connect-installer-releases/releases/download/v1.3.0/HisConnectInstaller.exe",
+  "sha256": "a1bcbfa385aa68505e34b024357851a2d98f1d774faa27a728da4e2bf0ad5abb",
+  "size": 8843776
 }

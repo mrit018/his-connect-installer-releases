@@ -137,9 +137,10 @@
 
 <header>
   <div class="wrap">
-    <div class="brand"><img src="favicon.ico" alt=""> HIS-Connect Installer <span class="vpill" id="ver-pill">v1.2.3</span></div>
+    <div class="brand"><img src="favicon.ico" alt=""> HIS-Connect Installer <span class="vpill" id="ver-pill">v1.3.0</span></div>
     <nav>
       <a href="#modes">2 โหมด</a>
+      <a href="#dashboard">แดชบอร์ด</a>
       <a href="#install">คู่มือติดตั้ง</a>
       <a href="#features">ฟีเจอร์</a>
       <a href="#how">การอัปเดต</a>
@@ -156,17 +157,17 @@
       <h1>ติดตั้งและจัดการ <span>HIS-Connect API</span> ทั้งบน Windows และ Linux ในไฟล์เดียว</h1>
       <p class="lead">ตัวติดตั้ง/ตัวจัดการ HIS-Connect API เขียนด้วย Rust — <strong>โหมด Windows</strong> จัดการ Node.js / PM2 บนเครื่องนี้เหมือนเดิม และ<strong>โหมด Linux</strong> สั่งงานเครื่องปลายทางผ่าน SSH ได้ทั้งรหัสผ่านหรือ Private Key พร้อม<strong>อัปเดตตัวเองอัตโนมัติผ่าน GitHub</strong></p>
       <div class="cta">
-        <a class="btn btn-primary" id="dl-main" href="https://github.com/mrit018/his-connect-installer-releases/releases/latest/download/HisConnectInstaller.exe">⬇ ดาวน์โหลดสำหรับ Windows <span id="dl-ver">v1.2.3</span></a>
+        <a class="btn btn-primary" id="dl-main" href="https://github.com/mrit018/his-connect-installer-releases/releases/latest/download/HisConnectInstaller.exe">⬇ ดาวน์โหลดสำหรับ Windows <span id="dl-ver">v1.3.0</span></a>
         <a class="btn btn-ghost" href="#install">📖 คู่มือการติดตั้ง</a>
       </div>
       <div class="meta">
-        <span>ขนาด <b id="m-size">8.3 MB</b></span>
+        <span>ขนาด <b id="m-size">8.4 MB</b></span>
         <span>อัปเดตล่าสุด <b id="m-date">2026-12-25</b></span>
         <span>2 โหมด: <b>Windows</b> · <b>Linux (SSH)</b></span>
       </div>
     </div>
     <div>
-      <img class="shot" src="screenshot.png" alt="หน้าจอโหมด Windows ของ HIS-Connect API Installer & Manager v1.2.3">
+      <img class="shot" src="screenshot.png" alt="หน้าจอโหมด Windows ของ HIS-Connect API Installer & Manager v1.3.0">
     </div>
   </div>
 </div>
@@ -195,6 +196,7 @@
     <p class="sub">ทำตามทีละขั้น — ใช้ไฟล์ <code>HisConnectInstaller.exe</code> เดียวกันทั้งโหมด Windows และโหมด Linux (SSH)</p>
     <div class="jump">
       <a href="#req">สิ่งที่ต้องเตรียม</a>
+      <a href="#dashboard">แดชบอร์ดบริการ</a>
       <a href="#install-win">โหมด Windows</a>
       <a href="#install-linux">โหมด Linux (SSH)</a>
       <a href="#verify">ตรวจสอบหลังติดตั้ง</a>
@@ -244,6 +246,19 @@
         <li><b>วางไฟล์ในโฟลเดอร์ที่เขียนได้</b><span>เช่น <code>C:\Tools\HisConnectInstaller\</code> แล้วดับเบิลคลิกเพื่อเปิดโปรแกรม</span></li>
         <li><b>อัปเดตอัตโนมัติทันที</b><span>แถบหัวโปรแกรมจะแสดงเลขเวอร์ชันและเช็ก <code>latest.json</code> จาก GitHub ทุกครั้งที่เปิด — ถ้ามีรุ่นใหม่จะ<b>ดาวน์โหลด + ติดตั้ง + เปิดเวอร์ชันใหม่ให้เองทันที ไม่ต้องกดปุ่ม</b></span></li>
       </ol>
+    </div>
+
+    <!-- dashboard (v1.3.0) -->
+    <div class="manual" id="dashboard">
+      <div class="manual-head"><h3>แดชบอร์ดบริการ (0) แดชบอร์ดบริการ)</h3><span class="badge amber">v1.3.0 ใหม่</span></div>
+      <p class="lead-s">อยู่ด้านบนสุดของโปรแกรม ใช้ได้ทั้งโหมด Windows และโหมด Linux (ผ่าน SSH) — รีเฟรชอัตโนมัติทุก 10 วินาที หรือกด <b>รีเฟรช</b> เอง</p>
+      <ol class="flow">
+        <li><b>แถบสถานะ + ปุ่มควบคุม</b><span>แสดง <b>● บริการกำลังทำงาน</b> / <b>■ บริการหยุดอยู่</b> พร้อมเวลาเริ่มและ uptime (เช่น ทำงานมาแล้ว 3 ชม. 5 นาที) · ปุ่ม <b>เริ่มบริการใหม่</b> (<code>pm2 restart</code>) · <b>หยุดบริการ</b> (<code>pm2 stop</code> — ถามยืนยันก่อน) · <b>เริ่มบริการ</b> (<code>pm2 start</code> เมื่อบริการหยุดอยู่) · <b>ทดสอบบริการ</b> (เรียก <code>/his/alive</code> + แสดง URL สำหรับ nRefer/PHER+)</span></li>
+        <li><b>รายละเอียด ▾ (กดเพื่อแสดง/ซ่อน)</b><span>การ์ด <b>บริการ</b> — API URL, เวอร์ชัน/ชื่อบริการ/Runtime (อ่านจาก <code>GET /</code> ของ API), PM2 Name/สถานะ/PID/Restart สะสม/RAM/CPU · การ์ด <b>ฐานข้อมูล HIS</b> — จาก <code>config</code>: HOSPCODE, HIS_PROVIDER, DB client @ host:port/ชื่อฐานข้อมูล, ผู้ใช้, charset, query timeout (ไม่แสดงรหัสผ่าน) · การ์ด <b>ตรวจสอบ API</b> — ผล <code>/his/alive</code> และเวลาที่ API เริ่มทำงาน</span></li>
+        <li><b>ตารางงานส่งข้อมูล</b><span>กำหนดการของงานอัตโนมัติใน HIS-Connect API: <code>updateAlive</code>, <code>sendBedOccupancy</code>, <code>sendWardName</code>, <code>sendBedNo</code>, <code>mophIot</code>, <code>opdTimeService</code>, <code>sendNRefer</code> (เปิด/ปิดตาม <code>NREFER_AUTO_SEND</code> + ทุกกี่นาที), <code>sendISOnline</code> (ตาม <code>IS_AUTO_SEND</code>)</span></li>
+      </ol>
+      <p class="callout blue"><b>โหมด Linux:</b> หลังกรอก Host / IP / User / รหัสผ่าน (หรือ Private Key) ให้กด <b>รีเฟรช</b> เพื่อดึงสถานะจากเครื่องปลายทางผ่าน SSH (อ่าน <code>pm2 jlist</code> + <code>config</code> จากโฟลเดอร์ปลายทาง) แล้วโปรแกรมจะรีเฟรชอัตโนมัติทุก 10 วินาที</p>
+      <p class="callout"><b>หมายเหตุ:</b> ปุ่ม “ส่งทันที” (manual trigger) และการ์ด Token ส่วนกลาง ในภาพ HIS Connect Desktop v4 ต้องใช้ <b>HIS-Connect v4 API</b> — รุ่นที่ติดตั้งผ่าน Node v3 (superpck/his-connect) ยังไม่เปิด endpoint เหล่านี้ จึงแสดงเป็นตารางกำหนดการ + สถานะเปิด/ปิดใช้งานแทน</p>
     </div>
 
     <!-- 2) Windows mode -->
@@ -370,6 +385,8 @@
       <div class="card"><span class="tag every">ทำทุกครั้ง</span><h3>ใช้งานประจำ</h3><p>เริ่ม / Restart, ดูสถานะ PM2, ทดสอบ <code>/his/alive</code>, <code>git pull</code> + <code>npm install</code> แล้ว restart อัตโนมัติ, <code>pm2 save</code>, คัดลอก API URL / REQUEST_KEY (ดึงจากเครื่อง Linux ผ่าน SSH ได้)</p></div>
       <div class="card"><span class="tag log">ดู Log</span><h3>Log ในตัว</h3><p>ช่อง Log สีเข้มด้านล่างแสดงทุกคำสั่งแบบเรียลไทม์ พร้อมปุ่ม Logs ล่าสุด, Logs สด (CMD / SSH) และ <code>pm2 monit</code></p></div>
       <div class="card"><span class="tag one">อัตโนมัติ</span><h3>Auto-Update ทันทีผ่าน GitHub</h3><p>ตรวจเวอร์ชันใหม่จาก GitHub ทุกครั้งที่เปิด — ถ้ามีรุ่นใหม่จะดาวน์โหลด ตรวจ SHA-256 สลับไฟล์และเปิดเวอร์ชันใหม่ให้เองทันที ไม่ต้องกดปุ่ม</p></div>
+      <div class="card"><span class="tag one">v1.3.0 ใหม่</span><h3>แดชบอร์ดบริการ</h3><p>สถานะบริการ + uptime, ปุ่มเริ่มบริการใหม่ / หยุดบริการ / เริ่มบริการ / ทดสอบบริการ, ข้อมูลบริการ (API URL, เวอร์ชัน, PM2, RAM/CPU), ฐานข้อมูล HIS จาก config, ผล <code>/his/alive</code> และตารางงานส่งข้อมูล — รีเฟรชอัตโนมัติทุก 10 วินาที</p></div>
+      <div class="card"><span class="tag one">ทำครั้งเดียว</span><h3>ตรวจ config เทียบ config.sample</h3><p>ตรวจคีย์จำเป็นที่ขาด/ว่าง, ค่าที่ยังเป็นค่าตัวอย่าง, HOSPCODE 5 หรือ 9 หลัก, HIS_DB_CLIENT และ API Key จริง — ใช้ได้ทั้งโหมด Windows และ Linux</p></div>
     </div>
   </div>
 </section>
@@ -400,10 +417,10 @@
         <div class="notes" id="notes"></div>
       </div>
       <div class="kv">
-        <div class="row"><span class="k">เวอร์ชัน</span><span class="v" id="k-ver">1.2.3</span></div>
+        <div class="row"><span class="k">เวอร์ชัน</span><span class="v" id="k-ver">1.3.0</span></div>
         <div class="row"><span class="k">เผยแพร่</span><span class="v" id="k-date">2026-12-25</span></div>
-        <div class="row"><span class="k">ขนาด</span><span class="v" id="k-size">8.3 MB</span></div>
-        <div class="row"><span class="k">SHA-256</span><span class="v" id="k-sha">8c4176f90e9cabefc258c8af5eb8449ce315b64a843efc2a0c1f2f692824cf23</span></div>
+        <div class="row"><span class="k">ขนาด</span><span class="v" id="k-size">8.4 MB</span></div>
+        <div class="row"><span class="k">SHA-256</span><span class="v" id="k-sha">a1bcbfa385aa68505e34b024357851a2d98f1d774faa27a728da4e2bf0ad5abb</span></div>
         <div class="row"><span class="k">อัปเดต</span><span class="v">ในโปรแกรม (GitHub Releases)</span></div>
         <div class="row"><span class="k">โหมด</span><span class="v">Windows / Linux (SSH)</span></div>
       </div>

@@ -158,13 +158,27 @@
 
 ---
 
+### แดชบอร์ดบริการ (v1.3.0)
+
+ส่วน **“0) แดชบอร์ดบริการ”** ด้านบนสุดของโปรแกรม (ใช้ได้ทั้งโหมด Windows และ Linux ผ่าน SSH · รีเฟรชอัตโนมัติทุก 10 วินาที หรือกด **รีเฟรช** เอง):
+
+- **แถบสถานะ + ปุ่มควบคุม:** `● บริการกำลังทำงาน` / `■ บริการหยุดอยู่` พร้อมเวลาเริ่มและ uptime · ปุ่ม **เริ่มบริการใหม่** (`pm2 restart`), **หยุดบริการ** (`pm2 stop` — ถามยืนยันก่อน), **เริ่มบริการ** (`pm2 start` เมื่อหยุดอยู่), **ทดสอบบริการ** (เรียก `/his/alive` + แสดง URL สำหรับ nRefer/PHER+)
+- **รายละเอียด ▾ (แสดง/ซ่อน):**
+  - การ์ด **บริการ** — API URL, เวอร์ชัน/ชื่อบริการ/Runtime (จาก `GET /` ของ API), PM2 Name/สถานะ/PID/Restart สะสม/RAM/CPU
+  - การ์ด **ฐานข้อมูล HIS** — อ่านจาก `config`: HOSPCODE, HIS_PROVIDER, DB client @ host:port/ชื่อฐานข้อมูล, ผู้ใช้, charset, query timeout (**ไม่แสดงรหัสผ่าน**)
+  - การ์ด **ตรวจสอบ API** — ผล `/his/alive` และเวลาเริ่มทำงานของ API
+  - ตาราง **งานส่งข้อมูล** — งานอัตโนมัติใน HIS-Connect API: `updateAlive`, `sendBedOccupancy`, `sendWardName`, `sendBedNo`, `mophIot`, `opdTimeService`, `sendNRefer` (ตาม `NREFER_AUTO_SEND` + ทุกกี่นาที), `sendISOnline` (ตาม `IS_AUTO_SEND`) พร้อมสถานะเปิด/ปิดใช้งาน
+- **โหมด Linux:** หลังกรอก Host / IP / User / รหัสผ่าน (หรือ Private Key) กด **รีเฟรช** เพื่อดึงสถานะจากเครื่องปลายทางผ่าน SSH (`pm2 jlist` + `config` ในโฟลเดอร์ปลายทาง) จากนั้นจะรีเฟรชอัตโนมัติทุก 10 วินาที
+
+> **หมายเหตุ:** ปุ่ม “ส่งทันที” (manual trigger) และการ์ด Token ส่วนกลาง ในภาพ HIS Connect Desktop v4 ต้องใช้ **HIS-Connect v4 API** — รุ่นที่ติดตั้งผ่าน Node v3 (superpck/his-connect) ยังไม่เปิด endpoint เหล่านี้ จึงแสดงเป็นตารางกำหนดการ + สถานะเปิด/ปิดใช้งานแทน
+
 ## ไฟล์ใน repo นี้
 
 | ไฟล์ | หน้าที่ |
 |---|---|
 | `index.html` | หน้าเว็บแนะนำ + คู่มือการติดตั้ง + ปุ่มดาวน์โหลด (GitHub Pages) |
 | `latest.json` | ข้อมูลเวอร์ชันล่าสุดสำหรับ auto-update (`version`, `download_url`, `sha256`, `size`, `notes`, `published_at`) |
-| `screenshot.png`, `screenshot-linux.png`, `screenshot-windows.png` | ภาพหน้าจอโปรแกรม v1.2.3 (โหมด Windows / Linux) |
+| `screenshot.png`, `screenshot-linux.png`, `screenshot-windows.png` | ภาพหน้าจอโปรแกรม v1.3.0 (โหมด Windows / Linux — มีแถบแดชบอร์ดบริการด้านบน) |
 | `favicon.ico`, `icon-256.png` | โลโก้/ไอคอนใหม่มอนอแกรม **HC** (ico หลายขนาด 16–256px + PNG 256px) |
 | GitHub Releases (tag `vX.Y.Z`) | ไฟล์ `HisConnectInstaller.exe` และ `latest.json` ของเวอร์ชันนั้น |
 
