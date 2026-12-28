@@ -172,6 +172,21 @@
 
 > **หมายเหตุ:** ปุ่ม “ส่งทันที” (manual trigger) และการ์ด Token ส่วนกลาง ในภาพ HIS Connect Desktop v4 ต้องใช้ **HIS-Connect v4 API** — รุ่นที่ติดตั้งผ่าน Node v3 (superpck/his-connect) ยังไม่เปิด endpoint เหล่านี้ จึงแสดงเป็นตารางกำหนดการ + สถานะเปิด/ปิดใช้งานแทน
 
+## เครื่องมือเสริม: HIS-Connect OPD Service Time Sender (v1.0.0)
+
+Windows GUI (Rust + egui) แยกไฟล์ต่างหากจากตัวติดตั้ง (`HisConnectOpdSender.exe`) — สำหรับ **แสดงข้อมูลก่อนส่ง → แก้ SQL ที่ดึงข้อมูลได้ → กดส่งผ่าน API (POST)** ของงาน OPD Service Time (MOPH HIS Connect) รองรับ **HOSxP v3 และ v4**
+
+- ดาวน์โหลด: https://github.com/mrit018/his-connect-installer-releases/releases/download/opd-sender-v1.0.0/HisConnectOpdSender.exe
+- Release: https://github.com/mrit018/his-connect-installer-releases/releases/tag/opd-sender-v1.0.0
+- SHA-256: `48b4be47bc84e65c7d00df3db95a00258a90788a4d88e9afc2aca0b184236188` · ขนาด 7,820,288 bytes
+- โหลดการตั้งค่าจาก `config` ของ HIS-Connect: `HOSPCODE`, `HIS_PROVIDER`, `HIS_DB_*`, `NREFER_API_URL`, API Key/Secret
+- SQL เริ่มต้น 3 ชุดตามสเปค: `opd_visit`, `opd_visit_timestamp` (หลายคำสั่งคั่นด้วย `;`), `diagnosis_opd` — แก้ไข/คืนค่าเริ่มต้นได้ แยกเก็บต่อ provider + ตัวแปร `{{hospcode}}`, `{{start_date}}`, `{{end_date}}` (หรือ `{{date}}`)
+- Preview ตารางทั้ง 3 ชุด + ตัวอย่าง JSON ที่จะส่งจริง (จับคู่ด้วย `vn`, เติม `time_finished` จาก stage `SERVICE`)
+- ส่งจริง: `POST {NREFER_API_URL}/login/api-key` → `POST {NREFER_API_URL}/service-time/save-service-time` (JSON array + gzip + Bearer token, แบ่งชุดละ 200 รายการ ปรับได้, retry 401 อัตโนมัติ)
+- บันทึกการตั้งค่า + SQL ที่แก้ไว้ที่ `%LOCALAPPDATA%\HisConnectOpdSender\state.json` (ไม่บันทึกรหัสผ่าน/API key)
+
+> **หมายเหตุ:** ชื่อตาราง/คอลัมน์โมดูล Lab (`lab_master`) และห้องยา (`opitemrece.rece_time` / `disp_time`) ในเทมเพลตชุดที่ 2 เป็นตัวอย่างตามเอกสาร — ควรยืนยันกับฐานข้อมูลจริงของแต่ละ รพ. และแก้ SQL ได้ในโปรแกรม
+
 ## ไฟล์ใน repo นี้
 
 | ไฟล์ | หน้าที่ |
