@@ -172,13 +172,14 @@
 
 > **หมายเหตุ:** ปุ่ม “ส่งทันที” (manual trigger) และการ์ด Token ส่วนกลาง ในภาพ HIS Connect Desktop v4 ต้องใช้ **HIS-Connect v4 API** — รุ่นที่ติดตั้งผ่าน Node v3 (superpck/his-connect) ยังไม่เปิด endpoint เหล่านี้ จึงแสดงเป็นตารางกำหนดการ + สถานะเปิด/ปิดใช้งานแทน
 
-## เครื่องมือเสริม: HIS-Connect OPD Service Time Sender (v1.1.0)
+## เครื่องมือเสริม: HIS-Connect OPD Service Time Sender (v1.1.1)
 
 Windows GUI (Rust + egui) แยกไฟล์ต่างหากจากตัวติดตั้ง (`HisConnectOpdSender.exe`) — สำหรับ **แสดงข้อมูลก่อนส่ง → แก้ SQL ที่ดึงข้อมูลได้ → กดส่งผ่าน API (POST)** ของงาน OPD Service Time (MOPH HIS Connect) รองรับ **HOSxP v3 และ v4** และเลือกฐานข้อมูลได้ **MySQL/MariaDB · PostgreSQL · SQL Server · Oracle**
 
-- ดาวน์โหลด: https://github.com/mrit018/his-connect-installer-releases/releases/download/opd-sender-v1.1.0/HisConnectOpdSender.exe
-- Release: https://github.com/mrit018/his-connect-installer-releases/releases/tag/opd-sender-v1.1.0
-- SHA-256: `a2088b5dadf0e50304019d361124d1b44e91c2d7dd6fae9f8db550925aa34df4` · ขนาด 11,937,792 bytes
+- ดาวน์โหลด: https://github.com/mrit018/his-connect-installer-releases/releases/download/opd-sender-v1.1.1/HisConnectOpdSender.exe
+- Release: https://github.com/mrit018/his-connect-installer-releases/releases/tag/opd-sender-v1.1.1
+- SHA-256: `2842d77bb2086c5a6164565306124b520afe75b2fadc6a0df59649e2ee52e052` · ขนาด 11,943,936 bytes
+- **v1.1.1:** แก้ปัญหา PostgreSQL ขึ้น `SQL ผิดพลาด (คำสั่งที่ 1): db error` — เทมเพลต PostgreSQL ปรับวันที่/เวลาเป็นข้อความ (`LEFT(CAST(col AS TEXT), 10)` + `CAST(time AS TEXT)`) รองรับคอลัมน์ชนิด `date` / `timestamp` / `varchar` ทั้งหมด (ทดสอบจริงกับ PostgreSQL 13 แล้วทั้ง schema แบบ date/time และ varchar) · แสดง **ข้อความ error จริงจาก PostgreSQL** (severity / message / detail / hint / SQLSTATE / position) แทนคำว่า `db error` เฉย ๆ
 - **v1.1.0:** รองรับ 4 ฐานข้อมูล เลือกได้ที่ช่อง **DB Client** — `MySQL / MariaDB (mysql, mysql2)` · `PostgreSQL (pg)` · `Microsoft SQL Server (mssql)` · `Oracle (oracledb)` (อ่าน `HIS_DB_CLIENT` จาก config + default port ตามเอนจิน: 3306/5432/1433/1521) · SQL เทมเพลตเริ่มต้นแยกตาม Provider × DB Client (8 ชุด) พร้อมไวยากรณ์วันที่/เวลาของแต่ละเอนจิน · ใช้ไดรเวอร์ในตัวโปรแกรมทั้งหมด (ไม่ต้องลง Oracle Client)
 - **v1.0.2:** ปุ่มส่งข้อมูลตอบสนองชัดเจนขึ้น — ตรวจค่าก่อนส่ง (HOSPCODE / API Base URL / API Key / Secret Key) + แถบแดงแจ้งสาเหตุในช่อง 3, แถบเขียวเมื่อส่งสำเร็จ (`ส่งข้อมูลสำเร็จทั้งหมด X/Y ครั้ง · N รายการ`), แถบแดงพร้อมสาเหตุแรก + ข้อความจาก API เมื่อล้มเหลว, สถานะที่แถบหัว `กำลังส่งข้อมูล... (done/total ชุด)` ระหว่างส่ง, 401 แล้วขอ Token ใหม่ไม่สำเร็จจะรายงานเป็นผลของชุดนั้น
 - **v1.0.1:** แก้ panic `mysql` crate (`Couldn't convert the value 'Null' to a desired type`) เมื่อเชื่อมต่อ DB แบบ loopback (`localhost`/`127.0.0.1`) บน Windows ที่ `@@socket` เป็น `NULL` — บังคับ `prefer_socket(false)` (TCP ล้วน) + ครอบ `catch_unwind` ให้แสดงเป็นข้อความ error แทนการ crash
@@ -187,7 +188,7 @@ Windows GUI (Rust + egui) แยกไฟล์ต่างหากจากต
 
 1. **โหลดค่าจาก `config`** ของ HIS-Connect (ในคลิกเดียว — แก้ช่องใดก็ได้ภายหลัง)
 2. **ตั้งวันที่ + แก้ SQL 3 ชุด** — ตัวแปร `{{hospcode}}`, `{{start_date}}`, `{{end_date}}` (หรือ `{{date}}`) ถูกแทนค่าก่อนรันจริง
-3. **กด "ดึงข้อมูล (Preview)"** — รัน SQL กับ MySQL/MariaDB ของ รพ. (ยังไม่ส่งข้อมูลออก) แล้วรวมผลเป็น Payload: `visit` + `opd_visit_timestamp[]` + `diagnosis_opd[]` (จับคู่ด้วย `vn`/`visit_id`; แถว `stage_code='SERVICE'` ใช้เติม `time_finished` ให้ visit ที่ยังว่าง)
+3. **กด "ดึงข้อมูล (Preview)"** — รัน SQL กับฐานข้อมูล HIS ของ รพ. ตาม **DB Client** ที่เลือก (ยังไม่ส่งข้อมูลออก) แล้วรวมผลเป็น Payload: `visit` + `opd_visit_timestamp[]` + `diagnosis_opd[]` (จับคู่ด้วย `vn`/`visit_id`; แถว `stage_code='SERVICE'` ใช้เติม `time_finished` ให้ visit ที่ยังว่าง)
 4. **ตรวจสอบข้อมูล** ในแท็บ ตาราง `opd_visit` / `opd_visit_timestamp` / `diagnosis_opd` / `JSON ที่จะส่ง` + อ่านคำเตือน `⚠` (แถวที่ `vn` ไม่ตรงจะไม่ถูกส่ง)
 5. **กด "ส่งผ่าน API (POST)"** — ขอ Token `POST {NREFER_API_URL}/login/api-key` → ส่งเป็นชุด ๆ ละ `Chunk size` ไป `POST {NREFER_API_URL}/service-time/save-service-time` (JSON array + gzip + Bearer token) · ถ้าเจอ `401` ขอ Token ใหม่แล้วลองซ้ำ 1 ครั้ง · ดูผลแต่ละชุดใน "ผลการส่งล่าสุด" และ Log
 
@@ -195,7 +196,7 @@ Windows GUI (Rust + egui) แยกไฟล์ต่างหากจากต
 
 | ช่อง / ปุ่ม | ความหมาย | ที่มาใน `config` / ค่าเริ่มต้น |
 |---|---|---|
-| **HIS Provider** | `HOSxP v3` หรือ `HOSxP v4` — ใช้เลือกเทมเพลต SQL (เก็บ SQL แยกกันต่อ provider) และส่งเป็น `hisProvider` ตอนขอ Token | `HIS_PROVIDER` |
+| **HIS Provider** | `HOSxP v3` หรือ `HOSxP v4` — ใช้เลือกเทมเพลต SQL (เก็บ SQL แยกกันต่อ Provider × DB Client = 8 ชุด) และส่งเป็น `hisProvider` ตอนขอ Token | `HIS_PROVIDER` |
 | **HOSPCODE** | รหัสสถานพยาบาล ตัวเลข **5 หรือ 9 หลัก** (แทน `{{hospcode}}` และส่งตอนขอ Token) | `HOSPCODE` |
 | **DB Client** | ชนิดฐานข้อมูล HIS: `MySQL / MariaDB (mysql, mysql2)` · `PostgreSQL (pg)` · `Microsoft SQL Server (mssql)` · `Oracle (oracledb)` — เปลี่ยนแล้วพอร์ตจะปรับเป็นค่าเริ่มต้นของเอนจินนั้น และ SQL แยกเก็บตาม Provider × DB Client (8 ชุด) | `HIS_DB_CLIENT` |
 | **DB Host / Port / Name / User / Password** | การเชื่อมต่อฐานข้อมูล HIS — TCP ล้วน (MySQL ไม่ใช้ Unix socket) · Port เริ่มต้น: MySQL 3306 · PostgreSQL 5432 · SQL Server 1433 · Oracle 1521 · **Oracle: DB Name = Service Name** (fallback เป็น SID อัตโนมัติ) | `HIS_DB_HOST` / `HIS_DB_PORT` / `HIS_DB_NAME` / `HIS_DB_USER` / `HIS_DB_PASSWORD` |
@@ -206,8 +207,8 @@ Windows GUI (Rust + egui) แยกไฟล์ต่างหากจากต
 | **Chunk size** | จำนวน visit ต่อ 1 request (1–1000) | ค่าเริ่มต้น 200 |
 | **Client IP (ถ้ามี)** | ค่า `ip` ที่ส่งตอนขอ Token — เว้นว่าง = ตรวจ LAN IP ของเครื่องอัตโนมัติ | — |
 | **เลือกไฟล์ config...** | เลือกไฟล์ `config` แล้วเติมค่าทุกช่อง (จำ path ไว้โหลดครั้งถัดไป) | — |
-| **บันทึกการตั้งค่า & SQL** | บันทึกการตั้งค่า + SQL ทั้ง 3 ชุดของ v3/v4 ลง `state.json` (ไม่เก็บรหัสผ่าน/คีย์) | — |
-| **ทดสอบเชื่อมต่อ DB** | รัน `SELECT VERSION(), NOW(), DATABASE()` แล้วแสดงผลใน Log | — |
+| **บันทึกการตั้งค่า & SQL** | บันทึกการตั้งค่า (รวม DB Client) + SQL ทั้ง 3 ชุดของทุกคู่ Provider × DB Client ลง `state.json` (ไม่เก็บรหัสผ่าน/คีย์) | — |
+| **ทดสอบเชื่อมต่อ DB** | เชื่อมต่อตาม DB Client ที่เลือกแล้วรัน query ทดสอบของเอนจินนั้น — MySQL: `VERSION(), NOW(), DATABASE()` · PostgreSQL: `version(), now(), current_database()` · SQL Server: `@@VERSION, GETDATE(), DB_NAME()` · Oracle: `'Oracle', SYSDATE, SYS_CONTEXT('USERENV','SERVICE_NAME') FROM dual` → แสดงผลใน Log | — |
 | **ขอ Token** | ขอ Token ล่วงหน้า (ถ้าไม่กด จะขออัตโนมัติตอนส่ง) — แสดง `● มี Token แล้ว · ขอเมื่อ HH:MM:SS` | — |
 
 ### รายละเอียดการตั้งค่า (ส่วนที่ 2 — SQL ที่ใช้ดึงข้อมูล)
@@ -218,8 +219,8 @@ Windows GUI (Rust + egui) แยกไฟล์ต่างหากจากต
 | **แท็บ ชุดที่ 1: `opd_visit`** | ดึงรายการ visit หลัก (คอลัมน์ทั้งหมดจะกลายเป็นคีย์ใน JSON ของ visit) |
 | **แท็บ ชุดที่ 2: `opd_visit_timestamp`** | ดึงเวลาแต่ละ stage — **ใส่หลายคำสั่งคั่นด้วย `;` ได้** (ค่าเริ่มต้น LAB + DRUG) ระบบรวมผลให้ |
 | **แท็บ ชุดที่ 3: `diagnosis_opd`** | ดึงวินิจฉัย OPD — ต้องมีคอลัมน์ `vn` (หรือ `visit_id`) เพื่อจับคู่ |
-| **ช่องแก้ SQL** | แก้ได้อิสระ เก็บแยกตาม provider (v3/v4) · คอมเมนต์ `--`, `#`, `/* */` และ `;` ใน string ปลอดภัย |
-| **คืนค่า SQL เริ่มต้น (ชุดนี้) / ทั้ง 3 ชุด** | คืนค่าเทมเพลตเริ่มต้นของ provider ที่เลือก |
+| **ช่องแก้ SQL** | แก้ได้อิสระ เก็บแยกตาม **HIS Provider × DB Client** (เช่น `v3-mysql`, `v4-oracle`) · คอมเมนต์ `--`, `#`, `/* */`, `[...]`, `` `...` `` และ `;` ใน string ปลอดภัย |
+| **คืนค่า SQL เริ่มต้น (ชุดนี้) / ทั้ง 3 ชุด** | คืนค่าเทมเพลตเริ่มต้นของ **HIS Provider × DB Client** ที่เลือกอยู่ (ตามไวยากรณ์ของเอนจินนั้น) |
 | **ดึงข้อมูล (Preview)** | แทนค่าตัวแปร → รัน SQL ทั้ง 3 ชุด (connection เดียวกันตามลำดับ) → สร้าง Payload + แสดงตาราง/JSON |
 
 ### รายละเอียดการตั้งค่า (ส่วนที่ 3 — ข้อมูลก่อนส่ง & ส่งผ่าน API)
@@ -249,11 +250,11 @@ Payload ที่ส่ง = array ของ visit โดยแต่ละ visi
 | ส่วน | MySQL / MariaDB | PostgreSQL | SQL Server | Oracle |
 |---|---|---|---|---|
 | `visit_id` | `CONCAT(hospcode,'-',vn)` | `CONCAT(...)` | `CONCAT(...)` | `'hospcode' \|\| '-' \|\| o.vn` |
-| `visit_date` | `DATE_FORMAT(...)` | `TO_CHAR(...)` | `CONVERT(varchar(10), ..., 23)` | `TO_CHAR(...)` |
-| `time_regis / time_finished / time_start / time_end` | `TIMESTAMP(date, time)` | `TO_CHAR(date + time, ...)` | `CONVERT(varchar(19), CAST(date AS datetime) + CAST(time AS datetime), 120)` | `TO_CHAR(date,'YYYY-MM-DD') \|\| ' ' \|\| TO_CHAR(time,'HH24:MI:SS')` |
-| ช่วงวันที่ | `BETWEEN '{{start_date}}' AND '{{end_date}}'` | เหมือน MySQL | เหมือน MySQL | `TO_DATE(...)` + `< end + 1` |
+| `visit_date` | `DATE_FORMAT(...)` | `LEFT(CAST(o.vstdate AS TEXT), 10)` | `CONVERT(varchar(10), ..., 23)` | `TO_CHAR(...)` |
+| `time_regis / time_finished / time_start / time_end` | `TIMESTAMP(date, time)` | `LEFT(CAST(date AS TEXT), 10) \|\| ' ' \|\| CAST(time AS TEXT)` | `CONVERT(varchar(19), CAST(date AS datetime) + CAST(time AS datetime), 120)` | `TO_CHAR(date,'YYYY-MM-DD') \|\| ' ' \|\| TO_CHAR(time,'HH24:MI:SS')` |
+| ช่วงวันที่ | `BETWEEN '{{start_date}}' AND '{{end_date}}'` | `LEFT(CAST(o.vstdate AS TEXT), 10) BETWEEN ...` | เหมือน MySQL | `TO_DATE(...)` + `< end + 1` |
 
-> **Oracle:** เทมเพลตสมมติว่าคอลัมน์วันที่/เวลาเป็น `DATE/TIMESTAMP` — ปรับให้ตรงกับ schema จริงของ รพ. ได้ในช่อง SQL · **PostgreSQL:** ระบบ wrap คำสั่ง SELECT/WITH เป็น `SELECT row_to_json(__q)::text FROM (<sql>) AS __q` · **SQL Server:** ใช้ `tiberius` + `trust_cert` · **Oracle:** ใช้ `oracle-rs` pure Rust (ไม่ต้องใช้ Oracle Client)
+> **PostgreSQL:** ใช้วันที่/เวลาแบบข้อความ (`LEFT(CAST(... AS TEXT), 10)`, `CAST(time AS TEXT)`) จึงรองรับคอลัมน์ `vstdate/vsttime/...` ทั้งชนิด `date`, `timestamp` และ `varchar` · ระบบ wrap คำสั่ง SELECT/WITH เป็น `SELECT row_to_json(__q)::text FROM (<sql>) AS __q` · ถ้า SQL ผิดพลาดจะแสดงข้อความจริงจาก PostgreSQL เช่น `ERROR: relation "lab_master" does not exist | SQLSTATE 42P01 | position: ...` · **Oracle:** เทมเพลตสมมติว่าคอลัมน์วันที่/เวลาเป็น `DATE/TIMESTAMP` — ปรับให้ตรงกับ schema จริงของ รพ. ได้ในช่อง SQL · **SQL Server:** ใช้ `tiberius` + `trust_cert` · **Oracle:** ใช้ `oracle-rs` pure Rust (ไม่ต้องใช้ Oracle Client)
 
 ### API ที่เรียก
 
@@ -264,14 +265,14 @@ Payload ที่ส่ง = array ของ visit โดยแต่ละ visi
 
 - `NREFER_API_URL` ค่าเริ่มต้น: `https://nrefer.moph.go.th/api/his`
 - `ip` ที่ส่งตอนขอ Token = `Client IP` ที่กรอก หรือ LAN IP ของเครื่อง (ตรวจอัตโนมัติ)
-- บันทึก state: `%LOCALAPPDATA%\HisConnectOpdSender\state.json` — เก็บการตั้งค่า + SQL (v3/v4) แต่ **ไม่เก็บ** รหัสผ่าน/API Key/Secret Key
+- บันทึก state: `%LOCALAPPDATA%\HisConnectOpdSender\state.json` — เก็บการตั้งค่า (รวม `db_client`) + SQL (คีย์ `<provider>-<db_client>` เช่น `v3-mysql`, `v4-oracle`) แต่ **ไม่เก็บ** รหัสผ่าน/API Key/Secret Key
 
 ### แก้ปัญหาเบื้องต้น
 
 | อาการ | วิธีแก้ |
 |---|---|
 | `เชื่อมต่อฐานข้อมูลไม่สำเร็จ` | ตรวจ DB Client/Host/Port/User/Password, ไฟล์ `/etc/my.cnf` ฝั่ง MySQL ว่าเปิด TCP (`bind-address`/`skip-networking`), firewall พอร์ต (3306/5432/1433/1521) |
-| PostgreSQL `relation ... does not exist` | ตรวจชื่อ schema/ตาราง (`search_path`) — ระบบ wrap SELECT เป็น `row_to_json` |
+| PostgreSQL ขึ้น `SQL ผิดพลาด (คำสั่งที่ N): ERROR: ... \| detail: ... \| hint: ... \| SQLSTATE xxxxx` | ข้อความนี้เป็นข้อความจริงจาก PostgreSQL (ตั้งแต่ v1.1.1) — แก้ตามข้อความ เช่น `relation "lab_master" does not exist` → ตรวจ `search_path`/ชื่อตารางในแท็บชุดที่ 2 · `column ... does not exist` → แก้ชื่อคอลัมน์ใน SQL · ระบบ wrap SELECT เป็น `row_to_json` |
 | SQL Server เชื่อมต่อไม่ได้ / login failed | ตรวจพอร์ต 1433, เปิด TCP/IP + SQL Authentication, ผู้ใช้/รหัสผ่าน (`trust_cert` ให้อัตโนมัติ) |
 | Oracle `เชื่อมต่อ Oracle ไม่สำเร็จ — Service Name / SID` | ตรวจ Host/Port 1521, `DB Name` = Service Name หรือ SID, ผู้ใช้/รหัสผ่าน, listener |
 | panic `mysql` เรื่อง `Null` / `convert` | ใช้ v1.0.1 (บังคับ `prefer_socket(false)` + catch_unwind) |
