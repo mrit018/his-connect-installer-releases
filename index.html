@@ -439,13 +439,13 @@
 <section id="opd-sender" style="padding-top:8px">
   <div class="wrap">
     <div class="manual">
-      <div class="manual-head"><h3>เครื่องมือเสริม: HIS-Connect OPD Service Time Sender</h3><span class="badge green">v1.0.1</span></div>
+      <div class="manual-head"><h3>เครื่องมือเสริม: HIS-Connect OPD Service Time Sender</h3><span class="badge green">v1.0.2</span></div>
       <p class="lead-s">Windows GUI (Rust) แยกไฟล์ต่างหากจากตัวติดตั้ง — ใช้ <b>แสดงข้อมูล OPD Service Time ก่อนส่ง</b>, <b>แก้ SQL ที่ใช้ดึงข้อมูลได้</b> (รองรับ HOSxP v3 / v4), ดูตัวอย่าง JSON แล้ว<b>กดส่งผ่าน MOPH API (POST)</b> ได้ทันที</p>
       <div class="cta">
-        <a class="btn btn-primary" href="https://github.com/mrit018/his-connect-installer-releases/releases/download/opd-sender-v1.0.1/HisConnectOpdSender.exe">⬇ ดาวน์โหลด HisConnectOpdSender.exe (v1.0.1)</a>
-        <a class="btn btn-ghost" href="https://github.com/mrit018/his-connect-installer-releases/releases/tag/opd-sender-v1.0.1" target="_blank" rel="noopener">Release Notes</a>
+        <a class="btn btn-primary" href="https://github.com/mrit018/his-connect-installer-releases/releases/download/opd-sender-v1.0.2/HisConnectOpdSender.exe">⬇ ดาวน์โหลด HisConnectOpdSender.exe (v1.0.2)</a>
+        <a class="btn btn-ghost" href="https://github.com/mrit018/his-connect-installer-releases/releases/tag/opd-sender-v1.0.2" target="_blank" rel="noopener">Release Notes</a>
       </div>
-      <p class="note" style="margin-top:14px">ขนาด 7.5 MB · SHA-256 <code>03017593ad209350ff5f81ebc3f3e5eb1323e9c8f22ecbd5b3fb86b46e5235e4</code> · ไฟล์เดียวไม่ต้องติดตั้ง .NET / Node.js · v1.0.1 แก้ panic ของ mysql crate เมื่อต่อ DB แบบ localhost (บังคับ TCP ไม่ใช้ socket)</p>
+      <p class="note" style="margin-top:14px">ขนาด 7.5 MB · SHA-256 <code>db6ddbfeeb80f5c6a63defcc3fb98de5f2da3774f05a055b8ec9c3d9d0c012a1</code> · ไฟล์เดียวไม่ต้องติดตั้ง .NET / Node.js · v1.0.2: ปุ่มส่งข้อมูลแจ้งผลชัดเจน (ตรวจค่าก่อนส่ง + แถบเขียว/แดงในช่อง 3 + สถานะ `กำลังส่งข้อมูล... (done/total ชุด)`) · v1.0.1 แก้ panic ของ mysql crate เมื่อต่อ DB แบบ localhost (บังคับ TCP ไม่ใช้ socket)</p>
 
       <h4 class="subh">วิธีการทำงาน</h4>
       <ol class="flow">
@@ -494,7 +494,7 @@
         <tr><td>⚠ แจ้งเตือน</td><td>จำนวนแถว timestamps/diagnosis ที่ <code>vn</code> ไม่ตรงกับ visit (จะไม่ถูกส่ง) + จำนวน visit ที่ถูกเติม <code>time_finished</code> จาก stage <code>SERVICE</code></td></tr>
         <tr><td>แท็บตาราง 3 ชุด</td><td>ดูข้อมูลจริงจาก SQL (แสดงสูงสุด 300 แถวแรก — ข้อมูลทั้งหมดยังถูกส่งครบ)</td></tr>
         <tr><td>แท็บ JSON ที่จะส่ง</td><td>ตัวอย่าง JSON (pretty) 2 visit แรกจากทั้งหมด ตรงกับที่ส่งจริง (ตัดที่ 60,000 ตัวอักษรถ้ายาวมาก)</td></tr>
-        <tr><td>ส่งผ่าน API (POST) — N รายการ</td><td>ขอ Token (ถ้ามีอยู่แล้วใช้ต่อ) → แบ่งชุดตาม Chunk size → POST → แสดงผลต่อชุด · ระหว่างทำงานปุ่มจะถูก disable และมี spinner ที่แถบหัว</td></tr>
+        <tr><td>ส่งผ่าน API (POST) — N รายการ</td><td>ตรวจค่าก่อนส่ง (HOSPCODE / API Base URL / API Key / Secret Key) — ถ้าขาดจะขึ้นแถบแดงบอกสาเหตุทันที · ขอ Token (ถ้ามีอยู่แล้วใช้ต่อ) → แบ่งชุดตาม Chunk size → POST → อัปเดตสถานะ <code>กำลังส่งข้อมูล... (done/total ชุด)</code> ที่แถบหัว → แสดง <b>แถบเขียว</b> "ส่งข้อมูลสำเร็จทั้งหมด X/Y ครั้ง · N รายการ" หรือ <b>แถบแดง</b> พร้อมสาเหตุแรก + ข้อความจาก API · ระหว่างทำงานปุ่มจะถูก disable และมี spinner</td></tr>
         <tr><td>ผลการส่งล่าสุด</td><td><code>สำเร็จ/ไม่สำเร็จ X/Y ครั้ง · N รายการ</code> + บรรทัดผลแต่ละชุด (HTTP status / ข้อผิดพลาด)</td></tr>
         <tr><td>Log (ด้านล่าง)</td><td>บันทึกทุกขั้นตอนพร้อมเวลา <code>[HH:MM:SS]</code> (<code>[+]</code> สำเร็จ / <code>[!]</code> ผิดพลาด / <code>[i]</code> ข้อมูล) เก็บล่าสุด ~1.5 MB + ปุ่มล้าง Log</td></tr>
       </table></div>

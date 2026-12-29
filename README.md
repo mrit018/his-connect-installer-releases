@@ -172,13 +172,14 @@
 
 > **หมายเหตุ:** ปุ่ม “ส่งทันที” (manual trigger) และการ์ด Token ส่วนกลาง ในภาพ HIS Connect Desktop v4 ต้องใช้ **HIS-Connect v4 API** — รุ่นที่ติดตั้งผ่าน Node v3 (superpck/his-connect) ยังไม่เปิด endpoint เหล่านี้ จึงแสดงเป็นตารางกำหนดการ + สถานะเปิด/ปิดใช้งานแทน
 
-## เครื่องมือเสริม: HIS-Connect OPD Service Time Sender (v1.0.1)
+## เครื่องมือเสริม: HIS-Connect OPD Service Time Sender (v1.0.2)
 
 Windows GUI (Rust + egui) แยกไฟล์ต่างหากจากตัวติดตั้ง (`HisConnectOpdSender.exe`) — สำหรับ **แสดงข้อมูลก่อนส่ง → แก้ SQL ที่ดึงข้อมูลได้ → กดส่งผ่าน API (POST)** ของงาน OPD Service Time (MOPH HIS Connect) รองรับ **HOSxP v3 และ v4**
 
-- ดาวน์โหลด: https://github.com/mrit018/his-connect-installer-releases/releases/download/opd-sender-v1.0.1/HisConnectOpdSender.exe
-- Release: https://github.com/mrit018/his-connect-installer-releases/releases/tag/opd-sender-v1.0.1
-- SHA-256: `03017593ad209350ff5f81ebc3f3e5eb1323e9c8f22ecbd5b3fb86b46e5235e4` · ขนาด 7,821,824 bytes
+- ดาวน์โหลด: https://github.com/mrit018/his-connect-installer-releases/releases/download/opd-sender-v1.0.2/HisConnectOpdSender.exe
+- Release: https://github.com/mrit018/his-connect-installer-releases/releases/tag/opd-sender-v1.0.2
+- SHA-256: `db6ddbfeeb80f5c6a63defcc3fb98de5f2da3774f05a055b8ec9c3d9d0c012a1` · ขนาด 7,834,624 bytes
+- **v1.0.2:** ปุ่มส่งข้อมูลตอบสนองชัดเจนขึ้น — ตรวจค่าก่อนส่ง (HOSPCODE / API Base URL / API Key / Secret Key) + แถบแดงแจ้งสาเหตุในช่อง 3, แถบเขียวเมื่อส่งสำเร็จ (`ส่งข้อมูลสำเร็จทั้งหมด X/Y ครั้ง · N รายการ`), แถบแดงพร้อมสาเหตุแรก + ข้อความจาก API เมื่อล้มเหลว, สถานะที่แถบหัว `กำลังส่งข้อมูล... (done/total ชุด)` ระหว่างส่ง, 401 แล้วขอ Token ใหม่ไม่สำเร็จจะรายงานเป็นผลของชุดนั้น
 - **v1.0.1:** แก้ panic `mysql` crate (`Couldn't convert the value 'Null' to a desired type`) เมื่อเชื่อมต่อ DB แบบ loopback (`localhost`/`127.0.0.1`) บน Windows ที่ `@@socket` เป็น `NULL` — บังคับ `prefer_socket(false)` (TCP ล้วน) + ครอบ `catch_unwind` ให้แสดงเป็นข้อความ error แทนการ crash
 
 ### วิธีการทำงาน
