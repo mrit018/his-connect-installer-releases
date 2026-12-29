@@ -121,6 +121,13 @@
   .faq summary{cursor:pointer;font-weight:700;font-size:14.5px}
   .faq details p{margin:8px 0 0;font-size:14px;color:var(--muted)}
   .faq details p code{word-break:break-word}
+  .table-wrap{overflow-x:auto;margin:10px 0 4px}
+  .mtable{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.6}
+  .mtable th,.mtable td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+  .mtable th{background:#f1f5fa;font-weight:700}
+  .mtable td code{word-break:break-word}
+  .mtable td:first-child{font-weight:600;color:var(--ink)}
+  .subh{font-size:15.5px;margin:18px 0 6px;font-weight:800}
   @media (max-width:880px){
     .hero-grid,.dl,.modes,.req{grid-template-columns:1fr}
     .cards{grid-template-columns:1fr 1fr}
@@ -434,19 +441,93 @@
     <div class="manual">
       <div class="manual-head"><h3>เครื่องมือเสริม: HIS-Connect OPD Service Time Sender</h3><span class="badge green">v1.0.1</span></div>
       <p class="lead-s">Windows GUI (Rust) แยกไฟล์ต่างหากจากตัวติดตั้ง — ใช้ <b>แสดงข้อมูล OPD Service Time ก่อนส่ง</b>, <b>แก้ SQL ที่ใช้ดึงข้อมูลได้</b> (รองรับ HOSxP v3 / v4), ดูตัวอย่าง JSON แล้ว<b>กดส่งผ่าน MOPH API (POST)</b> ได้ทันที</p>
-      <div class="manual" style="box-shadow:none;margin-top:0;padding:14px 16px;background:#f8fafc">
-        <ul style="margin:0;padding-left:20px;font-size:14px;color:var(--muted);line-height:1.9">
-          <li>โหลดค่าจากไฟล์ <code>config</code> ของ HIS-Connect ในคลิกเดียว: <code>HOSPCODE</code>, <code>HIS_PROVIDER</code>, <code>HIS_DB_*</code>, <code>NREFER_API_URL</code>, API Key / Secret Key</li>
-          <li>SQL เริ่มต้น 3 ชุดตามสเปค Service Time: <code>opd_visit</code> · <code>opd_visit_timestamp</code> (หลายคำสั่งคั่นด้วย <code>;</code>) · <code>diagnosis_opd</code> — แก้ไข/คืนค่าเริ่มต้นได้ แยกเก็บต่อ provider + ตัวแปร <code>{{hospcode}}</code>, <code>{{start_date}}</code>, <code>{{end_date}}</code></li>
-          <li>Preview ตารางผลลัพธ์ทั้ง 3 ชุด + ตัวอย่าง JSON ที่จะส่งจริง (จับคู่ด้วย <code>vn</code>, เติม <code>time_finished</code> จาก stage <code>SERVICE</code>)</li>
-          <li>ส่งจริง: <code>POST {NREFER_API_URL}/login/api-key</code> → <code>POST {NREFER_API_URL}/service-time/save-service-time</code> (JSON array + gzip + Bearer token, ชุดละ 200 รายการ, retry 401 อัตโนมัติ) + บันทึกการตั้งค่า/SQL ไว้ใช้ครั้งต่อไป (ไม่เก็บรหัสผ่าน/API key)</li>
-        </ul>
-      </div>
-      <div class="cta" style="margin-top:16px">
+      <div class="cta">
         <a class="btn btn-primary" href="https://github.com/mrit018/his-connect-installer-releases/releases/download/opd-sender-v1.0.1/HisConnectOpdSender.exe">⬇ ดาวน์โหลด HisConnectOpdSender.exe (v1.0.1)</a>
         <a class="btn btn-ghost" href="https://github.com/mrit018/his-connect-installer-releases/releases/tag/opd-sender-v1.0.1" target="_blank" rel="noopener">Release Notes</a>
       </div>
-      <p class="note" style="margin-top:14px">ขนาด 7.5 MB · SHA-256 <code>03017593ad209350ff5f81ebc3f3e5eb1323e9c8f22ecbd5b3fb86b46e5235e4</code> · ไฟล์เดียวไม่ต้องติดตั้ง .NET / Node.js · v1.0.1 แก้ panic ของ mysql crate เมื่อต่อ DB แบบ localhost (บังคับ TCP ไม่ใช้ socket) · <b>หมายเหตุ:</b> ชื่อตาราง/คอลัมน์โมดูล Lab (<code>lab_master</code>) และห้องยา (<code>opitemrece.rece_time/disp_time</code>) ในเทมเพลตชุดที่ 2 เป็นตัวอย่าง ควรยืนยันกับฐานข้อมูลจริงและแก้ SQL ได้ในโปรแกรม</p>
+      <p class="note" style="margin-top:14px">ขนาด 7.5 MB · SHA-256 <code>03017593ad209350ff5f81ebc3f3e5eb1323e9c8f22ecbd5b3fb86b46e5235e4</code> · ไฟล์เดียวไม่ต้องติดตั้ง .NET / Node.js · v1.0.1 แก้ panic ของ mysql crate เมื่อต่อ DB แบบ localhost (บังคับ TCP ไม่ใช้ socket)</p>
+
+      <h4 class="subh">วิธีการทำงาน</h4>
+      <ol class="flow">
+        <li><b>โหลดค่าจากไฟล์ <code>config</code> ของ HIS-Connect</b><span>กด <b>เลือกไฟล์ config...</b> ชี้ไฟล์ <code>config</code> (เช่น <code>C:\api\his_connect\config</code>) — โปรแกรมอ่าน <code>HOSPCODE</code>, <code>HIS_PROVIDER</code> (HOSxPv3/HOSxPv4), <code>HIS_DB_HOST/PORT/NAME/USER/PASSWORD</code>, <code>NREFER_API_URL</code>, <code>NREFER_APIKEY</code>/<code>MOPH_ERP_APIKEY</code>, <code>NREFER_SECRETKEY</code>/<code>MOPH_ERP_SECRETKEY</code>, <code>MOPH_HTTP_TIMEOUT_MS</code> ให้อัตโนมัติ (แก้ช่องใดก็ได้ภายหลัง · ครั้งถัดไปโหลดไฟล์เดิมอัตโนมัติ)</span></li>
+        <li><b>ตั้งวันที่ + แก้ SQL 3 ชุด</b><span>เลือก <b>HIS Provider</b> (v3/v4) · ตั้ง <b>วันที่เริ่ม / ถึง</b> (<code>YYYY-MM-DD</code>) · แก้ SQL แต่ละชุดได้อิสระ (เก็บแยกกันต่อ provider + ปุ่มคืนค่าเริ่มต้น) · ตัวแปร <code>{{hospcode}}</code> <code>{{start_date}}</code> <code>{{end_date}}</code> (หรือ <code>{{date}}</code>) ถูกแทนค่าก่อนรันจริง</span></li>
+        <li><b>ทดสอบ DB / ขอ Token (ไม่บังคับ)</b><span><b>ทดสอบเชื่อมต่อ DB</b> รัน <code>SELECT VERSION(), NOW(), DATABASE()</code> · <b>ขอ Token</b> เรียก <code>POST {NREFER_API_URL}/login/api-key</code> ล่วงหน้า (ถ้าไม่กด ระบบขออัตโนมัติตอนส่ง)</span></li>
+        <li><b>ดึงข้อมูล (Preview) — ยังไม่ส่งออก</b><span>รัน SQL ทั้ง 3 ชุดกับ MySQL/MariaDB ของ รพ. (connection เดียวกันตามลำดับ) แล้วสร้าง Payload: <code>visit</code> (ทุกคอลัมน์จากชุดที่ 1) + <code>opd_visit_timestamp[]</code> + <code>diagnosis_opd[]</code> โดยจับคู่ด้วยคอลัมน์ <code>vn</code> (หรือ <code>visit_id</code>) · แถว <code>stage_code='SERVICE'</code> ใช้เติม <code>time_finished</code> ให้ visit ที่ยังว่าง (เลือก time_start ล่าสุด) และไม่ถูกใส่ใน <code>opd_visit_timestamp</code></span></li>
+        <li><b>ตรวจสอบข้อมูลก่อนส่ง</b><span>แท็บ <b>ตาราง opd_visit / opd_visit_timestamp / diagnosis_opd</b> (แสดงสูงสุด 300 แถวแรก แต่ส่งครบทุกแถว) + แท็บ <b>JSON ที่จะส่ง</b> (ตัวอย่าง 2 visit แรก) + อ่านคำเตือน <code>⚠</code> แถวที่ <code>vn</code> ไม่ตรง (จะไม่ถูกส่ง) และจำนวนที่เติม <code>time_finished</code></span></li>
+        <li><b>กด "ส่งผ่าน API (POST)"</b><span>ขอ Token (ถ้ายังไม่มี) → แบ่งชุดละ <b>Chunk size</b> (ค่าเริ่มต้น 200) → <code>POST {NREFER_API_URL}/service-time/save-service-time</code> แบบ gzip + <code>Authorization: Bearer &lt;token&gt;</code> · ถ้าเจอ <b>HTTP 401</b> ขอ Token ใหม่แล้วลองซ้ำ 1 ครั้ง · ดูผลแต่ละชุดใน <b>ผลการส่งล่าสุด</b> และช่อง <b>Log</b></span></li>
+        <li><b>บันทึกการตั้งค่า &amp; SQL</b><span>กดปุ่มบันทึก → เก็บที่ <code>%LOCALAPPDATA%\HisConnectOpdSender\state.json</code> (การตั้งค่า + SQL ทั้ง v3/v4 แต่ <b>ไม่เก็บ</b> รหัสผ่าน/API Key/Secret Key)</span></li>
+      </ol>
+
+      <h4 class="subh">การตั้งค่า — ส่วนที่ 1: การเชื่อมต่อ HIS DB &amp; MOPH API</h4>
+      <div class="table-wrap"><table class="mtable">
+        <tr><th>ช่อง / ปุ่ม</th><th>ความหมาย</th><th>ที่มาใน config / ค่าเริ่มต้น</th></tr>
+        <tr><td>HIS Provider</td><td><code>HOSxP v3</code> หรือ <code>HOSxP v4</code> — เลือกเทมเพลต SQL (เก็บ SQL แยกกันต่อ provider) และส่งเป็น <code>hisProvider</code> ตอนขอ Token</td><td><code>HIS_PROVIDER</code></td></tr>
+        <tr><td>HOSPCODE</td><td>รหัสสถานพยาบาล ตัวเลข <b>5 หรือ 9 หลัก</b> — ใช้แทน <code>{{hospcode}}</code> ใน SQL และส่งตอนขอ Token (ถ้าผิดรูปแบบจะแจ้งเตือนก่อนรัน)</td><td><code>HOSPCODE</code></td></tr>
+        <tr><td>DB Host / Port / Name / User / Password</td><td>เชื่อมต่อ MySQL/MariaDB ของ HIS ด้วย TCP ล้วน (ไม่ใช้ Unix socket) · รหัสผ่านซ่อนไว้ ติ๊ก <b>แสดงรหัส/คีย์</b> เพื่อดู</td><td><code>HIS_DB_HOST</code> · <code>HIS_DB_PORT</code> (3306) · <code>HIS_DB_NAME</code> · <code>HIS_DB_USER</code> · <code>HIS_DB_PASSWORD</code></td></tr>
+        <tr><td>Timeout (ms)</td><td>เวลารอ HTTP ตอนขอ Token (1000–600000 ms) · ตอนอัปโหลดข้อมูลใช้ขั้นต่ำ 120 วินาทีต่อชุด</td><td><code>MOPH_HTTP_TIMEOUT_MS</code> (15000)</td></tr>
+        <tr><td>API Base URL</td><td>ปลายทาง MOPH nRefer API ที่จะเรียก <code>/login/api-key</code> และ <code>/service-time/save-service-time</code></td><td><code>NREFER_API_URL</code> (ค่าเริ่มต้น <code>https://nrefer.moph.go.th/api/his</code>)</td></tr>
+        <tr><td>API Key / Secret Key</td><td>คีย์สำหรับขอ Token (ต้องเป็นค่าจริง ไม่ใช่ค่าตัวอย่าง) — แสดงเป็นจุด ปิดไว้</td><td><code>NREFER_APIKEY</code> หรือ <code>MOPH_ERP_APIKEY</code> / <code>NREFER_SECRETKEY</code> หรือ <code>MOPH_ERP_SECRETKEY</code></td></tr>
+        <tr><td>Chunk size</td><td>จำนวน visit ต่อ 1 request (1–1000)</td><td>ค่าเริ่มต้น 200</td></tr>
+        <tr><td>Client IP (ถ้ามี)</td><td>ค่า <code>ip</code> ที่ส่งตอนขอ Token — เว้นว่าง = ตรวจ LAN IP ของเครื่องอัตโนมัติ</td><td>—</td></tr>
+        <tr><td>เลือกไฟล์ config...</td><td>เลือกไฟล์ config แล้วเติมทุกช่อง + จำ path ไว้โหลดครั้งถัดไป</td><td>—</td></tr>
+        <tr><td>บันทึกการตั้งค่า &amp; SQL</td><td>บันทึกการตั้งค่า + SQL 3 ชุด (v3/v4) ลง <code>state.json</code> (ไม่เก็บรหัสผ่าน/คีย์)</td><td>—</td></tr>
+        <tr><td>ทดสอบเชื่อมต่อ DB</td><td>รัน <code>SELECT VERSION(), NOW(), DATABASE()</code> แล้วแสดงผลใน Log</td><td>—</td></tr>
+        <tr><td>ขอ Token</td><td>ขอ Token ล่วงหน้า — ถ้าไม่กด ระบบขออัตโนมัติตอนส่ง · แสดง <code>● มี Token แล้ว · ขอเมื่อ HH:MM:SS</code></td><td>—</td></tr>
+      </table></div>
+
+      <h4 class="subh">การตั้งค่า — ส่วนที่ 2: SQL ที่ใช้ดึงข้อมูล</h4>
+      <div class="table-wrap"><table class="mtable">
+        <tr><th>ช่อง / ปุ่ม</th><th>ความหมาย</th></tr>
+        <tr><td>วันที่เริ่ม / ถึง</td><td>รูปแบบ <code>YYYY-MM-DD</code> ใช้แทน <code>{{start_date}}</code> / <code>{{end_date}}</code> (เริ่มต้องไม่หลังสิ้นสุด · ค่าเริ่มต้น = เมื่อวาน) · <code>{{date}}</code> = <code>{{start_date}}</code> · เขียนวันที่เองใน SQL ก็ได้</td></tr>
+        <tr><td>แท็บ ชุดที่ 1: opd_visit</td><td>ดึงรายการ visit หลัก — 1 แถว = 1 visit, ทุกคอลัมน์ที่ SELECT จะกลายเป็นคีย์ใน JSON ของ visit</td></tr>
+        <tr><td>แท็บ ชุดที่ 2: opd_visit_timestamp</td><td>ดึงเวลาแต่ละ stage — <b>ใส่หลายคำสั่งคั่นด้วย <code>;</code> ได้</b> (ค่าเริ่มต้น LAB + DRUG) ระบบรันทุกคำสั่งแล้วรวมผลให้ (รวมคอลัมน์ตามชื่อ)</td></tr>
+        <tr><td>แท็บ ชุดที่ 3: diagnosis_opd</td><td>ดึงวินิจฉัย OPD — ต้องมีคอลัมน์ <code>vn</code> (หรือ <code>visit_id</code>) เพื่อจับคู่กับ visit</td></tr>
+        <tr><td>ช่องแก้ SQL</td><td>แก้ได้อิสระ · คอมเมนต์ <code>--</code>, <code>#</code>, <code>/* */</code> และ <code>;</code> ใน string ปลอดภัย · คำสั่งที่ไม่มีผลลัพธ์เป็นตาราง (เช่น <code>SET</code>) รันได้แต่ไม่แสดง</td></tr>
+        <tr><td>คืนค่า SQL เริ่มต้น (ชุดนี้ / ทั้ง 3 ชุด)</td><td>คืนค่าเทมเพลตเริ่มต้นของ provider ที่เลือก (v3/v4 แยกกัน)</td></tr>
+        <tr><td>ดึงข้อมูล (Preview)</td><td>แทนค่าตัวแปร → รัน SQL ทั้ง 3 ชุด → สร้าง Payload + แสดงตาราง/JSON (ไม่ส่งข้อมูลออก)</td></tr>
+      </table></div>
+
+      <h4 class="subh">การตั้งค่า — ส่วนที่ 3: ข้อมูลก่อนส่ง &amp; ส่งผ่าน API (POST)</h4>
+      <div class="table-wrap"><table class="mtable">
+        <tr><th>รายการ</th><th>ความหมาย</th></tr>
+        <tr><td>สรุปด้านบน</td><td><code>opd_visit N รายการ · opd_visit_timestamp M แถว · diagnosis_opd K แถว · payload X KB · ดึงเมื่อ HH:MM:SS</code></td></tr>
+        <tr><td>⚠ แจ้งเตือน</td><td>จำนวนแถว timestamps/diagnosis ที่ <code>vn</code> ไม่ตรงกับ visit (จะไม่ถูกส่ง) + จำนวน visit ที่ถูกเติม <code>time_finished</code> จาก stage <code>SERVICE</code></td></tr>
+        <tr><td>แท็บตาราง 3 ชุด</td><td>ดูข้อมูลจริงจาก SQL (แสดงสูงสุด 300 แถวแรก — ข้อมูลทั้งหมดยังถูกส่งครบ)</td></tr>
+        <tr><td>แท็บ JSON ที่จะส่ง</td><td>ตัวอย่าง JSON (pretty) 2 visit แรกจากทั้งหมด ตรงกับที่ส่งจริง (ตัดที่ 60,000 ตัวอักษรถ้ายาวมาก)</td></tr>
+        <tr><td>ส่งผ่าน API (POST) — N รายการ</td><td>ขอ Token (ถ้ามีอยู่แล้วใช้ต่อ) → แบ่งชุดตาม Chunk size → POST → แสดงผลต่อชุด · ระหว่างทำงานปุ่มจะถูก disable และมี spinner ที่แถบหัว</td></tr>
+        <tr><td>ผลการส่งล่าสุด</td><td><code>สำเร็จ/ไม่สำเร็จ X/Y ครั้ง · N รายการ</code> + บรรทัดผลแต่ละชุด (HTTP status / ข้อผิดพลาด)</td></tr>
+        <tr><td>Log (ด้านล่าง)</td><td>บันทึกทุกขั้นตอนพร้อมเวลา <code>[HH:MM:SS]</code> (<code>[+]</code> สำเร็จ / <code>[!]</code> ผิดพลาด / <code>[i]</code> ข้อมูล) เก็บล่าสุด ~1.5 MB + ปุ่มล้าง Log</td></tr>
+      </table></div>
+
+      <h4 class="subh">SQL เริ่มต้น 3 ชุด (ตามสเปค Service Time)</h4>
+      <div class="table-wrap"><table class="mtable">
+        <tr><th>ชุด</th><th>คีย์</th><th>คอลัมน์ปลายทาง</th><th>หมายเหตุ</th></tr>
+        <tr><td>1</td><td><code>opd_visit</code></td><td><code>visit_id, hospcode, vn, visit_date, prescription_no, triage_level, service_type, register_type, clinic_code, clinic_type, time_appointment, time_arrival, time_regis, time_finished, result_code, detail</code></td><td><code>visit_id = CONCAT('{{hospcode}}','-',o.vn)</code> · <code>result_code</code> map จาก <code>ovst.ovstost</code> (<code>A→1, I→2, R→3, อื่นๆ→9</code>) · <code>detail</code> จาก <code>opdscreen.cc/hpi/pmh</code></td></tr>
+        <tr><td>2</td><td><code>opd_visit_timestamp</code></td><td><code>visit_id, vn, stage_code, reference_type, reference_code, clinic_code, clinic_type, time_start, time_end</code></td><td>หลายคำสั่งคั่น <code>;</code> ได้ (ค่าเริ่มต้น LAB จาก <code>lab_master</code> + DRUG จาก <code>opitemrece</code>) · <code>stage_code='SERVICE'</code> ใช้เติม <code>time_finished</code></td></tr>
+        <tr><td>3</td><td><code>diagnosis_opd</code></td><td><code>vn, diagtype, diagcode_type, diagcode</code></td><td>จาก <code>ovstdiag</code> JOIN <code>ovst</code> (เพิ่ม <code>o.vn AS vn</code> เพื่อจับคู่)</td></tr>
+      </table></div>
+      <p class="callout">Payload ที่ส่ง = array ของ visit โดยแต่ละ visit มีคอลัมน์ทั้งหมดจากชุดที่ 1 + <code>opd_visit_timestamp</code> (array) + <code>diagnosis_opd</code> (array) — ทุก visit มีสองคีย์นี้เสมอ (array ว่าง <code>[]</code> ถ้าไม่มีข้อมูล) · <code>vn</code> ซ้ำกันเก็บแถวแรก</p>
+      <p class="callout"><b>ข้อควรระวัง:</b> ชื่อตาราง <code>lab_master</code> และคอลัมน์ <code>lab_accno</code>, <code>order_time</code>, <code>result_time</code> รวมถึง <code>opitemrece.rece_time</code> / <code>disp_time</code> เป็นตัวอย่างตามเอกสาร — ชื่อจริงอาจต่างกันตามเวอร์ชัน/โมดูลที่ติดตั้ง ให้แก้ SQL ในหน้าจอได้เลย (ถ้าไม่ใช้ stage ไหนให้ลบคำสั่งนั้นออก) · <code>prescription_no</code>, <code>time_appointment</code>, <code>time_arrival</code> ตั้งเป็น <code>NULL</code> ไว้ก่อน เพิ่ม logic ใน SQL ได้</p>
+
+      <h4 class="subh">API ที่เรียก</h4>
+      <div class="table-wrap"><table class="mtable">
+        <tr><th>ขั้นตอน</th><th>Method / URL</th><th>รายละเอียด</th></tr>
+        <tr><td>ขอ Token</td><td><code>POST {NREFER_API_URL}/login/api-key</code></td><td>body: <code>ip, apiKey, secretKey, hospcode, processPid, dateTime, sourceApiName="HIS-connect", apiVersion, subVersion, hisProvider</code> · header <code>Source-Agent: HISConnect-{version}-{subVersion}-{hospcode}-{ms}-{rand}</code> · อ่าน <code>token</code> จากคำตอบ (ไม่ใช่ 2xx หรือไม่มี token = ไม่สำเร็จ)</td></tr>
+        <tr><td>ส่งข้อมูล</td><td><code>POST {NREFER_API_URL}/service-time/save-service-time</code></td><td>body = gzip(JSON array ของ visits) · header <code>Authorization: Bearer &lt;token&gt;</code>, <code>Content-Encoding: gzip</code>, <code>Content-Type: application/json</code> · แบ่งชุดละ <code>Chunk size</code> (ค่าเริ่มต้น 200) · HTTP 401 → ขอ Token ใหม่แล้วลองซ้ำ 1 ครั้ง · สำเร็จเมื่อ HTTP 200–299</td></tr>
+      </table></div>
+      <p class="note"><code>NREFER_API_URL</code> ค่าเริ่มต้น <code>https://nrefer.moph.go.th/api/his</code> · <code>ip</code> ที่ส่งตอนขอ Token = <code>Client IP</code> ที่กรอก หรือ LAN IP ของเครื่อง (ตรวจอัตโนมัติ) · บันทึก state ที่ <code>%LOCALAPPDATA%\HisConnectOpdSender\state.json</code> — <b>ไม่เก็บ</b> รหัสผ่าน/API Key/Secret Key</p>
+
+      <h4 class="subh">แก้ปัญหาเบื้องต้น</h4>
+      <div class="faq">
+        <details><summary>เชื่อมต่อฐานข้อมูลไม่สำเร็จ</summary><p>ตรวจ DB Host/Port/User/Password · MySQL เปิด TCP (<code>bind-address</code> / <code>skip-networking</code>) · firewall พอร์ต 3306 · สิทธิ์ผู้ใช้ฐานข้อมูล</p></details>
+        <details><summary>panic ของ mysql เรื่อง Null / convert (แก้แล้วใน v1.0.1)</summary><p>เป็นบั๊ก mysql crate ตอน probe <code>@@socket</code> บน loopback (Windows) — v1.0.1 บังคับ <code>prefer_socket(false)</code> (TCP ล้วน) + ครอบ catch_unwind ให้แสดงเป็นข้อความ error ปกติ</p></details>
+        <details><summary>SQL ผิดพลาด Unknown column ... (เช่น lab_master / opitemrece.rece_time)</summary><p>ชื่อตาราง/ฟิลด์โมดูล Lab/ห้องยาต่างจากตัวอย่าง — แก้ SQL ในแท็บชุดที่ 2 หรือลบคำสั่ง stage นั้นออก</p></details>
+        <details><summary>HOSPCODE / วันที่ ผิดรูปแบบ</summary><p>HOSPCODE ต้องเป็นตัวเลข 5 หรือ 9 หลัก · วันที่ต้องเป็น <code>YYYY-MM-DD</code> และวันเริ่มไม่หลังวันสิ้นสุด</p></details>
+        <details><summary>ไม่พบข้อมูลจากชุดที่ 1 (opd_visit) / ต้องมีคอลัมน์ vn หรือ visit_id</summary><p>ไม่มีข้อมูลในช่วงวันที่ — เปลี่ยนวันที่หรือแก้ WHERE · หรือเติม <code>o.vn AS vn</code> ใน SELECT ของชุดที่ 1</p></details>
+        <details><summary>⚠ opd_visit_timestamp / diagnosis_opd ไม่ตรง vn</summary><p>WHERE/ช่วงวันที่ของ 3 ชุดไม่ตรงกัน หรือคอลัมน์ <code>vn</code> ในชุดที่ 2/3 ไม่ตรงรูปแบบ — แถวที่ไม่ตรงจะไม่ถูกส่ง</p></details>
+        <details><summary>ขอ Token ไม่สำเร็จ (HTTP 401/403) / ส่งแล้ว timeout</summary><p>ตรวจ API Key / Secret Key / HOSPCODE / Client IP กับ MOPH · ถ้า timeout ให้ลด <code>Chunk size</code> (เช่น 50–100) หรือเพิ่ม <code>Timeout (ms)</code></p></details>
+      </div>
+      <p class="callout blue"><b>ความปลอดภัย:</b> รหัสผ่าน DB / API Key / Secret Key เก็บในหน่วยความจำเท่านั้น ไม่บันทึกลงไฟล์ · โปรแกรมส่งข้อมูลจริงเฉพาะเมื่อกด <b>ส่งผ่าน API (POST)</b> · แนะนำใช้ผู้ใช้ฐานข้อมูลแบบอ่านอย่างเดียวสำหรับโปรแกรมนี้</p>
     </div>
   </div>
 </section>

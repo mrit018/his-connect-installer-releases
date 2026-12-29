@@ -180,13 +180,93 @@ Windows GUI (Rust + egui) แยกไฟล์ต่างหากจากต
 - Release: https://github.com/mrit018/his-connect-installer-releases/releases/tag/opd-sender-v1.0.1
 - SHA-256: `03017593ad209350ff5f81ebc3f3e5eb1323e9c8f22ecbd5b3fb86b46e5235e4` · ขนาด 7,821,824 bytes
 - **v1.0.1:** แก้ panic `mysql` crate (`Couldn't convert the value 'Null' to a desired type`) เมื่อเชื่อมต่อ DB แบบ loopback (`localhost`/`127.0.0.1`) บน Windows ที่ `@@socket` เป็น `NULL` — บังคับ `prefer_socket(false)` (TCP ล้วน) + ครอบ `catch_unwind` ให้แสดงเป็นข้อความ error แทนการ crash
-- โหลดการตั้งค่าจาก `config` ของ HIS-Connect: `HOSPCODE`, `HIS_PROVIDER`, `HIS_DB_*`, `NREFER_API_URL`, API Key/Secret
-- SQL เริ่มต้น 3 ชุดตามสเปค: `opd_visit`, `opd_visit_timestamp` (หลายคำสั่งคั่นด้วย `;`), `diagnosis_opd` — แก้ไข/คืนค่าเริ่มต้นได้ แยกเก็บต่อ provider + ตัวแปร `{{hospcode}}`, `{{start_date}}`, `{{end_date}}` (หรือ `{{date}}`)
-- Preview ตารางทั้ง 3 ชุด + ตัวอย่าง JSON ที่จะส่งจริง (จับคู่ด้วย `vn`, เติม `time_finished` จาก stage `SERVICE`)
-- ส่งจริง: `POST {NREFER_API_URL}/login/api-key` → `POST {NREFER_API_URL}/service-time/save-service-time` (JSON array + gzip + Bearer token, แบ่งชุดละ 200 รายการ ปรับได้, retry 401 อัตโนมัติ)
-- บันทึกการตั้งค่า + SQL ที่แก้ไว้ที่ `%LOCALAPPDATA%\HisConnectOpdSender\state.json` (ไม่บันทึกรหัสผ่าน/API key)
 
-> **หมายเหตุ:** ชื่อตาราง/คอลัมน์โมดูล Lab (`lab_master`) และห้องยา (`opitemrece.rece_time` / `disp_time`) ในเทมเพลตชุดที่ 2 เป็นตัวอย่างตามเอกสาร — ควรยืนยันกับฐานข้อมูลจริงของแต่ละ รพ. และแก้ SQL ได้ในโปรแกรม
+### วิธีการทำงาน
+
+1. **โหลดค่าจาก `config`** ของ HIS-Connect (ในคลิกเดียว — แก้ช่องใดก็ได้ภายหลัง)
+2. **ตั้งวันที่ + แก้ SQL 3 ชุด** — ตัวแปร `{{hospcode}}`, `{{start_date}}`, `{{end_date}}` (หรือ `{{date}}`) ถูกแทนค่าก่อนรันจริง
+3. **กด "ดึงข้อมูล (Preview)"** — รัน SQL กับ MySQL/MariaDB ของ รพ. (ยังไม่ส่งข้อมูลออก) แล้วรวมผลเป็น Payload: `visit` + `opd_visit_timestamp[]` + `diagnosis_opd[]` (จับคู่ด้วย `vn`/`visit_id`; แถว `stage_code='SERVICE'` ใช้เติม `time_finished` ให้ visit ที่ยังว่าง)
+4. **ตรวจสอบข้อมูล** ในแท็บ ตาราง `opd_visit` / `opd_visit_timestamp` / `diagnosis_opd` / `JSON ที่จะส่ง` + อ่านคำเตือน `⚠` (แถวที่ `vn` ไม่ตรงจะไม่ถูกส่ง)
+5. **กด "ส่งผ่าน API (POST)"** — ขอ Token `POST {NREFER_API_URL}/login/api-key` → ส่งเป็นชุด ๆ ละ `Chunk size` ไป `POST {NREFER_API_URL}/service-time/save-service-time` (JSON array + gzip + Bearer token) · ถ้าเจอ `401` ขอ Token ใหม่แล้วลองซ้ำ 1 ครั้ง · ดูผลแต่ละชุดใน "ผลการส่งล่าสุด" และ Log
+
+### รายละเอียดการตั้งค่า (ส่วนที่ 1 — การเชื่อมต่อ HIS DB & MOPH API)
+
+| ช่อง / ปุ่ม | ความหมาย | ที่มาใน `config` / ค่าเริ่มต้น |
+|---|---|---|
+| **HIS Provider** | `HOSxP v3` หรือ `HOSxP v4` — ใช้เลือกเทมเพลต SQL (เก็บ SQL แยกกันต่อ provider) และส่งเป็น `hisProvider` ตอนขอ Token | `HIS_PROVIDER` |
+| **HOSPCODE** | รหัสสถานพยาบาล ตัวเลข **5 หรือ 9 หลัก** (แทน `{{hospcode}}` และส่งตอนขอ Token) | `HOSPCODE` |
+| **DB Host / Port / Name / User / Password** | การเชื่อมต่อ MySQL/MariaDB ของ HIS (TCP ล้วน ไม่ใช้ socket) | `HIS_DB_HOST` / `HIS_DB_PORT` (3306) / `HIS_DB_NAME` / `HIS_DB_USER` / `HIS_DB_PASSWORD` |
+| **Timeout (ms)** | เวลารอ HTTP ตอนขอ Token (1000–600000); ตอนส่งใช้ขั้นต่ำ 120 วินาที/ชุด | `MOPH_HTTP_TIMEOUT_MS` (ค่าเริ่มต้น 15000) |
+| **API Base URL** | ปลายทาง MOPH nRefer API | `NREFER_API_URL` (ค่าเริ่มต้น `https://nrefer.moph.go.th/api/his`) |
+| **API Key / Secret Key** | คีย์สำหรับขอ Token (ต้องเป็นค่าจริง) | `NREFER_APIKEY` หรือ `MOPH_ERP_APIKEY` / `NREFER_SECRETKEY` หรือ `MOPH_ERP_SECRETKEY` |
+| **แสดงรหัส/คีย์** | ติ๊กเพื่อโชว์รหัสผ่าน/คีย์บนหน้าจอ (ปกติซ่อน) | — |
+| **Chunk size** | จำนวน visit ต่อ 1 request (1–1000) | ค่าเริ่มต้น 200 |
+| **Client IP (ถ้ามี)** | ค่า `ip` ที่ส่งตอนขอ Token — เว้นว่าง = ตรวจ LAN IP ของเครื่องอัตโนมัติ | — |
+| **เลือกไฟล์ config...** | เลือกไฟล์ `config` แล้วเติมค่าทุกช่อง (จำ path ไว้โหลดครั้งถัดไป) | — |
+| **บันทึกการตั้งค่า & SQL** | บันทึกการตั้งค่า + SQL ทั้ง 3 ชุดของ v3/v4 ลง `state.json` (ไม่เก็บรหัสผ่าน/คีย์) | — |
+| **ทดสอบเชื่อมต่อ DB** | รัน `SELECT VERSION(), NOW(), DATABASE()` แล้วแสดงผลใน Log | — |
+| **ขอ Token** | ขอ Token ล่วงหน้า (ถ้าไม่กด จะขออัตโนมัติตอนส่ง) — แสดง `● มี Token แล้ว · ขอเมื่อ HH:MM:SS` | — |
+
+### รายละเอียดการตั้งค่า (ส่วนที่ 2 — SQL ที่ใช้ดึงข้อมูล)
+
+| ช่อง / ปุ่ม | ความหมาย |
+|---|---|
+| **วันที่เริ่ม / ถึง** | `YYYY-MM-DD` ใช้แทน `{{start_date}}` / `{{end_date}}` (ค่าเริ่มต้น = เมื่อวาน) · `{{date}}` = `{{start_date}}` |
+| **แท็บ ชุดที่ 1: `opd_visit`** | ดึงรายการ visit หลัก (คอลัมน์ทั้งหมดจะกลายเป็นคีย์ใน JSON ของ visit) |
+| **แท็บ ชุดที่ 2: `opd_visit_timestamp`** | ดึงเวลาแต่ละ stage — **ใส่หลายคำสั่งคั่นด้วย `;` ได้** (ค่าเริ่มต้น LAB + DRUG) ระบบรวมผลให้ |
+| **แท็บ ชุดที่ 3: `diagnosis_opd`** | ดึงวินิจฉัย OPD — ต้องมีคอลัมน์ `vn` (หรือ `visit_id`) เพื่อจับคู่ |
+| **ช่องแก้ SQL** | แก้ได้อิสระ เก็บแยกตาม provider (v3/v4) · คอมเมนต์ `--`, `#`, `/* */` และ `;` ใน string ปลอดภัย |
+| **คืนค่า SQL เริ่มต้น (ชุดนี้) / ทั้ง 3 ชุด** | คืนค่าเทมเพลตเริ่มต้นของ provider ที่เลือก |
+| **ดึงข้อมูล (Preview)** | แทนค่าตัวแปร → รัน SQL ทั้ง 3 ชุด (connection เดียวกันตามลำดับ) → สร้าง Payload + แสดงตาราง/JSON |
+
+### รายละเอียดการตั้งค่า (ส่วนที่ 3 — ข้อมูลก่อนส่ง & ส่งผ่าน API)
+
+| รายการ | ความหมาย |
+|---|---|
+| **สรุปด้านบน** | `opd_visit N รายการ · opd_visit_timestamp M แถว · diagnosis_opd K แถว · payload X KB · ดึงเมื่อ HH:MM:SS` |
+| **⚠ แจ้งเตือน** | จำนวนแถวของ timestamps/diagnosis ที่ `vn` ไม่ตรงกับ visit (จะไม่ถูกส่ง) + จำนวน visit ที่ถูกเติม `time_finished` จาก stage `SERVICE` |
+| **แท็บตาราง 3 ชุด** | ดูข้อมูลจริงจาก SQL (แสดงสูงสุด 300 แถวแรก — ข้อมูลทั้งหมดยังถูกส่งครบ) |
+| **แท็บ JSON ที่จะส่ง** | ตัวอย่าง JSON (pretty) 2 visit แรกจากทั้งหมด ตรงกับที่ส่งจริง |
+| **ส่งผ่าน API (POST) — N รายการ** | ขอ Token (ถ้ามีอยู่แล้วใช้ต่อ) → แบ่งชุดตาม Chunk size → POST → แสดงผลต่อชุด |
+| **ผลการส่งล่าสุด** | `สำเร็จ/ไม่สำเร็จ X/Y ครั้ง · N รายการ` + บรรทัดผลแต่ละชุด (HTTP status/ข้อผิดพลาด) |
+| **Log (ด้านล่าง)** | บันทึกทุกขั้นตอนพร้อมเวลา `[HH:MM:SS]` (`[+]` สำเร็จ / `[!]` ผิดพลาด / `[i]` ข้อมูล) + ปุ่มล้าง Log |
+
+### SQL เริ่มต้น (ตามสเปค Service Time)
+
+| ชุด | คีย์ | คอลัมน์ปลายทาง |
+|---|---|---|
+| 1 | `opd_visit` | `visit_id, hospcode, vn, visit_date, prescription_no, triage_level, service_type, register_type, clinic_code, clinic_type, time_appointment, time_arrival, time_regis, time_finished, result_code, detail` |
+| 2 | `opd_visit_timestamp` | `visit_id, vn, stage_code, reference_type, reference_code, clinic_code, clinic_type, time_start, time_end` |
+| 3 | `diagnosis_opd` | `vn, diagtype, diagcode_type, diagcode` |
+
+Payload ที่ส่ง = array ของ visit โดยแต่ละ visit มีคอลัมน์ทั้งหมดจากชุดที่ 1 + `opd_visit_timestamp` (array) + `diagnosis_opd` (array) — ทุก visit มีสองคีย์นี้เสมอ (array ว่าง `[]` ถ้าไม่มีข้อมูล)
+
+### API ที่เรียก
+
+| ขั้นตอน | Method / URL | รายละเอียด |
+|---|---|---|
+| ขอ Token | `POST {NREFER_API_URL}/login/api-key` | body: `ip, apiKey, secretKey, hospcode, processPid, dateTime, sourceApiName="HIS-connect", apiVersion, subVersion, hisProvider` · header `Source-Agent` · อ่าน `token` จากคำตอบ |
+| ส่งข้อมูล | `POST {NREFER_API_URL}/service-time/save-service-time` | body = gzip(JSON array ของ visits) · header `Authorization: Bearer <token>`, `Content-Encoding: gzip`, `Content-Type: application/json` · แบ่งชุดละ `Chunk size` (ค่าเริ่มต้น 200) · HTTP 401 → ขอ Token ใหม่แล้วลองซ้ำ 1 ครั้ง |
+
+- `NREFER_API_URL` ค่าเริ่มต้น: `https://nrefer.moph.go.th/api/his`
+- `ip` ที่ส่งตอนขอ Token = `Client IP` ที่กรอก หรือ LAN IP ของเครื่อง (ตรวจอัตโนมัติ)
+- บันทึก state: `%LOCALAPPDATA%\HisConnectOpdSender\state.json` — เก็บการตั้งค่า + SQL (v3/v4) แต่ **ไม่เก็บ** รหัสผ่าน/API Key/Secret Key
+
+### แก้ปัญหาเบื้องต้น
+
+| อาการ | วิธีแก้ |
+|---|---|
+| `เชื่อมต่อฐานข้อมูลไม่สำเร็จ` | ตรวจ DB Host/Port/User/Password, MySQL เปิด TCP (`bind-address`/`skip-networking`), firewall 3306 |
+| panic `mysql` เรื่อง `Null` / `convert` | ใช้ v1.0.1 (บังคับ `prefer_socket(false)` + catch_unwind) |
+| `Unknown column ...` (เช่น `lab_master`, `opitemrece.rece_time/disp_time`) | ชื่อตาราง/ฟิลด์โมดูล Lab/ห้องยาต่างจากตัวอย่าง — แก้ SQL ในแท็บชุดที่ 2 หรือลบคำสั่ง stage นั้น |
+| `HOSPCODE ต้องเป็นตัวเลข 5 หรือ 9 หลัก` / วันที่ผิดรูปแบบ | แก้ HOSPCODE / วันที่ (`YYYY-MM-DD`, เริ่มไม่หลังสิ้นสุด) |
+| `ไม่พบข้อมูลจากชุดที่ 1` | ไม่มีข้อมูลในช่วงวันที่ — เปลี่ยนวันที่หรือแก้ WHERE |
+| `ต้องมีคอลัมน์ vn หรือ visit_id` | เติม `o.vn AS vn` ใน SELECT ของชุดที่ 1 (หรือใช้ `visit_id`) |
+| `⚠ ... ไม่ตรง vn` | WHERE/ช่วงวันที่ของ 3 ชุดไม่ตรงกัน หรือคอลัมน์ `vn` ในชุดที่ 2/3 ไม่ตรงรูปแบบ |
+| `ขอ Token ไม่สำเร็จ (HTTP 401/403)` | ตรวจ API Key/Secret Key/HOSPCODE/Client IP กับ MOPH |
+| ส่งแล้ว timeout | ลด `Chunk size` (เช่น 50–100) หรือเพิ่ม `Timeout (ms)` |
+
+> **หมายเหตุ:** ชื่อตาราง/คอลัมน์โมดูล Lab (`lab_master`) และห้องยา (`opitemrece.rece_time` / `disp_time`) ในเทมเพลตชุดที่ 2 เป็นตัวอย่างตามเอกสาร — ควรยืนยันกับฐานข้อมูลจริงของแต่ละ รพ. และแก้ SQL ได้ในโปรแกรม · `result_code` map จาก `ovst.ovstost` (`A→1, I→2, R→3, อื่น ๆ→9`) ควรตรวจกับรหัสจริงของ รพ. · แนะนำใช้ผู้ใช้ฐานข้อมูลแบบอ่านอย่างเดียวสำหรับโปรแกรมนี้
 
 ## ไฟล์ใน repo นี้
 
