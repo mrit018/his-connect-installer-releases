@@ -432,7 +432,7 @@
 <section id="opd-sender" style="padding-top:8px">
   <div class="wrap">
     <div class="manual">
-      <div class="manual-head"><h3>เครื่องมือเสริม: HIS-Connect OPD Service Time Sender</h3><span class="badge green">v1.0.0</span></div>
+      <div class="manual-head"><h3>เครื่องมือเสริม: HIS-Connect OPD Service Time Sender</h3><span class="badge green">v1.0.1</span></div>
       <p class="lead-s">Windows GUI (Rust) แยกไฟล์ต่างหากจากตัวติดตั้ง — ใช้ <b>แสดงข้อมูล OPD Service Time ก่อนส่ง</b>, <b>แก้ SQL ที่ใช้ดึงข้อมูลได้</b> (รองรับ HOSxP v3 / v4), ดูตัวอย่าง JSON แล้ว<b>กดส่งผ่าน MOPH API (POST)</b> ได้ทันที</p>
       <div class="manual" style="box-shadow:none;margin-top:0;padding:14px 16px;background:#f8fafc">
         <ul style="margin:0;padding-left:20px;font-size:14px;color:var(--muted);line-height:1.9">
@@ -443,10 +443,10 @@
         </ul>
       </div>
       <div class="cta" style="margin-top:16px">
-        <a class="btn btn-primary" href="https://github.com/mrit018/his-connect-installer-releases/releases/download/opd-sender-v1.0.0/HisConnectOpdSender.exe">⬇ ดาวน์โหลด HisConnectOpdSender.exe (v1.0.0)</a>
-        <a class="btn btn-ghost" href="https://github.com/mrit018/his-connect-installer-releases/releases/tag/opd-sender-v1.0.0" target="_blank" rel="noopener">Release Notes</a>
+        <a class="btn btn-primary" href="https://github.com/mrit018/his-connect-installer-releases/releases/download/opd-sender-v1.0.1/HisConnectOpdSender.exe">⬇ ดาวน์โหลด HisConnectOpdSender.exe (v1.0.1)</a>
+        <a class="btn btn-ghost" href="https://github.com/mrit018/his-connect-installer-releases/releases/tag/opd-sender-v1.0.1" target="_blank" rel="noopener">Release Notes</a>
       </div>
-      <p class="note" style="margin-top:14px">ขนาด 7.5 MB · SHA-256 <code>48b4be47bc84e65c7d00df3db95a00258a90788a4d88e9afc2aca0b184236188</code> · ไฟล์เดียวไม่ต้องติดตั้ง .NET / Node.js · <b>หมายเหตุ:</b> ชื่อตาราง/คอลัมน์โมดูล Lab (<code>lab_master</code>) และห้องยา (<code>opitemrece.rece_time/disp_time</code>) ในเทมเพลตชุดที่ 2 เป็นตัวอย่าง ควรยืนยันกับฐานข้อมูลจริงและแก้ SQL ได้ในโปรแกรม</p>
+      <p class="note" style="margin-top:14px">ขนาด 7.5 MB · SHA-256 <code>03017593ad209350ff5f81ebc3f3e5eb1323e9c8f22ecbd5b3fb86b46e5235e4</code> · ไฟล์เดียวไม่ต้องติดตั้ง .NET / Node.js · v1.0.1 แก้ panic ของ mysql crate เมื่อต่อ DB แบบ localhost (บังคับ TCP ไม่ใช้ socket) · <b>หมายเหตุ:</b> ชื่อตาราง/คอลัมน์โมดูล Lab (<code>lab_master</code>) และห้องยา (<code>opitemrece.rece_time/disp_time</code>) ในเทมเพลตชุดที่ 2 เป็นตัวอย่าง ควรยืนยันกับฐานข้อมูลจริงและแก้ SQL ได้ในโปรแกรม</p>
     </div>
   </div>
 </section>

@@ -172,13 +172,14 @@
 
 > **หมายเหตุ:** ปุ่ม “ส่งทันที” (manual trigger) และการ์ด Token ส่วนกลาง ในภาพ HIS Connect Desktop v4 ต้องใช้ **HIS-Connect v4 API** — รุ่นที่ติดตั้งผ่าน Node v3 (superpck/his-connect) ยังไม่เปิด endpoint เหล่านี้ จึงแสดงเป็นตารางกำหนดการ + สถานะเปิด/ปิดใช้งานแทน
 
-## เครื่องมือเสริม: HIS-Connect OPD Service Time Sender (v1.0.0)
+## เครื่องมือเสริม: HIS-Connect OPD Service Time Sender (v1.0.1)
 
 Windows GUI (Rust + egui) แยกไฟล์ต่างหากจากตัวติดตั้ง (`HisConnectOpdSender.exe`) — สำหรับ **แสดงข้อมูลก่อนส่ง → แก้ SQL ที่ดึงข้อมูลได้ → กดส่งผ่าน API (POST)** ของงาน OPD Service Time (MOPH HIS Connect) รองรับ **HOSxP v3 และ v4**
 
-- ดาวน์โหลด: https://github.com/mrit018/his-connect-installer-releases/releases/download/opd-sender-v1.0.0/HisConnectOpdSender.exe
-- Release: https://github.com/mrit018/his-connect-installer-releases/releases/tag/opd-sender-v1.0.0
-- SHA-256: `48b4be47bc84e65c7d00df3db95a00258a90788a4d88e9afc2aca0b184236188` · ขนาด 7,820,288 bytes
+- ดาวน์โหลด: https://github.com/mrit018/his-connect-installer-releases/releases/download/opd-sender-v1.0.1/HisConnectOpdSender.exe
+- Release: https://github.com/mrit018/his-connect-installer-releases/releases/tag/opd-sender-v1.0.1
+- SHA-256: `03017593ad209350ff5f81ebc3f3e5eb1323e9c8f22ecbd5b3fb86b46e5235e4` · ขนาด 7,821,824 bytes
+- **v1.0.1:** แก้ panic `mysql` crate (`Couldn't convert the value 'Null' to a desired type`) เมื่อเชื่อมต่อ DB แบบ loopback (`localhost`/`127.0.0.1`) บน Windows ที่ `@@socket` เป็น `NULL` — บังคับ `prefer_socket(false)` (TCP ล้วน) + ครอบ `catch_unwind` ให้แสดงเป็นข้อความ error แทนการ crash
 - โหลดการตั้งค่าจาก `config` ของ HIS-Connect: `HOSPCODE`, `HIS_PROVIDER`, `HIS_DB_*`, `NREFER_API_URL`, API Key/Secret
 - SQL เริ่มต้น 3 ชุดตามสเปค: `opd_visit`, `opd_visit_timestamp` (หลายคำสั่งคั่นด้วย `;`), `diagnosis_opd` — แก้ไข/คืนค่าเริ่มต้นได้ แยกเก็บต่อ provider + ตัวแปร `{{hospcode}}`, `{{start_date}}`, `{{end_date}}` (หรือ `{{date}}`)
 - Preview ตารางทั้ง 3 ชุด + ตัวอย่าง JSON ที่จะส่งจริง (จับคู่ด้วย `vn`, เติม `time_finished` จาก stage `SERVICE`)
