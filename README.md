@@ -172,15 +172,16 @@
 
 > **หมายเหตุ:** ปุ่ม “ส่งทันที” (manual trigger) และการ์ด Token ส่วนกลาง ในภาพ HIS Connect Desktop v4 ต้องใช้ **HIS-Connect v4 API** — รุ่นที่ติดตั้งผ่าน Node v3 (superpck/his-connect) ยังไม่เปิด endpoint เหล่านี้ จึงแสดงเป็นตารางกำหนดการ + สถานะเปิด/ปิดใช้งานแทน
 
-## เครื่องมือเสริม: HIS-Connect OPD Service Time Sender (v1.2.0)
+## เครื่องมือเสริม: HIS-Connect OPD Service Time Sender (v1.2.1)
 
 Windows GUI (Rust + egui) แยกไฟล์ต่างหากจากตัวติดตั้ง (`HisConnectOpdSender.exe`) — สำหรับ **แสดงข้อมูลก่อนส่ง → แก้ SQL ที่ดึงข้อมูลได้ → กดส่งผ่าน API (POST)** ของงาน OPD Service Time (MOPH HIS Connect) รองรับ **HOSxP v3 และ v4** และเลือกฐานข้อมูลได้ **MySQL/MariaDB · PostgreSQL · SQL Server · Oracle**
 
-- ดาวน์โหลด: https://github.com/mrit018/his-connect-installer-releases/releases/download/opd-sender-v1.2.0/HisConnectOpdSender.exe
-- Release: https://github.com/mrit018/his-connect-installer-releases/releases/tag/opd-sender-v1.2.0
+- ดาวน์โหลด: https://github.com/mrit018/his-connect-installer-releases/releases/download/opd-sender-v1.2.1/HisConnectOpdSender.exe
+- Release: https://github.com/mrit018/his-connect-installer-releases/releases/tag/opd-sender-v1.2.1
 - Manifest อัปเดต: https://raw.githubusercontent.com/mrit018/his-connect-installer-releases/main/opd-sender-latest.json
-- SHA-256: `0e7941f1fc3a21d5aec19b33beccf3223323ab92fe2d6ce7f90e9027324f078b` · ขนาด 11,825,152 bytes
-- **v1.2.0:** **Auto Update ในตัวโปรแกรม** — เปิดโปรแกรมแล้วเช็ก `opd-sender-latest.json` จาก GitHub อัตโนมัติ ถ้ามีรุ่นใหม่จะดาวน์โหลด + ตรวจขนาด/SHA-256 + ใช้ PowerShell helper รอโปรแกรมปิดแล้วเขียนทับ `.exe` ที่รันอยู่ + เปิดเวอร์ชันใหม่ให้เอง (ถ้ากำลังดึง/ส่งข้อมูลจะรอจนเสร็จ · ตรวจสิทธิ์เขียนโฟลเดอร์ก่อนอัปเดต · มีแถบสถานะ `กำลังตรวจหาอัปเดต...` / `ใช้เวอร์ชันล่าสุดแล้ว` / `มีเวอร์ชันใหม่ vX — กำลังอัปเดตอัตโนมัติ` + ปุ่ม `ตรวจอีกครั้ง`/`อัปเดตเลย`/`ลองอีกครั้ง`) · **retry ชุดข้อมูลเมื่อเจอ HTTP 525 (Cloudflare) / 5xx ชั่วคราว** — status 408, 425, 429, 500, 502, 503, 504, 520–526 ลองใหม่สูงสุด 4 ครั้ง (backoff 0.8/1.6/3.2/6.4 วิ) + log บอกครั้งที่ลอง · ขอ Token retry status เดียวกันสูงสุด 4 ครั้ง · **ผู้ใช้ ≤ v1.1.6 ต้องโหลด v1.2.0 ไปวางเองหนึ่งครั้ง** หลังจากนั้นจะอัปเดตอัตโนมัติ
+- SHA-256: `68e2d8823ca4071a6a23067af2421b9c05adfc5d6ef28480c97aa669ac324244` · ขนาด 11,825,152 bytes
+- **v1.2.1:** เปลี่ยน **ค่าเริ่มต้น Chunk size เป็น 10 รายการ/request** (เดิม 200) — ยังปรับเป็นค่าอื่นได้ 1–1000 ในช่อง `Chunk size` · state เดิมที่บันทึก `chunk_size = 200` (ค่าเริ่มต้นเก่า) จะถูกย้ายเป็น **10** อัตโนมัติเมื่อเปิดโปรแกรม (ค่าที่ผู้ใช้ตั้งเองอื่น ๆ เช่น 50/100 คงไว้) · ผู้ใช้ v1.2.0 อัปเดตอัตโนมัติเป็น v1.2.1 ผ่าน `opd-sender-latest.json`
+- **v1.2.0:** **Auto Update ในตัวโปรแกรม** — เปิดโปรแกรมแล้วเช็ก `opd-sender-latest.json` จาก GitHub อัตโนมัติ ถ้ามีรุ่นใหม่จะดาวน์โหลด + ตรวจขนาด/SHA-256 + ใช้ PowerShell helper รอโปรแกรมปิดแล้วเขียนทับ `.exe` ที่รันอยู่ + เปิดเวอร์ชันใหม่ให้เอง (ถ้ากำลังดึง/ส่งข้อมูลจะรอจนเสร็จ · ตรวจสิทธิ์เขียนโฟลเดอร์ก่อนอัปเดต · มีแถบสถานะ `กำลังตรวจหาอัปเดต...` / `ใช้เวอร์ชันล่าสุดแล้ว` / `มีเวอร์ชันใหม่ vX — กำลังอัปเดตอัตโนมัติ` + ปุ่ม `ตรวจอีกครั้ง`/`อัปเดตเลย`/`ลองอีกครั้ง`) · **retry ชุดข้อมูลเมื่อเจอ HTTP 525 (Cloudflare) / 5xx ชั่วคราว** — status 408, 425, 429, 500, 502, 503, 504, 520–526 ลองใหม่สูงสุด 4 ครั้ง (backoff 0.8/1.6/3.2/6.4 วิ) + log บอกครั้งที่ลอง · ขอ Token retry status เดียวกันสูงสุด 4 ครั้ง · **ผู้ใช้ ≤ v1.1.6 ต้องโหลด v1.2.1 ไปวางเองหนึ่งครั้ง** (ผู้ใช้ v1.2.0 อัปเดตอัตโนมัติ) หลังจากนั้นจะอัปเดตอัตโนมัติ
 - **v1.1.6:** แก้ `The requested function is not supported (os error -2146893054)` / `0x80090302` (Windows Schannel `SEC_E_UNSUPPORTED_FUNCTION`) ตอนขอ Token — เปลี่ยน TLS ของ HTTP จาก native-tls/Schannel เป็น **rustls + webpki-roots** ในตัวโปรแกรม (ไม่พึ่ง TLS ของ Windows) + ยังใช้ Proxy ของ Windows/env (`system-proxy`) · retry HTTP **502/503/504** ตอนขอ Token สูงสุด 3 ครั้ง (Cloudflare/gateway ล่มชั่วคราว) · hint รู้จัก Schannel HRESULT
 - **v1.1.5:** เปิด `system-proxy` ของ reqwest — ใช้ **Proxy ของ Windows** และ env `HTTPS_PROXY`/`HTTP_PROXY`/`NO_PROXY` อัตโนมัติเหมือนเบราว์เซอร์ สำหรับเครื่อง รพ. ที่ต้องออกอินเทอร์เน็ตผ่าน Proxy (ก่อนหน้านี้ build แบบ `default-features=false` ไม่ได้เปิด system-proxy จึงต่อ `nrefer.moph.go.th` ตรง ๆ ไม่ได้ถ้าบังคับผ่าน Proxy) — ช่วยแก้เคส `error sending request for url (.../login/api-key)`
 - **v1.1.4:** รายงาน error เครือข่ายตอนขอ Token / ส่งข้อมูลละเอียดขึ้น — แสดง kind + source chain จริงจาก OS/TLS/DNS (เช่น `connect — client error (Connect) → tcp connect error → No connection could be made... (os error 10061)`) แทน `error sending request for url (...)` เฉย ๆ + แนวทางแก้ตามสาเหตุ (DNS / TLS-ใบรับรอง / timeout-firewall / เครือข่าย) · ลองส่งซ้ำอัตโนมัติ 1 ครั้ง (เว้น 500ms) เมื่อเจอ transport error ชั่วคราว (ไม่ retry timeout/HTTP error)
@@ -212,7 +213,7 @@ Windows GUI (Rust + egui) แยกไฟล์ต่างหากจากต
 | **API Base URL** | ปลายทาง MOPH nRefer API | `NREFER_API_URL` (ค่าเริ่มต้น `https://nrefer.moph.go.th/api/his`) |
 | **API Key / Secret Key** | คีย์สำหรับขอ Token (ต้องเป็นค่าจริง) | `NREFER_APIKEY` หรือ `MOPH_ERP_APIKEY` / `NREFER_SECRETKEY` หรือ `MOPH_ERP_SECRETKEY` |
 | **แสดงรหัส/คีย์** | ติ๊กเพื่อโชว์รหัสผ่าน/คีย์บนหน้าจอ (ปกติซ่อน) | — |
-| **Chunk size** | จำนวน visit ต่อ 1 request (1–1000) | ค่าเริ่มต้น 200 |
+| **Chunk size** | จำนวน visit ต่อ 1 request (1–1000) — ปรับได้ตามต้องการ | ค่าเริ่มต้น `10` (state เดิมที่เป็น 200 จะถูกย้ายเป็น 10) |
 | **Client IP (ถ้ามี)** | ค่า `ip` ที่ส่งตอนขอ Token — เว้นว่าง = ตรวจ LAN IP ของเครื่องอัตโนมัติ | — |
 | **เลือกไฟล์ config...** | เลือกไฟล์ `config` แล้วเติมค่าทุกช่อง (จำ path ไว้โหลดครั้งถัดไป) | — |
 | **บันทึกการตั้งค่า & SQL** | บันทึกการตั้งค่า (รวม DB Client) + SQL ทั้ง 3 ชุดของทุกคู่ Provider × DB Client ลง `state.json` (ไม่เก็บรหัสผ่าน/คีย์) | — |
@@ -269,7 +270,7 @@ Payload ที่ส่ง = array ของ visit โดยแต่ละ visi
 | ขั้นตอน | Method / URL | รายละเอียด |
 |---|---|---|
 | ขอ Token | `POST {NREFER_API_URL}/login/api-key` | body: `ip, apiKey, secretKey, hospcode, processPid, dateTime, sourceApiName="HIS-connect", apiVersion, subVersion, hisProvider` · header `Source-Agent` · อ่าน `token` จากคำตอบ |
-| ส่งข้อมูล | `POST {NREFER_API_URL}/service-time/save-service-time` | body = gzip(JSON array ของ visits) · header `Authorization: Bearer <token>`, `Content-Encoding: gzip`, `Content-Type: application/json` · แบ่งชุดละ `Chunk size` (ค่าเริ่มต้น 200) · HTTP 401 → ขอ Token ใหม่แล้วลองซ้ำ 1 ครั้ง |
+| ส่งข้อมูล | `POST {NREFER_API_URL}/service-time/save-service-time` | body = gzip(JSON array ของ visits) · header `Authorization: Bearer <token>`, `Content-Encoding: gzip`, `Content-Type: application/json` · แบ่งชุดละ `Chunk size` (ค่าเริ่มต้น 10, ปรับได้ 1–1000) · HTTP 401 → ขอ Token ใหม่แล้วลองซ้ำ 1 ครั้ง |
 
 - `NREFER_API_URL` ค่าเริ่มต้น: `https://nrefer.moph.go.th/api/his`
 - `ip` ที่ส่งตอนขอ Token = `Client IP` ที่กรอก หรือ LAN IP ของเครื่อง (ตรวจอัตโนมัติ)
