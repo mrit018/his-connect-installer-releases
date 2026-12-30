@@ -172,13 +172,14 @@
 
 > **หมายเหตุ:** ปุ่ม “ส่งทันที” (manual trigger) และการ์ด Token ส่วนกลาง ในภาพ HIS Connect Desktop v4 ต้องใช้ **HIS-Connect v4 API** — รุ่นที่ติดตั้งผ่าน Node v3 (superpck/his-connect) ยังไม่เปิด endpoint เหล่านี้ จึงแสดงเป็นตารางกำหนดการ + สถานะเปิด/ปิดใช้งานแทน
 
-## เครื่องมือเสริม: HIS-Connect OPD Service Time Sender (v1.1.5)
+## เครื่องมือเสริม: HIS-Connect OPD Service Time Sender (v1.1.6)
 
 Windows GUI (Rust + egui) แยกไฟล์ต่างหากจากตัวติดตั้ง (`HisConnectOpdSender.exe`) — สำหรับ **แสดงข้อมูลก่อนส่ง → แก้ SQL ที่ดึงข้อมูลได้ → กดส่งผ่าน API (POST)** ของงาน OPD Service Time (MOPH HIS Connect) รองรับ **HOSxP v3 และ v4** และเลือกฐานข้อมูลได้ **MySQL/MariaDB · PostgreSQL · SQL Server · Oracle**
 
-- ดาวน์โหลด: https://github.com/mrit018/his-connect-installer-releases/releases/download/opd-sender-v1.1.5/HisConnectOpdSender.exe
-- Release: https://github.com/mrit018/his-connect-installer-releases/releases/tag/opd-sender-v1.1.5
-- SHA-256: `70667b7231475c1fd226b19f0a4794b6609796200ccaa1f3d57ae8ae45119bc8` · ขนาด 12,003,840 bytes
+- ดาวน์โหลด: https://github.com/mrit018/his-connect-installer-releases/releases/download/opd-sender-v1.1.6/HisConnectOpdSender.exe
+- Release: https://github.com/mrit018/his-connect-installer-releases/releases/tag/opd-sender-v1.1.6
+- SHA-256: `455257c9e259a48fa3087d83391919c60aa219b268de7c50fb7e40b3695f3a55` · ขนาด 11,756,544 bytes
+- **v1.1.6:** แก้ `The requested function is not supported (os error -2146893054)` / `0x80090302` (Windows Schannel `SEC_E_UNSUPPORTED_FUNCTION`) ตอนขอ Token — เปลี่ยน TLS ของ HTTP จาก native-tls/Schannel เป็น **rustls + webpki-roots** ในตัวโปรแกรม (ไม่พึ่ง TLS ของ Windows) + ยังใช้ Proxy ของ Windows/env (`system-proxy`) · retry HTTP **502/503/504** ตอนขอ Token สูงสุด 3 ครั้ง (Cloudflare/gateway ล่มชั่วคราว) · hint รู้จัก Schannel HRESULT
 - **v1.1.5:** เปิด `system-proxy` ของ reqwest — ใช้ **Proxy ของ Windows** และ env `HTTPS_PROXY`/`HTTP_PROXY`/`NO_PROXY` อัตโนมัติเหมือนเบราว์เซอร์ สำหรับเครื่อง รพ. ที่ต้องออกอินเทอร์เน็ตผ่าน Proxy (ก่อนหน้านี้ build แบบ `default-features=false` ไม่ได้เปิด system-proxy จึงต่อ `nrefer.moph.go.th` ตรง ๆ ไม่ได้ถ้าบังคับผ่าน Proxy) — ช่วยแก้เคส `error sending request for url (.../login/api-key)`
 - **v1.1.4:** รายงาน error เครือข่ายตอนขอ Token / ส่งข้อมูลละเอียดขึ้น — แสดง kind + source chain จริงจาก OS/TLS/DNS (เช่น `connect — client error (Connect) → tcp connect error → No connection could be made... (os error 10061)`) แทน `error sending request for url (...)` เฉย ๆ + แนวทางแก้ตามสาเหตุ (DNS / TLS-ใบรับรอง / timeout-firewall / เครือข่าย) · ลองส่งซ้ำอัตโนมัติ 1 ครั้ง (เว้น 500ms) เมื่อเจอ transport error ชั่วคราว (ไม่ retry timeout/HTTP error)
 - **v1.1.3:** จัดการอักษรพิเศษใน SQL/ข้อมูลสำหรับ MySQL และ PostgreSQL — **PostgreSQL** แปลง SQL เป็น ASCII-safe อัตโนมัติ (ลบ comment ที่มีภาษาไทย/สัญลักษณ์ + แปลง `'ข้อความไทย'` → `U&'\0E44...'`, `"ชื่อ"` → `U&"..."`) แก้ error `character with byte sequence 0x90 in encoding "WIN874" has no equivalent in encoding "UTF8"` · **MySQL** บังคับ `SET NAMES utf8mb4` (fallback `utf8`) รองรับไทย/อีโมจิ/อักษรพิเศษแม้ server default เป็น `tis620` · **ทุกเอนจิน** ตรวจ NUL (`0x00`) และอักขระควบคุม C0 ใน SQL ก่อนรัน (ปฏิเสธพร้อมบอกตำแหน่ง)
@@ -290,6 +291,8 @@ Payload ที่ส่ง = array ของ visit โดยแต่ละ visi
 | `ต้องมีคอลัมน์ vn หรือ visit_id` | เติม `o.vn AS vn` ใน SELECT ของชุดที่ 1 (หรือใช้ `visit_id`) |
 | `⚠ ... ไม่ตรง vn` | WHERE/ช่วงวันที่ของ 3 ชุดไม่ตรงกัน หรือคอลัมน์ `vn` ในชุดที่ 2/3 ไม่ตรงรูปแบบ |
 | `ขอ Token ไม่สำเร็จ (HTTP 401/403)` | ตรวจ API Key/Secret Key/HOSPCODE/Client IP กับ MOPH |
+| `The requested function is not supported (os error -2146893054)` / `0x80090302` / `SEC_E_UNSUPPORTED_FUNCTION` ตอนขอ Token | v1.1.6 เปลี่ยน HTTP TLS เป็น rustls + webpki-roots ในตัวโปรแกรมแล้ว (ไม่ใช้ Windows Schannel อีก) — ถ้ายังพบให้ตรวจวันเวลาเครื่อง/Proxy ที่ดัก SSL |
+| `ขอ Token ไม่สำเร็จ (HTTP 502/503/504): error code: 502` | ปลายทาง MOPH/Cloudflare ล่มชั่วคราว — v1.1.6 ลองใหม่ให้สูงสุด 3 ครั้ง (เว้น 300ms/600ms) แล้วยังแสดง HTTP status/body ถ้ายังล้มเหลว; ลองใหม่ภายหลังหรือตรวจสถานะ API |
 | `เชื่อมต่อ API ขอ Token ไม่สำเร็จ (...): connect — ...` / `error sending request for url (...)` | v1.1.5 ใช้ Proxy ของ Windows/env (`HTTPS_PROXY`/`NO_PROXY`) อัตโนมัติแล้ว — ถ้ายังไม่ได้ ดู source chain จริงต่อท้าย (v1.1.4): `dns`/`lookup` → แก้ DNS ของเครื่อง · `certificate`/`tls`/`handshake` → ตรวจวันเวลา/Proxy ดัก SSL/อัปเดต TLS Windows · `timed out` → firewall/เพิ่ม Timeout · `refused`/`reset`/`unreachable` → ตรวจอินเทอร์เน็ต/firewall/Proxy (ต้องเปิด outbound HTTPS TCP 443 ไป `nrefer.moph.go.th`) · ลองเปิด URL เดียวกันในเบราว์เซอร์/`curl` บนเครื่องนั้น · ระบบลองซ้ำอัตโนมัติ 1 ครั้ง |
 | ส่งแล้ว timeout | ลด `Chunk size` (เช่น 50–100) หรือเพิ่ม `Timeout (ms)` |
 
