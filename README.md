@@ -172,13 +172,15 @@
 
 > **หมายเหตุ:** ปุ่ม “ส่งทันที” (manual trigger) และการ์ด Token ส่วนกลาง ในภาพ HIS Connect Desktop v4 ต้องใช้ **HIS-Connect v4 API** — รุ่นที่ติดตั้งผ่าน Node v3 (superpck/his-connect) ยังไม่เปิด endpoint เหล่านี้ จึงแสดงเป็นตารางกำหนดการ + สถานะเปิด/ปิดใช้งานแทน
 
-## เครื่องมือเสริม: HIS-Connect OPD Service Time Sender (v1.1.6)
+## เครื่องมือเสริม: HIS-Connect OPD Service Time Sender (v1.2.0)
 
 Windows GUI (Rust + egui) แยกไฟล์ต่างหากจากตัวติดตั้ง (`HisConnectOpdSender.exe`) — สำหรับ **แสดงข้อมูลก่อนส่ง → แก้ SQL ที่ดึงข้อมูลได้ → กดส่งผ่าน API (POST)** ของงาน OPD Service Time (MOPH HIS Connect) รองรับ **HOSxP v3 และ v4** และเลือกฐานข้อมูลได้ **MySQL/MariaDB · PostgreSQL · SQL Server · Oracle**
 
-- ดาวน์โหลด: https://github.com/mrit018/his-connect-installer-releases/releases/download/opd-sender-v1.1.6/HisConnectOpdSender.exe
-- Release: https://github.com/mrit018/his-connect-installer-releases/releases/tag/opd-sender-v1.1.6
-- SHA-256: `455257c9e259a48fa3087d83391919c60aa219b268de7c50fb7e40b3695f3a55` · ขนาด 11,756,544 bytes
+- ดาวน์โหลด: https://github.com/mrit018/his-connect-installer-releases/releases/download/opd-sender-v1.2.0/HisConnectOpdSender.exe
+- Release: https://github.com/mrit018/his-connect-installer-releases/releases/tag/opd-sender-v1.2.0
+- Manifest อัปเดต: https://raw.githubusercontent.com/mrit018/his-connect-installer-releases/main/opd-sender-latest.json
+- SHA-256: `0e7941f1fc3a21d5aec19b33beccf3223323ab92fe2d6ce7f90e9027324f078b` · ขนาด 11,825,152 bytes
+- **v1.2.0:** **Auto Update ในตัวโปรแกรม** — เปิดโปรแกรมแล้วเช็ก `opd-sender-latest.json` จาก GitHub อัตโนมัติ ถ้ามีรุ่นใหม่จะดาวน์โหลด + ตรวจขนาด/SHA-256 + ใช้ PowerShell helper รอโปรแกรมปิดแล้วเขียนทับ `.exe` ที่รันอยู่ + เปิดเวอร์ชันใหม่ให้เอง (ถ้ากำลังดึง/ส่งข้อมูลจะรอจนเสร็จ · ตรวจสิทธิ์เขียนโฟลเดอร์ก่อนอัปเดต · มีแถบสถานะ `กำลังตรวจหาอัปเดต...` / `ใช้เวอร์ชันล่าสุดแล้ว` / `มีเวอร์ชันใหม่ vX — กำลังอัปเดตอัตโนมัติ` + ปุ่ม `ตรวจอีกครั้ง`/`อัปเดตเลย`/`ลองอีกครั้ง`) · **retry ชุดข้อมูลเมื่อเจอ HTTP 525 (Cloudflare) / 5xx ชั่วคราว** — status 408, 425, 429, 500, 502, 503, 504, 520–526 ลองใหม่สูงสุด 4 ครั้ง (backoff 0.8/1.6/3.2/6.4 วิ) + log บอกครั้งที่ลอง · ขอ Token retry status เดียวกันสูงสุด 4 ครั้ง · **ผู้ใช้ ≤ v1.1.6 ต้องโหลด v1.2.0 ไปวางเองหนึ่งครั้ง** หลังจากนั้นจะอัปเดตอัตโนมัติ
 - **v1.1.6:** แก้ `The requested function is not supported (os error -2146893054)` / `0x80090302` (Windows Schannel `SEC_E_UNSUPPORTED_FUNCTION`) ตอนขอ Token — เปลี่ยน TLS ของ HTTP จาก native-tls/Schannel เป็น **rustls + webpki-roots** ในตัวโปรแกรม (ไม่พึ่ง TLS ของ Windows) + ยังใช้ Proxy ของ Windows/env (`system-proxy`) · retry HTTP **502/503/504** ตอนขอ Token สูงสุด 3 ครั้ง (Cloudflare/gateway ล่มชั่วคราว) · hint รู้จัก Schannel HRESULT
 - **v1.1.5:** เปิด `system-proxy` ของ reqwest — ใช้ **Proxy ของ Windows** และ env `HTTPS_PROXY`/`HTTP_PROXY`/`NO_PROXY` อัตโนมัติเหมือนเบราว์เซอร์ สำหรับเครื่อง รพ. ที่ต้องออกอินเทอร์เน็ตผ่าน Proxy (ก่อนหน้านี้ build แบบ `default-features=false` ไม่ได้เปิด system-proxy จึงต่อ `nrefer.moph.go.th` ตรง ๆ ไม่ได้ถ้าบังคับผ่าน Proxy) — ช่วยแก้เคส `error sending request for url (.../login/api-key)`
 - **v1.1.4:** รายงาน error เครือข่ายตอนขอ Token / ส่งข้อมูลละเอียดขึ้น — แสดง kind + source chain จริงจาก OS/TLS/DNS (เช่น `connect — client error (Connect) → tcp connect error → No connection could be made... (os error 10061)`) แทน `error sending request for url (...)` เฉย ๆ + แนวทางแก้ตามสาเหตุ (DNS / TLS-ใบรับรอง / timeout-firewall / เครือข่าย) · ลองส่งซ้ำอัตโนมัติ 1 ครั้ง (เว้น 500ms) เมื่อเจอ transport error ชั่วคราว (ไม่ retry timeout/HTTP error)
@@ -195,7 +197,8 @@ Windows GUI (Rust + egui) แยกไฟล์ต่างหากจากต
 2. **ตั้งวันที่ + แก้ SQL 3 ชุด** — ตัวแปร `{{hospcode}}`, `{{start_date}}`, `{{end_date}}` (หรือ `{{date}}`) ถูกแทนค่าก่อนรันจริง
 3. **กด "ดึงข้อมูล (Preview)"** — รัน SQL กับฐานข้อมูล HIS ของ รพ. ตาม **DB Client** ที่เลือก (ยังไม่ส่งข้อมูลออก) แล้วรวมผลเป็น Payload: `visit` + `opd_visit_timestamp[]` + `diagnosis_opd[]` (จับคู่ด้วย `vn`/`visit_id`; แถว `stage_code='SERVICE'` ใช้เติม `time_finished` ให้ visit ที่ยังว่าง)
 4. **ตรวจสอบข้อมูล** ในแท็บ ตาราง `opd_visit` / `opd_visit_timestamp` / `diagnosis_opd` / `JSON ที่จะส่ง` + อ่านคำเตือน `⚠` (แถวที่ `vn` ไม่ตรงจะไม่ถูกส่ง)
-5. **กด "ส่งผ่าน API (POST)"** — ขอ Token `POST {NREFER_API_URL}/login/api-key` → ส่งเป็นชุด ๆ ละ `Chunk size` ไป `POST {NREFER_API_URL}/service-time/save-service-time` (JSON array + gzip + Bearer token) · ถ้าเจอ `401` ขอ Token ใหม่แล้วลองซ้ำ 1 ครั้ง · ดูผลแต่ละชุดใน "ผลการส่งล่าสุด" และ Log
+5. **กด "ส่งผ่าน API (POST)"** — ขอ Token `POST {NREFER_API_URL}/login/api-key` → ส่งเป็นชุด ๆ ละ `Chunk size` ไป `POST {NREFER_API_URL}/service-time/save-service-time` (JSON array + gzip + Bearer token) · ถ้าเจอ `401` ขอ Token ใหม่แล้วลองซ้ำ 1 ครั้ง · ถ้าเจอ HTTP ชั่วคราว (408, 425, 429, 500, 502, 503, 504, 520–526 เช่น **525 Cloudflare**) ลองใหม่ให้สูงสุด 4 ครั้ง (0.8/1.6/3.2/6.4 วิ) · ดูผลแต่ละชุดใน "ผลการส่งล่าสุด" และ Log
+6. **อัปเดตอัตโนมัติ (v1.2.0+)** — ทุกครั้งที่เปิดโปรแกรมจะเช็ก `opd-sender-latest.json` (GitHub API contents, fallback raw.githubusercontent.com) ถ้ามีรุ่นใหม่จะดาวน์โหลด + ตรวจ SHA-256 + สลับไฟล์ `.exe` ที่รันอยู่ + เปิดเวอร์ชันใหม่ให้เอง (รอจนงานปัจจุบันเสร็จก่อน) · แสดงสถานะบนแถบหัวโปรแกรม
 
 ### รายละเอียดการตั้งค่า (ส่วนที่ 1 — การเชื่อมต่อ HIS DB & MOPH API)
 
@@ -303,7 +306,8 @@ Payload ที่ส่ง = array ของ visit โดยแต่ละ visi
 | ไฟล์ | หน้าที่ |
 |---|---|
 | `index.html` | หน้าเว็บแนะนำ + คู่มือการติดตั้ง + ปุ่มดาวน์โหลด (GitHub Pages) |
-| `latest.json` | ข้อมูลเวอร์ชันล่าสุดสำหรับ auto-update (`version`, `download_url`, `sha256`, `size`, `notes`, `published_at`) |
+| `latest.json` | ข้อมูลเวอร์ชันล่าสุดสำหรับ auto-update ของ **HisConnectInstaller.exe** (`version`, `download_url`, `sha256`, `size`, `notes`, `published_at`) |
+| `opd-sender-latest.json` | ข้อมูลเวอร์ชันล่าสุดสำหรับ auto-update ของ **HisConnectOpdSender.exe** (v1.2.0+) — คนละไฟล์กับ installer |
 | `screenshot.png`, `screenshot-linux.png`, `screenshot-windows.png` | ภาพหน้าจอโปรแกรม v1.3.0 (โหมด Windows / Linux — มีแถบแดชบอร์ดบริการด้านบน) |
 | `favicon.ico`, `icon-256.png` | โลโก้/ไอคอนใหม่มอนอแกรม **HC** (ico หลายขนาด 16–256px + PNG 256px) |
 | GitHub Releases (tag `vX.Y.Z`) | ไฟล์ `HisConnectInstaller.exe` และ `latest.json` ของเวอร์ชันนั้น |

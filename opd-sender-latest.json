@@ -1,0 +1,8 @@
+{
+  "version": "1.2.0",
+  "published_at": "2026-12-30",
+  "notes": "เพิ่ม Auto Update ในตัวโปรแกรม (เช็ก opd-sender-latest.json → ดาวน์โหลด → ตรวจ SHA-256 → แทนไฟล์ .exe ที่รันอยู่ → เปิดเวอร์ชันใหม่) + retry ชุดข้อมูลอัตโนมัติเมื่อเจอ HTTP 525 / 502-504 / 520-526 ชั่วคราว (สูงสุด 4 ครั้ง, backoff 0.8/1.6/3.2/6.4 วิ) + ขอ Token retry สูงสุด 4 ครั้ง",
+  "download_url": "https://github.com/mrit018/his-connect-installer-releases/releases/download/opd-sender-v1.2.0/HisConnectOpdSender.exe",
+  "sha256": "0e7941f1fc3a21d5aec19b33beccf3223323ab92fe2d6ce7f90e9027324f078b",
+  "size": 11825152
+}
