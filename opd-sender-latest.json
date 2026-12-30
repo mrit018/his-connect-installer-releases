@@ -1,8 +1,8 @@
 {
-  "version": "1.2.2",
+  "version": "1.3.0",
   "published_at": "2026-12-30",
-  "notes": "แก้ครบสำหรับ SQL ที่บันทึกไว้มีอักษรพิเศษ/ภาษาไทยแล้วขึ้น SQLSTATE 22P05 (WIN874→UTF8): แปลง E'...' เป็น E'\\uXXXX', N'...'/dollar-quoted/identifier เป็น U&'...'/U&\"...\", ลบ comment, ตรวจและแจ้ง error ชัดเจนถ้ามีอักษรพิเศษหลงเหลือ · ยังคง default Chunk size 10 และ auto-update",
-  "download_url": "https://github.com/mrit018/his-connect-installer-releases/releases/download/opd-sender-v1.2.2/HisConnectOpdSender.exe",
-  "sha256": "ecb5ac5164c50b8bec8521c311e6abc9cfdfb2547e91f7188f922c1acd4dca15",
-  "size": 11816960
+  "notes": "ส่งทุกชุดจนครบรอบแรกก่อน แล้วส่งซ้ำเฉพาะชุดที่ล้มเหลว (เช่น HTTP 500 Failed to save OPD visit timestamp) สูงสุด 3 รอบ รอ 2/5/10 วินาที — ชุดที่สำเร็จไม่ถูกส่งซ้ำ · Log/UI แสดงจำนวนชุดที่ส่งซ้ำสำเร็จ · ยังคง default Chunk size 10, auto-update, retry 525, rustls, system proxy",
+  "download_url": "https://github.com/mrit018/his-connect-installer-releases/releases/download/opd-sender-v1.3.0/HisConnectOpdSender.exe",
+  "sha256": "5aa13be38d3c71db61e515734c1cf9fe820427f8e52ecd0e7cc8407158ad463a",
+  "size": 11822080
 }
