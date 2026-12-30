@@ -1,8 +1,8 @@
 {
-  "version": "1.2.1",
+  "version": "1.2.2",
   "published_at": "2026-12-30",
-  "notes": "เปลี่ยนค่าเริ่มต้น Chunk size เป็น 10 รายการ/request (เดิม 200) — ปรับเป็นค่าอื่นได้ 1-1000 · state เดิมที่บันทึก chunk_size=200 (ค่าเริ่มต้นเก่า) ถูกย้ายเป็น 10 อัตโนมัติเมื่อเปิดโปรแกรม · ค่าที่ผู้ใช้ตั้งเองอื่น ๆ คงไว้",
-  "download_url": "https://github.com/mrit018/his-connect-installer-releases/releases/download/opd-sender-v1.2.1/HisConnectOpdSender.exe",
-  "sha256": "68e2d8823ca4071a6a23067af2421b9c05adfc5d6ef28480c97aa669ac324244",
-  "size": 11825152
+  "notes": "แก้ครบสำหรับ SQL ที่บันทึกไว้มีอักษรพิเศษ/ภาษาไทยแล้วขึ้น SQLSTATE 22P05 (WIN874→UTF8): แปลง E'...' เป็น E'\\uXXXX', N'...'/dollar-quoted/identifier เป็น U&'...'/U&\"...\", ลบ comment, ตรวจและแจ้ง error ชัดเจนถ้ามีอักษรพิเศษหลงเหลือ · ยังคง default Chunk size 10 และ auto-update",
+  "download_url": "https://github.com/mrit018/his-connect-installer-releases/releases/download/opd-sender-v1.2.2/HisConnectOpdSender.exe",
+  "sha256": "ecb5ac5164c50b8bec8521c311e6abc9cfdfb2547e91f7188f922c1acd4dca15",
+  "size": 11816960
 }
